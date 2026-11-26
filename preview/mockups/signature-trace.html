@@ -39,7 +39,7 @@
 <div class="stat" id="stat">還沒描。</div>
 <div class="play"><div id="pv"></div><div class="small" id="pv2"></div></div>
 <script>
-  var SRC = '../site/assets/media/about/about-01-376x96.png', W = 376, H = 96, K = 4;   /* drawing pad = 4x the signature */
+  var SRC = '../../site/assets/media/about/about-01-376x96.png', W = 376, H = 96, K = 4;   /* drawing pad = 4x the signature */
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), ghost = document.getElementById('ghost');
   ghost.src = SRC; cv.width = W * K; cv.height = H * K;
   var strokes = [], cur = null, t0 = null, bw = 8, missMask = null;

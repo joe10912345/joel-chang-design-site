@@ -9,10 +9,10 @@
      each shown at desktop width and phone width. Round 1 (layouts A/B/C/D) is in git history.
      Open via the "devices" server: http://localhost:8766/preview/testimonials-ui.html -->
 <style>
-  @font-face { font-family: PoppinsL;  src: url("../site/assets/fonts/459113_ebfb1394532347b3b7691d160bb35bd1_woff2.woff2") format("woff2"); }
-  @font-face { font-family: PoppinsR;  src: url("../site/assets/fonts/3f090f_d2b74fa2704044fa98373433c883f8ed_woff2.woff2") format("woff2"); }
-  @font-face { font-family: PoppinsM;  src: url("../site/assets/fonts/3f090f_fbe2048d9f994d8c8d5073ed8164a33e_woff2.woff2") format("woff2"); }
-  @font-face { font-family: PoppinsSB; src: url("../site/assets/fonts/459113_5846594cb6ea4f43b8e132f9d1a29629_woff2.woff2") format("woff2"); }
+  @font-face { font-family: PoppinsL;  src: url("../../site/assets/fonts/459113_ebfb1394532347b3b7691d160bb35bd1_woff2.woff2") format("woff2"); }
+  @font-face { font-family: PoppinsR;  src: url("../../site/assets/fonts/3f090f_d2b74fa2704044fa98373433c883f8ed_woff2.woff2") format("woff2"); }
+  @font-face { font-family: PoppinsM;  src: url("../../site/assets/fonts/3f090f_fbe2048d9f994d8c8d5073ed8164a33e_woff2.woff2") format("woff2"); }
+  @font-face { font-family: PoppinsSB; src: url("../../site/assets/fonts/459113_5846594cb6ea4f43b8e132f9d1a29629_woff2.woff2") format("woff2"); }
   :root { color-scheme: dark; --blue: #4a90ff; --violet: #7b4dff; --txt: rgba(255,255,255,.82); --mut: rgba(255,255,255,.5); }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #0b0b0d; color: #ddd; font: 14px/1.5 PoppinsL, system-ui, "Microsoft JhengHei", sans-serif; }
@@ -30,7 +30,7 @@
   .stage.desk { flex: 1 1 760px; min-width: 0; }
   .stage.phone { width: 360px; flex: none; padding: 40px 18px; }
   .stage::before { content: ""; position: absolute; inset: 0; z-index: -2;
-    background: url("../site/assets/media/ocean-series/ocean-series-02-3200x1432.jpg") center 70% / cover no-repeat; opacity: .55; filter: grayscale(.2); }
+    background: url("../../site/assets/media/ocean-series/ocean-series-02-3200x1432.jpg") center 70% / cover no-repeat; opacity: .55; filter: grayscale(.2); }
   .stage::after { content: ""; position: absolute; inset: 0; z-index: -1;
     background: radial-gradient(40% 50% at 15% 20%, rgba(40,80,170,.45), transparent 70%), radial-gradient(45% 55% at 90% 90%, rgba(110,60,220,.35), transparent 70%), linear-gradient(#000c, #000a 40%, #000d); }
   .stage h3 { font: 26px PoppinsSB; color: #fff; text-align: center; margin: 0 0 30px; }

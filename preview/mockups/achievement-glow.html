@@ -17,7 +17,7 @@
 
   /* the Achievement section as on the site: gradient background + the map/products PNG */
   .stage { position: relative; max-width: 1400px; margin: 0 auto; border-radius: 6px; overflow: hidden;
-           background: #141b3a url(../site/assets/media/shared/shared-04-2560x1259.png) center / cover no-repeat; }
+           background: #141b3a url(../../site/assets/media/shared/shared-04-2560x1259.png) center / cover no-repeat; }
   .stage img { display: block; width: 100%; height: auto; }
   .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
@@ -65,7 +65,7 @@
 <p class="desc" id="desc"></p>
 
 <div class="stage" id="stage" data-v="a">
-  <img class="base" src="../site/assets/media/home/home-19-1908x858-v2.png" alt="">
+  <img class="base" src="../../site/assets/media/home/home-19-1908x858-v2.png" alt="">
   <div id="tiles"></div>
   <svg viewBox="0 0 1908 858" aria-hidden="true">
     <defs>
@@ -134,7 +134,7 @@
     var x0 = c[0] - 12, x1 = c[1] + 12, y0 = ROW[0], y1 = ROW[1], w = x1 - x0, h = y1 - y0;
     var t = document.createElement('div'); t.className = 'tile';
     t.style.cssText = 'left:' + (x0 / IW * 100) + '%;top:' + (y0 / IH * 100) + '%;width:' + (w / IW * 100) + '%;height:' + (h / IH * 100) + '%';
-    var im = document.createElement('img'); im.src = '../site/assets/media/home/home-19-1908x858-v2.png'; im.alt = '';
+    var im = document.createElement('img'); im.src = '../../site/assets/media/home/home-19-1908x858-v2.png'; im.alt = '';
     im.style.cssText = 'width:' + (IW / w * 100) + '%;left:' + (-x0 / w * 100) + '%;top:' + (-y0 / h * 100) + '%';
     t.appendChild(im); tilesBox.appendChild(t); tiles.push(t);
   });
