@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-28
 
+### Phone About: intro text larger 手機 About 開頭文字放大
+- Joel: "手機板這字體要放大點" (the "Tzu-I Chang (Joel Chang) is a Taiwanese industrial designer…" intro). 10 → 12px
+  (`jcd-config.js` phone.layout about `comp-mujmuuzh` fs 12); the paragraph below follows with the same 10px gap.
+  手機 About 開頭介紹文字 10 → 12px，下方段落自動往下、間距維持 10px。
+
 ### About résumé: each block fades in on scroll 履歷區逐段滾動顯現
 - Joel: "這可以支援每段都滾動顯現嗎? 同一列可一樣，但手機板是拆四段". The résumé (Work Experience, Education + Languages, Selected Awards,
   Patents) was one tall column strip that the scroll reveal skipped. `scroll-reveal.js` now splits a tall column strip into the parts
