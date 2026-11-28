@@ -15,6 +15,9 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 - Joel: "手機板這字體要放大點" (the "Tzu-I Chang (Joel Chang) is a Taiwanese industrial designer…" intro). 10 → 12px
   (`jcd-config.js` phone.layout about `comp-mujmuuzh` fs 12); the paragraph below follows with the same 10px gap.
   手機 About 開頭介紹文字 10 → 12px，下方段落自動往下、間距維持 10px。
+- Then Joel saved About in the phone layout tool ("我儲存了一版about, 你看一下上架"): the intro is wider (his 283px snapped to 280 so it has
+  the same left and right edges as the paragraph below, 25–305px); 5 lines instead of 6.
+  接著 Joel 在手機排版工具存了 About：開頭文字加寬（283 對齊下方段落改為 280，左右邊緣一致 25–305px）。
 
 ### About résumé: each block fades in on scroll 履歷區逐段滾動顯現
 - Joel: "這可以支援每段都滾動顯現嗎? 同一列可一樣，但手機板是拆四段". The résumé (Work Experience, Education + Languages, Selected Awards,
