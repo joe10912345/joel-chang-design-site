@@ -95,6 +95,13 @@
   var SKEY = 'jcd-phone-layout', f = document.getElementById('f'), sel = document.getElementById('page');
   var Q = new URLSearchParams(location.search), state = {};
   try { state = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
+  /* The tool always starts from the site's latest values (Joel 2026-11-28: "排版工具狀態立論上都是要最新的"): a saved draft remembers
+     the site values it was made from (BKEY); once the site has changed for that page (applied, or edited by the AI), the old
+     draft is set aside (OKEY, recoverable) and the page opens with the site's values. Save writes only pages that differ
+     from the site, so a page that was only looked at is never saved as a stale copy. */
+  var BKEY = 'jcd-phone-layout-base', OKEY = 'jcd-phone-layout-old', baseOf = {};
+  try { baseOf = JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch (e) {}
+  var siteNow = {};   /* page -> JSON of the site's values, as loaded */
   PAGES.forEach(function (p) { var o = document.createElement('option'); o.value = p; o.textContent = p || 'home'; sel.appendChild(o); });
   sel.value = Q.get('p') != null ? Q.get('p') : 'wi-fi7-hgu-ap';
   var picked = [], W = null, D = null, bgSel = null, secSel = null;   /* secSel: a section picked by its empty space */   /* bgSel: { el: background media, key: 'bg:<section id>' } */
@@ -119,7 +126,17 @@
         '.jcd-pl-sel2{outline:2px dashed #0062D9!important;outline-offset:1px;cursor:move!important}.jcd-pl-sec{outline:1px dashed rgba(0,98,217,.7)!important;outline-offset:-1px}';
       D.head.appendChild(st);
       /* the page's saved layout (jcd-config.js) is the starting point; drafts saved in this browser win */
-      try { var base = (W.JCD_CONFIG.phone.layout || {})[page()]; if (base && !state[page()]) state[page()] = JSON.parse(JSON.stringify(base)); } catch (e) {}
+      try {
+        var base = (W.JCD_CONFIG.phone.layout || {})[page()] || {}, bj = JSON.stringify(base);
+        siteNow[page()] = bj;
+        if (state[page()] && baseOf[page()] !== bj && JSON.stringify(state[page()]) !== bj) {   /* the site moved on since this draft */
+          var old = {}; try { old = JSON.parse(localStorage.getItem(OKEY) || '{}'); } catch (e) {}
+          old[page()] = state[page()]; localStorage.setItem(OKEY, JSON.stringify(old));
+          delete state[page()]; status('這頁已改用網站最新版（舊草稿另存為 ' + OKEY + '）');
+        }
+        if (!state[page()]) state[page()] = JSON.parse(bj);
+        if (!(page() in baseOf)) baseOf[page()] = bj;
+      } catch (e) {}
       applyAll(); hook(); list();
     }, 2600);
   };
@@ -427,8 +444,17 @@
   document.getElementById('resetSec').onclick = function () { snapshot(); var s = curSec(); if (s && data()[s.id]) { delete data()[s.id].below; if (!Object.keys(data()[s.id]).length) delete data()[s.id]; } done(); };
   document.getElementById('resetPage').onclick = function () { snapshot(); state[page()] = {}; done(); };
   document.getElementById('save').onclick = function () {
-    Object.keys(state).forEach(function (k) { if (!Object.keys(state[k] || {}).length) delete state[k]; });
-    try { localStorage.setItem(SKEY, JSON.stringify(state)); status('已儲存 ✓（跟 AI 說 Saved, apply it）'); } catch (e) { status('無法儲存'); }
+    /* only pages that differ from the site's values (pages only looked at are not saved) */
+    var out = {}, bases = {};
+    Object.keys(state).forEach(function (k) {
+      var j = JSON.stringify(state[k] || {}), sj = siteNow[k] != null ? siteNow[k] : baseOf[k];
+      if (j !== sj && !(j === '{}' && sj == null)) { out[k] = state[k]; bases[k] = sj != null ? sj : '{}'; }
+    });
+    try {
+      if (Object.keys(out).length) { localStorage.setItem(SKEY, JSON.stringify(out)); localStorage.setItem(BKEY, JSON.stringify(bases)); }
+      else { localStorage.removeItem(SKEY); localStorage.removeItem(BKEY); }
+      status(Object.keys(out).length ? '已儲存 ✓ ' + Object.keys(out).map(function (k) { return k || 'home'; }).join(', ') + '（跟 AI 說 Saved, apply it）' : '與網站相同，沒有需要儲存的調整');
+    } catch (e) { status('無法儲存'); }
   };
   function list() {
     var d = data(), ks = Object.keys(d);

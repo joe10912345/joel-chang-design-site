@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-28
 
+### Phone layout tool: always the site's latest 手機排版工具永遠是最新狀態
+- Joel: "清掉。排版工具狀態立論上都是要最新的". The tool saved every page it had opened (with the values of that moment), so old Defense /
+  Lifestyle copies were lying in the saved data. Cleared them. Now Save writes only pages that differ from the site, each draft
+  remembers the site values it started from, and a draft older than the site (applied or changed since) is set aside
+  (`jcd-phone-layout-old`) and the page opens with the site's values. File: `preview/mockups/phone-layout.html`, `README.md`, `preview/README.md`.
+  工具原本會把開過的每一頁都存起來，留下舊的 Defense／Lifestyle；已清掉。現在只存與網站不同的頁，網站較新時自動改用網站最新值（舊草稿另存備份）。
+
 ### Phone About: intro text larger 手機 About 開頭文字放大
 - Joel: "手機板這字體要放大點" (the "Tzu-I Chang (Joel Chang) is a Taiwanese industrial designer…" intro). 10 → 12px
   (`jcd-config.js` phone.layout about `comp-mujmuuzh` fs 12); the paragraph below follows with the same 10px gap.

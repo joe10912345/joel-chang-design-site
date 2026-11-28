@@ -109,7 +109,7 @@ out at the width from `jcd-config.js` and scaled; computers → the desktop page
      left / right edge = width; photo: corners = scale; box / card: bottom edge = height `h`, 高度 slider sets several selected
      boxes to one height), a section's height (handle on its bottom edge), coloured boxes
      (click their edge, 選後方方塊, or Ctrl / Alt + click to pick the next item behind, like Illustrator), the top image's framing (drag the photo background), Ctrl+Z / Ctrl+Shift+Z, align to
-     the page (20px edges, centre) or to each other. Saved key `jcd-phone-layout` → `jcd-config.js` `phone.layout`
+     the page (20px edges, centre) or to each other. Saved key `jcd-phone-layout` (only pages that differ from the site; `jcd-phone-layout-base` = the site values each draft started from, a draft older than the site is set aside as `jcd-phone-layout-old`) → `jcd-config.js` `phone.layout`
      (applied by `src/js/global/phone-layout.js`). After applying, the AI aligns the values (20px edges, centre, edges of
      neighbours, at least 20px under each section) and clears the tool's saved copy so it starts from the site again.
      **Before clearing, read the saved copy again and check the tool tab is not showing unsaved work** (2026-11-28: a
