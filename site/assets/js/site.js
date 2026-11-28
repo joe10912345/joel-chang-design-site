@@ -19,6 +19,11 @@
       setTimeout(function () { document.documentElement.classList.remove('jcd-anchoring'); }, 3000);
     }
   } catch (e) {}
+  /* 0b. No jumping while the page sets itself up (Joel 2026-11-28: "還有其他地方也是這樣嗎? 請檢查"): the page content (not the
+        header) stays invisible until custom.js has run its first layout passes (phone positions, top-image height, title
+        bars…), then fades in (src/js/global/boot-reveal.js, style in base.css). Never longer than 2.5 s. 版面就位前先不顯示內容。 */
+  document.documentElement.classList.add('jcd-boot');
+  setTimeout(function () { document.documentElement.classList.remove('jcd-boot'); }, 2500);
   var touch = false;
   try {
     /* "touch device" = the PRIMARY pointer is a finger. A Windows laptop with a touch screen reports

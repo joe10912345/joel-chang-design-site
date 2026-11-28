@@ -106,6 +106,7 @@
       });
     }
     window.__jcdPhoneLayout = function () { apply(); window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('jcd:phone-layout')); };   /* the title bars follow (catalog-title-bars.js) */
+    window.__jcdPhoneLayout();   /* at once too, before the page is shown; the title bars follow (Joel 2026-11-28: phone pages showed the Wix positions, then jumped on load) */
     if (document.readyState === 'complete') setTimeout(window.__jcdPhoneLayout, 0);
     else window.addEventListener('load', function () { setTimeout(window.__jcdPhoneLayout, 0); });
   });

@@ -46,5 +46,7 @@
         if (shift) sec.style.setProperty('margin-bottom', shift.toFixed(1) + 'px');
       });
     }
-    if (document.readyState === 'complete') tighten(); else window.addEventListener('load', tighten);
+    /* at page-ready (was: on load), before phone-layout.js puts Joel's positions on, so the page is laid out before it is shown
+       (Joel 2026-11-28: "還有其他地方也是這樣嗎? 請檢查" - the cards jumped after the page appeared) */
+    ready(tighten);
   })();

@@ -1122,7 +1122,9 @@
         if (shift) sec.style.setProperty('margin-bottom', shift.toFixed(1) + 'px');
       });
     }
-    if (document.readyState === 'complete') tighten(); else window.addEventListener('load', tighten);
+    /* at page-ready (was: on load), before phone-layout.js puts Joel's positions on, so the page is laid out before it is shown
+       (Joel 2026-11-28: "還有其他地方也是這樣嗎? 請檢查" - the cards jumped after the page appeared) */
+    ready(tighten);
   })();
   /* About "Trusted Collaboration": frosted-glass recommendation cards, style A1 (Joel 2026-11-24; design study in
      preview/testimonials-ui.html). The Wix quote / name / role pieces of section #comp-mujk8qkl stay in the HTML (for
@@ -2450,6 +2452,7 @@
       });
     }
     window.__jcdPhoneLayout = function () { apply(); window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('jcd:phone-layout')); };   /* the title bars follow (catalog-title-bars.js) */
+    window.__jcdPhoneLayout();   /* at once too, before the page is shown; the title bars follow (Joel 2026-11-28: phone pages showed the Wix positions, then jumped on load) */
     if (document.readyState === 'complete') setTimeout(window.__jcdPhoneLayout, 0);
     else window.addEventListener('load', function () { setTimeout(window.__jcdPhoneLayout, 0); });
   });
@@ -2664,4 +2667,8 @@
       start();
     }, { rootMargin: '600px 0px' }).observe(comp);
   });
+  /* Show the page content once the first layout passes have run (site.js hid it with .jcd-boot) (Joel 2026-11-28:
+     "還有其他地方也是這樣嗎? 請檢查" - logo, top images, phone positions, title bars jumped after the page appeared).
+     Last in ORDER.txt, so every other ready() has run; the short wait covers the title bars' 50 ms pass. */
+  ready(function () { setTimeout(function () { document.documentElement.classList.remove('jcd-boot'); }, 70); });
 })();

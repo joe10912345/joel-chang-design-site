@@ -11,6 +11,19 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-28
 
+### No more jumping while a page loads 載入時不再跳動
+- Joel: "還有其他地方也是這樣嗎? 請檢查". Checked every element's position at first paint vs. settled (21 pages, phone + computer).
+  Found: home / product top images changing height after load (~110–150px), category bar titles 10→30px and the first card
+  sliding 12px (computer), and on the phone every page showing the Wix positions until all images had loaded, then jumping to
+  Joel's phone layout (cards up to 227px). Fix: the page content (not the header) stays hidden until custom.js has laid it out,
+  then fades in (0.22s; `site.js` adds `.jcd-boot`, new `src/js/global/boot-reveal.js` removes it, style in `base.css`, never longer
+  than 2.5s); `phone-layout.js` applies at once (and again on load); the phone category spacing runs at page-ready instead of on
+  load. Final layouts checked identical to before on all 21 pages.
+  Joel：「還有其他地方也是這樣嗎?」檢查 21 頁（手機＋電腦）首次畫面與最終位置：首圖高度、類別標題字級、手機版排版（等圖片全部載入後才套用）都會跳。
+  改為內容（頁首除外）排好後才淡入；手機排版立即套用；手機類別間距改在頁面就緒時處理。最終版面與修改前完全相同。
+- Files 檔案: `site/assets/js/site.js`, `src/css/global/base.css`, `src/js/global/boot-reveal.js` (new 新增), `src/js/global/phone-layout.js`,
+  `src/js/category/spacing-phone.js`, `src/js/ORDER.txt`.
+
 ### Smaller header logo + menu, sitting higher 頁首 logo 與選單縮小並上移
 - Joel: "我想把三個平台的頂部菜單與logo 再縮小" → "能再靠上一點嗎". Logo and menu (Works / About / Contact, LinkedIn, Behance; phone:
   the menu button) are 15% smaller on all platforms and moved up (computer + iPad 20px, phone 4px). Computer logo 252→214px wide;
