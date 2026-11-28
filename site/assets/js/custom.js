@@ -2678,6 +2678,21 @@
       var l = phone ? L.phone : h.classList.contains('jcd-tab-portrait') ? L.ipadPortrait : window.__jcdTablet ? L.ipadLandscape : L.desktop;
       h.style.setProperty('--jcd-header-lift', (l || 0) + 'px');
     }
-    ready(set); window.addEventListener('orientationchange', function () { setTimeout(set, 120); }); window.addEventListener('resize', set);
+    /* Computer + iPad: logo and menu each pushed to their own side so the side gap equals the gap above the logo
+       (Joel 2026-11-28: "各自再左右貼邊點，最好跟上緣等距"). Measured, so it follows headerScale / headerLift. */
+    function edges() {
+      var h = document.documentElement, b = document.body;
+      if (!b || b.classList.contains('device-mobile-optimized')) return;
+      var hd = document.querySelector('header'), logo = document.getElementById('comp-m26ho7tp'), last = document.getElementById('comp-m2768o98');
+      if (!hd || !logo || !last) return;
+      var z = parseFloat(getComputedStyle(h).zoom) || 1, H = hd.getBoundingClientRect(), L = logo.getBoundingClientRect(), R = last.getBoundingClientRect();
+      var gap = L.top - H.top; if (!(gap > 0)) return;
+      var cs = getComputedStyle(h), dl = parseFloat(cs.getPropertyValue('--jcd-header-dx-l')) || 0, dr = parseFloat(cs.getPropertyValue('--jcd-header-dx-r')) || 0;
+      h.style.setProperty('--jcd-header-dx-l', (dl + (H.left + gap - L.left) / z).toFixed(1) + 'px');
+      h.style.setProperty('--jcd-header-dx-r', (dr + (H.right - gap - R.right) / z).toFixed(1) + 'px');
+    }
+    function all() { set(); setTimeout(edges, 30); }
+    ready(all); window.addEventListener('load', function () { all(); setTimeout(all, 900); });
+    window.addEventListener('orientationchange', function () { setTimeout(all, 120); setTimeout(all, 700); }); window.addEventListener('resize', all);
   })();
 })();
