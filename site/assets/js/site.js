@@ -80,6 +80,42 @@
     fitZoom(); window.addEventListener('resize', fitZoom);
   }
 
+  /* Top header size + position (Joel 2026-11-28: "三個平台的頂部菜單與 logo 再縮小" / "能再靠上一點嗎" / "各自再左右貼邊點，最好跟上緣等距").
+     Runs here in <head>, before the first paint, so the logo never shows at the Wix size first and then jumps when the deferred
+     custom.js arrives ("切換成 contact 會看到 logo 尺寸跳來跳去"). jcd-config.js headerScale / headerLift per platform ->
+     --jcd-header-scale / --jcd-header-lift; computer + iPad: the logo / menu groups are pushed sideways until the side gap equals
+     the gap above the logo (--jcd-header-dx-l / -r, measured; the last measurement is kept per window size in sessionStorage
+     and put back at once on the next page). Styles: src/css/global/header-scale.css. */
+  (function () {
+    var C = window.JCD_CONFIG || {}, S = C.headerScale, LF = C.headerLift || {}, h = document.documentElement;
+    if (!S) return;
+    function pick(o) { return mode === 'mobile' ? o.phone : h.classList.contains('jcd-tab-portrait') ? o.ipadPortrait : window.__jcdTablet ? o.ipadLandscape : o.desktop; }
+    function key() { return 'jcd-hdx:' + (h.classList.contains('jcd-tab-portrait') ? 'p' : '') + (window.__jcdTablet ? 't' : 'd') + (window.innerWidth || 0); }
+    function set() {
+      h.style.setProperty('--jcd-header-scale', String(pick(S) || 1));
+      h.style.setProperty('--jcd-header-lift', (pick(LF) || 0) + 'px');
+      if (mode === 'mobile') return;
+      try { var k = (sessionStorage.getItem(key()) || '').split(','); if (k.length === 2) { h.style.setProperty('--jcd-header-dx-l', k[0] + 'px'); h.style.setProperty('--jcd-header-dx-r', k[1] + 'px'); } } catch (e) {}
+    }
+    function edges() {
+      if (mode === 'mobile') return;
+      var hd = document.querySelector('header'), logo = document.getElementById('comp-m26ho7tp'), last = document.getElementById('comp-m2768o98');
+      if (!hd || !logo || !last) return;
+      var z = parseFloat(getComputedStyle(h).zoom) || 1, H = hd.getBoundingClientRect(), L = logo.getBoundingClientRect(), R = last.getBoundingClientRect();
+      var gap = L.top - H.top; if (!(gap > 0)) return;
+      var cs = getComputedStyle(h), dl = parseFloat(cs.getPropertyValue('--jcd-header-dx-l')) || 0, dr = parseFloat(cs.getPropertyValue('--jcd-header-dx-r')) || 0;
+      var nl = (dl + (H.left + gap - L.left) / z).toFixed(1), nr = (dr + (H.right - gap - R.right) / z).toFixed(1);
+      h.style.setProperty('--jcd-header-dx-l', nl + 'px'); h.style.setProperty('--jcd-header-dx-r', nr + 'px');
+      try { sessionStorage.setItem(key(), nl + ',' + nr); } catch (e) {}
+    }
+    function all() { set(); edges(); }
+    set();
+    document.addEventListener('DOMContentLoaded', edges);
+    window.addEventListener('load', function () { edges(); setTimeout(edges, 900); });   /* fonts / late layout */
+    window.addEventListener('orientationchange', function () { setTimeout(all, 120); setTimeout(all, 700); });
+    window.addEventListener('resize', all);
+  })();
+
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
 
   ready(function () {

@@ -22,6 +22,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
   right edge, each as far from the side as the logo is from the top (measured live in `header-scale.js`: 26px at 1920, 25px iPad
   landscape, 33px iPad upright; before: left 49–64px, right 54–70px).
   接著「各自再左右貼邊點，最好跟上緣等距」：電腦與 iPad 的 logo 靠左、選單與 LinkedIn／Behance 靠右，左右距離等於 logo 到上緣的距離（程式即時量測）。
+- Then "為甚麼我切換成contact會看到logo 尺寸跳來跳去?": not the cache and not separate numbers per page: the size was set by the deferred
+  custom.js, so every page first painted the logo at the Wix size, then shrank it and slid it. The header code moved into `site.js`
+  (in `<head>`, before the first paint); the measured side shift is kept per window size and put back at once on the next page.
+  `src/js/global/header-scale.js` removed.
+  接著「切換成 contact 會看到 logo 尺寸跳來跳去」：不是暫存、也不是每頁不同參數，而是尺寸由較晚載入的 custom.js 設定，每頁先畫出原尺寸再縮小、滑動。
+  改到 `site.js`（在 `<head>`，第一次畫面前就套用），左右位移量記住並在下一頁立即套用。
 - Files 檔案: `site/assets/js/jcd-config.js`, `src/js/global/header-scale.js`, `src/css/global/header-scale.css` (new 新增),
   `src/css/global/ipad-portrait-header.css` (removed, replaced 已由上者取代), `src/*/ORDER.txt`, `src/README.md`, `DESIGN-SYSTEM.md`.
 
