@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-28
 
+### Phone About: Joel's saved layout 手機 About：套用 Joel 的排版
+- Joel: "Saved, apply it about". The portrait (moved left 4 / up 8, scaled) and both intro paragraphs (moved left 5) now share the 20px
+  margins, all three 20–300px; snapped the portrait scale 1.04 → 1.037 so it is exactly 280px wide (was 0.8px over).
+  頭像與兩段開頭文字都對齊 20px 邊界（20–300px）；頭像縮放 1.04 → 1.037，剛好 280px 寬。
+
 ### Phone layout tool: always the site's latest 手機排版工具永遠是最新狀態
 - Joel: "清掉。排版工具狀態立論上都是要最新的". The tool saved every page it had opened (with the values of that moment), so old Defense /
   Lifestyle copies were lying in the saved data. Cleared them. Now Save writes only pages that differ from the site, each draft
