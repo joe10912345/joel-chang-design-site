@@ -11,6 +11,15 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-28
 
+### About résumé: each block fades in on scroll 履歷區逐段滾動顯現
+- Joel: "這可以支援每段都滾動顯現嗎? 同一列可一樣，但手機板是拆四段". The résumé (Work Experience, Education + Languages, Selected Awards,
+  Patents) was one tall column strip that the scroll reveal skipped. `scroll-reveal.js` now splits a tall column strip into the parts
+  of its columns: on computer / iPad the blocks of one row share a top and fade in together (2 rows), on the phone the 4 blocks fade
+  in one by one. Same effect on the phone home's Design Approach cards (now one by one). No other page changes (18 pages checked).
+  履歷區（工作經歷、學歷＋語言、獎項、專利）原本是一整塊、沒有滾動顯現；現在逐段顯現：電腦／iPad 同一列一起出現，手機拆四段依序出現。
+  手機首頁 Design Approach 四張卡也改為依序出現；其他頁不變。
+- Files 檔案: `src/js/global/scroll-reveal.js`.
+
 ### No more jumping while a page loads 載入時不再跳動
 - Joel: "還有其他地方也是這樣嗎? 請檢查". Checked every element's position at first paint vs. settled (21 pages, phone + computer).
   Found: home / product top images changing height after load (~110–150px), category bar titles 10→30px and the first card

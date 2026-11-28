@@ -17,6 +17,14 @@
         if (!e.id || !/^comp-/.test(e.id) || e.closest('header, footer')) return;
         var r = e.getBoundingClientRect(); if (!r.width || !r.height) return;
         var cs = getComputedStyle(e); if (cs.position === 'fixed' || cs.position === 'sticky' || cs.visibility === 'hidden') return;
+        /* a tall column strip (About's résumé: Work Experience | Education + Languages, Awards | Patents): reveal each part
+           of each column, so every block fades in on its own; blocks side by side share a top and come in together, on the
+           phone they are stacked and come in one by one (Joel 2026-11-28: "這可以支援每段都滾動顯現嗎? 同一列可一樣，但手機板是拆四段") */
+        var cols = e.querySelector(':scope > [data-testid="columns"]');
+        if (cols && depth < 2 && r.height > vh * 0.9) {
+          [].forEach.call(cols.children, function (col) { var g2 = grid(col); if (g2 && g2.children.length > 1) collect(g2, depth + 1); else if (col.id) items.push(col); });
+          return;
+        }
         var g = grid(e);   /* a big wrapper: reveal its parts instead of one block */
         if (g && depth < 2 && r.height > vh * 0.9 && g.children.length > 1) { collect(g, depth + 1); return; }
         items.push(e);
