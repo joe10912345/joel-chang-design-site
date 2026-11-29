@@ -11,6 +11,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Sagittarius Laptop: thin white line above the info table removed Sagittarius 資訊表上方的細白線
+- Joel: "白底背景的產品說明跟分工的白線上有一條很細的白線，應該是section的邊緣。請幫我修，但不要動到其他白色的頁面". Sagittarius is a
+  light page (white page background, AGENTS rule 9). Its black intro section and black info-table section meet on a half pixel
+  (computer 1609.09px, phone 585.39px), so the white page background showed through as a hairline. The info-table section now
+  paints 1px of black over that seam (`box-shadow: 0 -1px 0 #000`, ids only on this page). The page background stays white; no other
+  page is affected. Phone, iPad and computer.
+  Sagittarius 是白底頁，黑色的產品說明段與資訊表段在半像素位置相接，白色頁面背景從縫裡透出成一條細線。資訊表段往上多畫 1px 黑色蓋住接縫，
+  只作用在這一頁的這兩段；頁面背景維持白色，其他頁面不受影響。手機、iPad、電腦皆適用。
+- Files 檔案: `src/css/product/sagittarius-seam.css` (new), `src/css/ORDER.txt`, `src/README.md`, `site/assets/css/custom.css` (built), every page `index.html` (`custom.css?v=`).
+
 ### Repository slimmed: originals on Drive only, unused old images removed from history 精簡 GitHub：原始檔只放雲端、清掉不用的舊圖
 - Joel: "原始檔只放雲端硬碟，github 只放必要的。可清掉舊的圖，不會用到的圖". `media-originals/` is no longer in git (git-ignored, still in
   the project folder on Google Drive), and every image / video that is not on the site any more (3,604 old paths: 947 originals,

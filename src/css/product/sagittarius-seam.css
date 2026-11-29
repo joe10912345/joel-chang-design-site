@@ -1,0 +1,7 @@
+/* ---------- Sagittarius Laptop: no hairline between the intro and the info table, every platform (Joel 2026-11-29) ----------
+   Sagittarius is a light page (AGENTS rule 9: its page background stays WHITE). Its black intro section (comp-mol5620k)
+   and black info-table section (comp-mol5620o2) meet on a half pixel (desktop 1609.09, phone 585.39), so the white page
+   showed through as a thin line above the info table. The info table paints 1px of black over that seam (box-shadow; this
+   section comes after the intro, so it covers it). Only these two sections of this page (ids exist only in
+   sagittarius-laptop/ and m/sagittarius-laptop/); no page background is changed. */
+#comp-mol5620o2 { box-shadow: 0 -1px 0 #000; }
