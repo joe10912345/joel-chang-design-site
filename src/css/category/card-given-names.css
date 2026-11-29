@@ -1,0 +1,16 @@
+/* Cards whose name comes from data-jcd-name (cards-touch.js; Joel 2026-11-29: "id family 的三張圖要加標題小字").
+   Phone + iPad use the usual bottom-left name (cards-touch.css). Computer: centred on the photo while the mouse is on the
+   card, in the size and font of Wix's hover captions (company 15px / name 25px; big cards 20 / 35px). */
+.jcd-hover-name { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none; text-align: center; color: #fff; opacity: 0; transition: opacity .35s var(--jcd-ease, ease);
+  font-family: wfont_3f090f_fbe2048d9f994d8c8d5073ed8164a33e, wf_fbe2048d9f994d8c8d5073ed8, orig_poppins_medium, Poppins, sans-serif; font-weight: 400; }
+.jcd-hover-name small { font-size: 15px; line-height: 28px; }
+.jcd-hover-name span { font-size: 25px; line-height: 28px; }
+.jcd-hover-name.big small { font-size: 20px; line-height: 40px; }
+.jcd-hover-name.big span { font-size: 35px; line-height: 40px; }
+.gpDCD5:is(:hover, :focus-visible) .jcd-hover-name { opacity: 1; }
+html.jcd-cards-touch .jcd-hover-name { display: none; }
+
+/* Wix's old click overlay (a white-outlined box inset 3px) stays invisible also when the photo sits next to the card box
+   instead of inside it (phone Airgain card showed a second, inner frame; Joel 2026-11-29: "手機板 airgain 出現內黑框") */
+.gpDCD5 .wixui-vector-image:has(> a[data-testid="linkElement"]) svg { opacity: 0 !important; }

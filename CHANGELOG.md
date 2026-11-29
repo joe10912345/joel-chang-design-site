@@ -11,6 +11,18 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Networking: Airgain frame, ID Family names, Geometry photo 網通頁：Airgain 框、ID Family 標題、幾何系列圖
+- Joel: "1.手機板 airgain 出現內黑框 2.id family 的三張圖要加標題小字 3. 幾何系列那張圖要靠最左".
+  1. Phone Airgain card: its photo sits next to the card box, so Wix's old click overlay (white outline inset 3px) was not hidden and
+     drew a second frame with black between. The overlay is now invisible on every card (`card-given-names.css`).
+  2. Ocean Series / Geometry Series / Wi-Fi 7 2022 get names "Gemtek · <name>" from `data-jcd-name` in both HTML files: phone + iPad
+     bottom-left like the other cards, computer centred on hover in the size of the other hover captions (`cards-touch.js`).
+  3. Geometry Series photo re-cut from the original keeping the left edge, so "GEOMETRY SERIES" is whole (`networking-02-*-v2.webp`).
+  1. 手機 Airgain 卡的舊 Wix 外框沒被隱藏，形成內框；已隱藏。2. ID Family 三張卡加上「Gemtek · 名稱」：手機與 iPad 在左下，電腦滑過時置中顯示。
+  3. 幾何系列圖從原始檔重新裁切、靠最左，標題完整。
+- Files 檔案: `site/networking/index.html`, `site/m/networking/index.html`, `src/js/category/cards-touch.js`, `src/css/category/card-given-names.css` (new 新增),
+  `src/css/ORDER.txt`, `site/assets/media/networking/networking-02-1254x718-v2.webp`, `networking-02-552x342-v2.webp`, `reference/media-map.json`.
+
 ### About recommendations: "Former" on every past role 推薦者經歷：每段過去經歷都加 Former
 - Joel: "有些過去的經歷前面都有寫Former，有些只有第一個有Former" → rule A "每個都加". Rule: current role · Former role, company · Former role,
   company · education (no "Former"). Kuo Kai Liao: "Sr. ID, ASUS" → "Former Sr. ID, ASUS"; Rick Chen: "ASKEY" → "Askey" (one spelling).

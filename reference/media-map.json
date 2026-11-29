@@ -10702,46 +10702,6 @@
   ],
   "original_name": "1e9c09_ca3d3806915a41b3ac4d458ad4dd4ec7_mv2.jpg"
  },
- "networking/networking-02-1254x718.webp": {
-  "source": "media-originals/networking/networking-02-3197x1691.jpg",
-  "wix_ops": {
-   "crop": [
-    108,
-    0,
-    2845,
-    1637
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2_2845x1637_83aa451d.jpg"
-  ],
-  "pages": [
-   "networking"
-  ],
-  "original_name": "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2.jpg"
- },
- "networking/networking-02-552x342.webp": {
-  "source": "media-originals/networking/networking-02-3197x1691.jpg",
-  "wix_ops": {
-   "crop": [
-    108,
-    0,
-    2845,
-    1637
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2_2845x1637_dc5479a6.jpg"
-  ],
-  "pages": [
-   "networking"
-  ],
-  "original_name": "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2.jpg"
- },
  "networking/networking-03-1254x718.webp": {
   "source": "media-originals/networking/networking-03-2500x1403.jpg",
   "wix_ops": {
@@ -20378,5 +20338,49 @@
   "wix_ops": null,
   "original_name": "Tzui-1(wh).png",
   "note": "About signature hover / press-and-hold image \"Tzu I Chang\" (Joel 2026-11-29)"
+ },
+ "networking/networking-02-1254x718-v2.webp": {
+  "source": "media-originals/networking/networking-02-3197x1691.jpg",
+  "wix_ops": {
+   "crop": [
+    0,
+    0,
+    2953,
+    1691
+   ],
+   "mode": "fill",
+   "align": "l"
+  },
+  "replaces": [
+   "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2_2845x1637_83aa451d.jpg"
+  ],
+  "pages": [
+   "networking"
+  ],
+  "original_name": "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2.jpg",
+  "note": "Re-cut from the original keeping the left edge, so the \"GEOMETRY SERIES\" title is whole (Joel 2026-11-29: \"幾何系列那張圖要靠最左\")",
+  "replaces_site_file": "networking/networking-02-1254x718.webp"
+ },
+ "networking/networking-02-552x342-v2.webp": {
+  "source": "media-originals/networking/networking-02-3197x1691.jpg",
+  "wix_ops": {
+   "crop": [
+    0,
+    0,
+    2729,
+    1691
+   ],
+   "mode": "fill",
+   "align": "l"
+  },
+  "replaces": [
+   "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2_2845x1637_dc5479a6.jpg"
+  ],
+  "pages": [
+   "networking"
+  ],
+  "original_name": "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2.jpg",
+  "note": "Re-cut from the original keeping the left edge, so the \"GEOMETRY SERIES\" title is whole (Joel 2026-11-29: \"幾何系列那張圖要靠最左\")",
+  "replaces_site_file": "networking/networking-02-552x342.webp"
  }
 }

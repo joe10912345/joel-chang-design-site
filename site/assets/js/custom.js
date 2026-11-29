@@ -1503,6 +1503,15 @@
         if (!(r.width && r.left >= pr.left - 2 && r.right <= pr.right + 2 && r.top >= pr.top - 2 && r.bottom <= pr.bottom + 2)) return;
         if (touch && ls.length && !name) { name = ls; comp.classList.add('jcd-cap-hide'); }
       });
+      /* a card with no Wix caption can carry its name in the HTML: data-jcd-name="Company|Product" (Joel 2026-11-29:
+         "id family 的三張圖要加標題小字" - Networking's Ocean Series / Geometry Series / Wi-Fi 7 2022) */
+      var given = hb.getAttribute('data-jcd-name');
+      if (!name && given) name = given.split('|');
+      if (!touch && given) {                         /* computer: shown centred on hover, like Wix's own hover captions */
+        var hc = document.createElement('div'); hc.className = 'jcd-hover-name' + (pr.width / (window.__jcdZoom || 1) > 900 ? ' big' : '');
+        hc.innerHTML = '<small></small><span></span>'; hc.firstChild.textContent = name[0]; hc.lastChild.textContent = name.slice(1).join(' ');
+        host.appendChild(hc);
+      }
       if (!touch) {                                  /* computer: round >> in the corner, on hover only */
         if (linked) { var g2 = document.createElement('span'); g2.className = 'jcd-go jcd-go-hover'; g2.textContent = '>>'; host.appendChild(g2); hb._jcdGo = g2; }
         return;

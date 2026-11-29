@@ -30,7 +30,7 @@ Areas 分區: `global` = every page 全站 · `home` = home 首頁 · `about` = 
 | `phone` | `mobile-fixes.css`, `menu-social.css`, `menu-layout.css`, `tap-targets.css` |
 | `product` | `info-table-phone.css`, `moai-detail-frame.css`, `ocean-series-creatures.css`, `ocean-series-seams.css`, `defense-guardian-no-go.css`, `guest-area-dialog.css`, `defense-website.css`, `ai-tool-kit-paravents.css`, `t-interceptormp-award.css`, `t-blade-stowage.css`, `sagittarius-seam.css` (no hairline above the info table on this white page 白底頁資訊表上方無細白線), `sagittarius-round-glow.css` (glow behind the round persona photos 圓圖光暈) |
 | `about` | `portrait-frame.css`, `believe-phone-text.css`, `recommendation-cards.css`, `grid-rows.css`, `signature-reveal.css`, `portrait-swap.css`, `present-glow.css`, `two-column-lists-phone.css`, `expertise-rules-phone.css`, `signature-swap.css` (signature -> "Tzu I Chang" on hover / hold 簽名滑過換圖) |
-| `category` | `catalog-title-bars.css`, `defense-airshow-caption.css`, `cards-linked.css`, `cards-ipad-sizes.css`, `go-hover-computer.css`, `cards-photo-zoom.css`, `cards-clickable.css`, `frame-line.css` (one white frame line, tokens.css `--jcd-frame-line` 白框粗細統一) |
+| `category` | `card-given-names.css` (names from data-jcd-name; hides the old overlay outline), `catalog-title-bars.css`, `defense-airshow-caption.css`, `cards-linked.css`, `cards-ipad-sizes.css`, `go-hover-computer.css`, `cards-photo-zoom.css`, `cards-clickable.css`, `frame-line.css` (one white frame line, tokens.css `--jcd-frame-line` 白框粗細統一) |
 
 ## JS
 
@@ -40,6 +40,6 @@ Areas 分區: `global` = every page 全站 · `home` = home 首頁 · `about` = 
 | `product` | `info-table-phone.js`, `closing-photo-reveal.js`, `guest-area-dialog.js`, `defense-website.js`, `t-blade-last-photo.js`, `sagittarius-flip.js` (photo 06 opens / closes with scrolling 06 捲動開合), `sagittarius-round-glow.js` (adds the halos 加光暈層) |
 | `home` | `design-approach-cards.js`, `cross-category-grid.js`, `video-frame.js`, `achievement-map.js`, `selected-grid.js`, `achievement-odometer.js`, `end-to-end-slider.js`, `end-to-end-hint.js`, `logo-marquee.js` (client logo wall marquee 合作品牌跑馬燈), `works-category-bounce.js` (category words bounce when pressed 類別字按下彈一下) |
 | `contact` | `contact-form.js`, `iphone-no-zoom.js` |
-| `category` | `catalog-title-bars.js`, `frames-desktop.js`, `spacing-phone.js`, `bottom-space.js`, `cards-touch.js`, `frame-edges.js` (marks category pages, hides SVG frame outlines; a group's white frames on one left / right line 白框左右對齊) |
+| `category` | `card-given-names.css` (names from data-jcd-name; hides the old overlay outline), `catalog-title-bars.js`, `frames-desktop.js`, `spacing-phone.js`, `bottom-space.js`, `cards-touch.js`, `frame-edges.js` (marks category pages, hides SVG frame outlines; a group's white frames on one left / right line 白框左右對齊) |
 | `about` | `intro-layout-desktop.js`, `even-margins-desktop.js`, `recommendation-cards.js`, `heading-spacing.js`, `believe-centre.js`, `believe-reveal.js`, `signature-reveal.js`, `portrait-swap.js`, `two-column-lists-phone.js`, `expertise-rules-phone.js`, `signature-swap.js` |
 
