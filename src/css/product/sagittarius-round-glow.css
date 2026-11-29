@@ -7,15 +7,16 @@
    (Joel 2026-11-29 after it went live: "這個呼吸效果太快了，且要從中間發散出") Each wave now starts at the centre, hidden behind
    the photo (0.6x), comes out past the circle's edge and fades at 1.35x - a wave from the middle instead of a halo pulsing in
    place; 7.5s per wave (was 3.6s), the three 2.5s apart, a gentle steady ease. */
-.jcd-sag-urban { --jcd-sag-glow: 92, 110, 140; }    /* Modern Urban Elite: Tranquil Blue-Gray & Platinum */
-.jcd-sag-exec  { --jcd-sag-glow: 185, 156, 83; }    /* Classic Executive: Obsidian Black & Matte Gold */
+/* (Joel 2026-11-29 "光暈太淺了，鮮豔點") same two hues, more saturated: blue-gray 92,110,140 -> 64,108,176; gold 185,156,83 -> 214,166,52 */
+.jcd-sag-urban { --jcd-sag-glow: 64, 108, 176; }    /* Modern Urban Elite: Tranquil Blue-Gray & Platinum */
+.jcd-sag-exec  { --jcd-sag-glow: 214, 166, 52; }    /* Classic Executive: Obsidian Black & Matte Gold */
 .jcd-sag-glow { isolation: isolate; }
 .jcd-sag-halo { position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(closest-side, rgba(var(--jcd-sag-glow), .95), rgba(var(--jcd-sag-glow), .55) 62%, rgba(var(--jcd-sag-glow), 0));
+  background: radial-gradient(closest-side, rgba(var(--jcd-sag-glow), 1), rgba(var(--jcd-sag-glow), .8) 62%, rgba(var(--jcd-sag-glow), 0));
   animation: jcd-sag-halo 7.5s cubic-bezier(.3, .55, .45, 1) infinite; }
 .jcd-sag-halo.b { animation-delay: 2.5s; }
 .jcd-sag-halo.c { animation-delay: 5s; }
-@keyframes jcd-sag-halo { 0% { transform: scale(.6); opacity: 0; } 20% { opacity: 1; } 60% { opacity: .75; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes jcd-sag-halo { 0% { transform: scale(.6); opacity: 0; } 20% { opacity: 1; } 60% { opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .jcd-sag-halo { animation: none; transform: scale(1.18); opacity: .8; }
   .jcd-sag-halo.b, .jcd-sag-halo.c { display: none; }
