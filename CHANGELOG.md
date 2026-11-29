@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### About recommendations: "Former" on every past role 推薦者經歷：每段過去經歷都加 Former
+- Joel: "有些過去的經歷前面都有寫Former，有些只有第一個有Former" → rule A "每個都加". Rule: current role · Former role, company · Former role,
+  company · education (no "Former"). Kuo Kai Liao: "Sr. ID, ASUS" → "Former Sr. ID, ASUS"; Rick Chen: "ASKEY" → "Askey" (one spelling).
+  規則：現職 · Former 職稱, 公司 · Former 職稱, 公司 · 學歷（不加 Former）；Kuo Kai 補上 Former，Rick 的 ASKEY 統一為 Askey。
+- Files 檔案: `src/js/about/recommendation-cards.js` (cards), `site/about/index.html`, `site/m/about/index.html` (hidden original text),
+  built `custom.js`, every page (`?v=`).
+
 ### Home category words bounce when pressed 首頁類別字按下彈一下
 - Joel: "首頁的這幾個，當我按下去要彈一下" (Defense, Networking, Electronics, Lifestyle, Industrial, Experimental). Pressing makes the word
   dip, spring a little past its size and settle (.45s); the page opens 0.26s later so the bounce is seen - still one click / one tap

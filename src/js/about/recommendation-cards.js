@@ -3,6 +3,8 @@
      search engines) but are hidden; the heading stays. Desktop + iPad: featured card + 2 columns; phone: 1 column.
      LINKEDIN: each person's profile URL is `li` below; a card with a URL is a link (opens in a new tab). */
   (function () {
+    /* Roles (Joel 2026-11-29, rule A): current role first; EVERY past role starts with "Former"; education last, without
+       "Former". Each company written one way (Askey). */
     var REC = [
       { n: 'Marcus Kung', r: 'Design Director, Tron Future', x: 'Former ID/PM, OPPO \u00b7 Royal College of Art',
         li: 'https://www.linkedin.com/in/marcus-kung-b15baa6a/',
@@ -10,10 +12,10 @@
       { n: 'Stanley Chai', r: 'Engineering Director, STR8 Industries', x: 'Former R&D Asst. Manager, Tron Future \u00b7 PhD, NYCU',
         li: 'https://www.linkedin.com/in/cychai1995/',
         t: "Joel moves seamlessly from requirements gathering to design execution: iterating quickly, adapting to feedback, and partnering closely with engineering to land on solutions that are both elegant and manufacturable. I\u2019d recommend him without hesitation." },
-      { n: 'Rick Chen', r: 'CPO, Gemtek', x: 'Former Sr. R&D Director, Foxconn \u00b7 Former Sr. R&D Director, ASKEY',
+      { n: 'Rick Chen', r: 'CPO, Gemtek', x: 'Former Sr. R&D Director, Foxconn \u00b7 Former Sr. R&D Director, Askey',
         li: 'https://www.linkedin.com/in/rick-chen-1ba742/',
         t: "Having worked with Joel at Gemtek, I\u2019ve been consistently impressed by his fresh talent and innovative approach. He brings a mature skill set and collaborative spirit that makes him a fantastic team member." },
-      { n: 'Kuo Kai Liao', r: 'Principal Designer, Tron Future', x: 'Former ID, Ubiquiti \u00b7 Sr. ID, ASUS',
+      { n: 'Kuo Kai Liao', r: 'Principal Designer, Tron Future', x: 'Former ID, Ubiquiti \u00b7 Former Sr. ID, ASUS',
         li: 'https://www.linkedin.com/in/kailiao929/',
         t: "Joel is a designer of great potential, whose technical competence is highly regarded by everyone on the team. He demonstrates a strong sense of ownership over his tasks, consistently ensuring top-tier deliverables." },
       { n: 'Ike Tsao', r: 'AVP, 5G Product Line, Gemtek', x: 'Former AVP 5G, Pegatron \u00b7 Former Sr. Director, Askey',
