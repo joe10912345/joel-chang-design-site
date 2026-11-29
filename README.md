@@ -38,7 +38,7 @@ joel-chang-design-site/
 │  └─ css/ORDER.txt, js/ORDER.txt   build order 合併順序
 ├─ private/<page>/content.html   plain text of password-protected pages — git-ignored, never published
 │                             受密碼保護頁面的原稿（不上傳）；加密後的版本在 site/<page>/protected.json
-├─ media-originals/<page>/    full-size originals, named like the site images: <page>-<nn>-<w>x<h>.jpg (not online)
+├─ media-originals/<page>/    full-size originals, named like the site images: <page>-<nn>-<w>x<h>.jpg — ONLY on Joel's Google Drive, not in git / GitHub (Joel 2026-11-29); keep it backed up 原始檔只在雲端硬碟
 │                             原始大圖，一頁一個資料夾，和網站圖片同編號（不上線）；_unused/ = 沒有頁面使用
 ├─ media-new/                 drop new images here for the AI to process 新圖放這裡給 AI 處理
 ├─ preview/

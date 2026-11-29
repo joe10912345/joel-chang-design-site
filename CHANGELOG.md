@@ -11,6 +11,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Repository slimmed: originals on Drive only, unused old images removed from history 精簡 GitHub：原始檔只放雲端、清掉不用的舊圖
+- Joel: "原始檔只放雲端硬碟，github 只放必要的。可清掉舊的圖，不會用到的圖". `media-originals/` is no longer in git (git-ignored, still in
+  the project folder on Google Drive), and every image / video that is not on the site any more (3,604 old paths: 947 originals,
+  old Wix-era and replaced images) was removed from the whole history; code and text history kept, all 225 commits kept, current
+  site files identical. GitHub repository 934 MB → 98 MB. Full backup of the old history:
+  `Joel-Web/joel-chang-design-site-full-history-2026-11-29.bundle` (next to the project folder; `git clone <bundle>` restores it).
+  原始檔不再上 GitHub（只在雲端硬碟），歷史中不再使用的圖片全部清除；程式與文字的歷史、225 個版本都保留，網站檔案完全不變。GitHub 934 MB → 98 MB。
+  舊歷史完整備份在專案資料夾旁的 .bundle 檔。
+- Files 檔案: `.gitignore`, `README.md`, `AGENTS.md`, `ASSETS.md`.
+
 ### About: LinkedIn recommendation cards fade in one by one 推薦卡片逐一滾動顯現
 - Joel: "我發現linkedined 卡片好像沒有逐一滑動顯現的效果，尤其在手機板". The cards are built by script (no Wix id), so the scroll reveal only
   faded the heading. Cards are now marked `data-jcd-reveal` and `scroll-reveal.js` picks such pieces up: computer / iPad the featured

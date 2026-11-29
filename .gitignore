@@ -10,3 +10,5 @@ reference/archive/unused-wix-media/
 
 # Private page content (plain text of password-protected pages; only the encrypted site/<page>/protected.json is published)
 private/
+# Full-size originals live only on Joel's Google Drive, not on GitHub (Joel 2026-11-29: "原始檔只放雲端硬碟，github 只放必要的")
+media-originals/
