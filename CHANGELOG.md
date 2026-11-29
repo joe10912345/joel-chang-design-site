@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Sagittarius round-photo glow: slower, a wave from the centre Sagittarius 圓圖光暈：放慢、從中間發散
+- Joel: "這個呼吸效果太快了，且要從中間發散出". Each wave now starts at the centre behind the photo (0.6x), comes out past the circle
+  and fades at 1.35x (was 0.95x → 1.32x, which read as a halo pulsing in place); 7.5s per wave (was 3.6s), three waves 2.5s apart.
+  每一波從照片後方的圓心長出、越過圓圈後淡出（原本像原地呼吸）；一波 7.5 秒（原 3.6 秒），三波相隔 2.5 秒。
+- Files 檔案: `src/css/product/sagittarius-round-glow.css`, built `custom.css`, every page (`?v=`), `DESIGN-SYSTEM.md`.
+
 ### Sagittarius Laptop: 3D photos, scroll flip, round-photo glow, right pairing Sagittarius：3D 圖片、捲動開合、圓圖光暈、配對修正
 - Joel: "sagittarius 筆電的內文的白底幾張圖做3d效果，可參考 about 大頭照作法" → "hover角度位移，看這個功能就好"; chosen in
   `preview/mockups/sagittarius-3d.html`, then "做進網站". Page stays WHITE (AGENTS rule 9).
