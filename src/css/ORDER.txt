@@ -72,3 +72,4 @@ category/frame-line.css
 category/defense-airshow-caption.css
 home/logo-marquee.css
 product/sagittarius-seam.css
+product/sagittarius-round-glow.css

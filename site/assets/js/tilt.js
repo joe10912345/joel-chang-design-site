@@ -14,8 +14,12 @@
   /* Size-aware: a corner of a wide card moves further than a small card's at the same angle, so each axis is scaled
      so its corner displacement (which grows with size squared under perspective) never exceeds a small card's (reference 412x310, the 3-across networking tiles) at MAX. */
   var REF_W = 412, REF_H = 310;
-  /* Stand-alone photos that tilt too, always at the full MAX angle (About: portrait with its white frame). */
-  var EXTRA = ['comp-mujmtw8h'];
+  /* Stand-alone photos that tilt too, always at the full MAX angle (About: portrait with its white frame).
+     Sagittarius Laptop (Joel 2026-11-29: "白底幾張圖做3d效果，可參考 about 大頭照作法…hover角度位移"): the white-background /
+     cut-out laptop photos 01 (comp-mrir34vr), 05 (comp-mol6lg55), 10 (comp-mol5rwxp), 12 (comp-mol5rwxq) tilt exactly like the
+     portrait (03, 07, 08, 09 left out by Joel; 06 flips with scrolling instead: src/js/product/sagittarius-flip.js).
+     An id that is not on the page is skipped. */
+  var EXTRA = ['comp-mujmtw8h', 'comp-mrir34vr', 'comp-mol6lg55', 'comp-mol5rwxp', 'comp-mol5rwxq'];
   var cards = [], mx = -1e6, my = -1e6, raf = 0;
 
   function Z() { return window.__jcdZoom || 1; }   /* wide-screen page zoom (site.js): screen px per CSS px */

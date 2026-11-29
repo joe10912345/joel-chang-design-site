@@ -1,0 +1,19 @@
+/* ---------- Sagittarius Laptop: glow behind the two round persona photos, every platform (Joel 2026-11-29) ----------
+   Halo layers added by src/js/product/sagittarius-round-glow.js. Each grows from the circle's centre to 1.32x and fades,
+   three staggered (3.6s loop): "光暈動態發散", stronger colour ("明顯點"), only a little past the circle ("小小的即可").
+   Colours = each laptop's own colour, sampled from the product photos (set with preview/mockups/sagittarius-3d.html):
+   Tranquil Blue-Gray (lid 86,92,102, a little more blue so it reads as colour, not shadow) and Matte Gold (hinge).
+   isolation keeps the halos behind the photo but above the section. Reduced motion: one still halo. Page stays white. */
+.jcd-sag-urban { --jcd-sag-glow: 92, 110, 140; }    /* Modern Urban Elite: Tranquil Blue-Gray & Platinum */
+.jcd-sag-exec  { --jcd-sag-glow: 185, 156, 83; }    /* Classic Executive: Obsidian Black & Matte Gold */
+.jcd-sag-glow { isolation: isolate; }
+.jcd-sag-halo { position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(var(--jcd-sag-glow), .95), rgba(var(--jcd-sag-glow), .55) 62%, rgba(var(--jcd-sag-glow), 0));
+  animation: jcd-sag-halo 3.6s cubic-bezier(.2, .7, .2, 1) infinite; }
+.jcd-sag-halo.b { animation-delay: 1.2s; }
+.jcd-sag-halo.c { animation-delay: 2.4s; }
+@keyframes jcd-sag-halo { 0% { transform: scale(.95); opacity: 0; } 15% { opacity: 1; } 55% { opacity: .8; } 100% { transform: scale(1.32); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .jcd-sag-halo { animation: none; transform: scale(1.18); opacity: .8; }
+  .jcd-sag-halo.b, .jcd-sag-halo.c { display: none; }
+}

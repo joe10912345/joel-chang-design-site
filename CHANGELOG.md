@@ -11,6 +11,26 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Sagittarius Laptop: 3D photos, scroll flip, round-photo glow, right pairing Sagittarius：3D 圖片、捲動開合、圓圖光暈、配對修正
+- Joel: "sagittarius 筆電的內文的白底幾張圖做3d效果，可參考 about 大頭照作法" → "hover角度位移，看這個功能就好"; chosen in
+  `preview/mockups/sagittarius-3d.html`, then "做進網站". Page stays WHITE (AGENTS rule 9).
+  - Hover tilt (computer mouse, exactly the About portrait's `tilt.js`): photos 01, 05, 10, 12 (03, 07, 08, 09 left out by Joel).
+    `tilt.js` now also loaded on this page; its `EXTRA` list has these ids.
+  - Photo 06 (top view of the keyboard) opens and closes with scrolling, like Joel's Wix page ("剛滾下去時很大，畫面中間正常，滾下去再變大"):
+    values measured on the Wix page, then softened by Joel ("透視變形太大了" → "大點"): perspective 0.8 × photo width, at most 58°.
+    Phone, iPad and computer.
+  - Round persona photos: a glow spreads out behind them ("光暈動態發散"), in each laptop's colour ("各自產品的主題顏色": Tranquil
+    Blue-Gray / Matte Gold), stronger ("明顯點") and only a little past the circle ("小小的即可"). Phone, iPad and computer.
+  - Content fix ("圓形圖片放反了，交換位置"): the two round photos swapped (blue jacket → Modern Urban Elite, grey suit → Classic
+    Executive); on the phone also the two laptop photos and the two colour lines, which were swapped too.
+  - Reduced motion: no flip, still glow (tilt is off there already).
+  電腦滑鼠滑過 01、05、10、12 會像 About 大頭照一樣傾斜；06 隨捲動開合（從 Wix 實測再依 Joel 調整強度）；兩張圓圖背後有各自產品色的光暈
+  向外擴散一小圈；圓圖位置交換，手機版的筆電照片與配色副標題也換回正確位置。頁面維持白底。
+- Files 檔案: `site/assets/js/tilt.js`, `src/js/product/sagittarius-flip.js` (new), `src/js/product/sagittarius-round-glow.js` (new),
+  `src/css/product/sagittarius-round-glow.css` (new), `src/js/ORDER.txt`, `src/css/ORDER.txt`, `site/sagittarius-laptop/index.html`
+  + `site/m/sagittarius-laptop/index.html` (photo swaps, colour lines, tilt.js), built `custom.css` / `custom.js`, every page (`?v=`),
+  `DESIGN-SYSTEM.md`, `src/README.md`.
+
 ### Sagittarius Laptop: thin white line above the info table removed Sagittarius 資訊表上方的細白線
 - Joel: "白底背景的產品說明跟分工的白線上有一條很細的白線，應該是section的邊緣。請幫我修，但不要動到其他白色的頁面". Sagittarius is a
   light page (white page background, AGENTS rule 9). Its black intro section and black info-table section meet on a half pixel

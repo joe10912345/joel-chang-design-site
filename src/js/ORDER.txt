@@ -51,3 +51,5 @@ global/text-anchors.js
 global/old-arrows-off.js
 home/logo-marquee.js
 global/boot-reveal.js
+product/sagittarius-flip.js
+product/sagittarius-round-glow.js

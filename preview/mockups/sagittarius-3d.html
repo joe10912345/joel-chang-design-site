@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagittarius 3D 圖片 mockup</title>
+<!-- Mockup only (Joel 2026-11-29: "sagittarius 筆電的內文的白底幾張圖做3d效果，可參考 about 大頭照作法" → "大頭照有兩個特效，hover角度位移，看這個功能就好"):
+     the real Sagittarius Laptop page in device frames; its white-background / cut-out laptop images get EXACTLY the About portrait's
+     hover tilt: the site's own tilt.js is loaded into the frame with those images as its EXTRA list (MAX 3°, perspective 1100px,
+     outline kept in place). Computer mouse only, like the portrait. The page stays WHITE (AGENTS rule 9).
+     Open http://localhost:8766/preview/mockups/sagittarius-3d.html ?d=all|phone|ipad|ipadl|desktop &v=on|now -->
+<style>
+  :root { color-scheme: dark; --bg:#111; --fg:#ddd; --mut:#888; --jcd-blue:#0062D9; --jcd-blue-rgb:0,98,217; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui, "Microsoft JhengHei", sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 12px; border-bottom:1px solid #222; }
+  header a, header button, header select { background:#1c1c1c; color:var(--fg); border:1px solid #333; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none; cursor:pointer; }
+  header a.on, header button.on { border-color:var(--jcd-blue); background:rgba(var(--jcd-blue-rgb),.22); color:#fff; }
+  header label { display:inline-flex; gap:5px; align-items:center; border:1px solid #333; border-radius:4px; padding:4px 9px; cursor:pointer; }
+  header label:has(input:checked) { border-color:var(--jcd-blue); color:#fff; }
+  header input { accent-color:var(--jcd-blue); margin:0; }
+  header .lab { color:var(--mut); margin-left:6px; } header .sp { flex:1; }
+  #desc { padding:6px 12px 0; color:#c9cad2; font-size:12.5px; } #desc b { color:#fff; }
+  main { display:flex; gap:16px; justify-content:center; align-items:flex-start; padding:12px; height:calc(100% - 92px); overflow:auto; }
+  .dev { display:flex; flex-direction:column; align-items:center; gap:6px; } .dev b { font-weight:600; } .dev span { color:var(--mut); }
+  .box { position:relative; overflow:hidden; border:1px solid #333; border-radius:10px; background:#fff; }
+  .box iframe { position:absolute; left:0; top:0; border:0; transform-origin:0 0; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <a data-d="all">全部並排</a><a data-d="phone">手機</a><a data-d="ipad">iPad 直</a><a data-d="ipadl">iPad 橫</a><a data-d="desktop">電腦</a>
+  <span class="lab">效果</span>
+  <button data-v="now">現況</button>
+  <button data-v="on">大頭照的角度位移</button>
+  <label><input type="checkbox" id="mark">標出套用的圖</label>
+  <span class="lab">圓圖光暈</span>
+  <button data-g="theme">各自產品色</button>
+  <button data-g="blue">品牌藍</button>
+  <button data-g="gold">霧金</button>
+  <button data-g="grey">中性灰</button>
+  <button data-g="off">無</button>
+  <span class="sp"></span>
+  <select id="goto"><option value="">捲到…</option></select>
+  <button id="reload">重新整理</button>
+</header>
+<div id="desc"><b>和 About 大頭照完全同一個效果</b>（網站的 tilt.js）：電腦上滑鼠移到筆電圖上，圖片朝游標方向傾斜最多 3°（透視 1100px），外框位置不飄；移開慢慢回正。套用 4 張白底／去背的筆電圖（01、05、10、12；Joel 2026-11-29 拿掉 03、07、08、09）。<br><b>06 俯視鍵盤：照 Wix 版的捲動開合</b>：剛捲到時上緣（螢幕）朝你翻出、看起來很大；到畫面中間是正常平面；再往下捲，下緣（觸控板）朝你翻出變大——像筆電開合。三平台都有（跟著捲動，不需要滑鼠）；角度與透視是從 Wix 頁實測的數值。<b>手機與 iPad 觸控和大頭照一樣不做傾斜</b>（滑鼠才有）；請在「電腦」框裡用滑鼠試。<br><b>圓形人物圖（11、13）</b>：背後一圈柔和光暈由圓心向外擴散、淡出，三層交錯循環（約 3.6 秒一圈），三平台都有；系統「減少動態」時改為靜止光暈。預設「各自產品色」：左（Modern Urban Elite）藍灰、右（Classic Executive）霧金，顏色取自產品照；上方可切換比較。<br><b>內容修正（mockup 已套用）</b>：兩張圓圖交換位置（藍外套 → Modern Urban Elite、灰西裝 → Classic Executive）；手機版另外把放反的筆電照片 10／12 與兩行配色副標題也換回正確位置。</div>
+<main id="main"></main>
+<script src="../../site/assets/js/jcd-config.js"></script>
+<script>
+/* Frames as preview/devices.html (Joel 2026-11-29): iPad widths from jcd-config.js. */
+var SITE = location.origin + '/site', qs = new URLSearchParams(location.search), SLUG = 'sagittarius-laptop';
+var TW = JCD_CONFIG.tabletWidth(SLUG, false), TWP = JCD_CONFIG.tabletWidth(SLUG, true);
+var DEV = {
+  phone:   { name:'手機', note:'320 版面・無傾斜（同大頭照）', w:320, h:693 },
+  ipad:    { name:'iPad Air 11 直向', note:'觸控・無傾斜', w:TWP, h:Math.round(TWP * 1180 / 820) },
+  ipadl:   { name:'iPad Air 11 橫向', note:'觸控・無傾斜', w:TW, h:Math.round(TW * 820 / 1180) },
+  desktop: { name:'電腦 1920×1080', note:'滑鼠移到筆電圖上', w:1920, h:1080 }
+};
+var d = DEV[qs.get('d')] ? qs.get('d') : 'all', V = qs.get('v') === 'now' ? 'now' : 'on', frames = [];
+var IMGS = { '01': '兩台並排', '05': '上蓋', '06': '俯視鍵盤（捲動開合）','10': '360° 翻轉（藍）', '12': '360° 翻轉（黑）', '11': '圓圖（左）', '13': '圓圖（右）' };
+/* glow colours for the round photos (Joel 2026-11-29): brand blue (--jcd-blue), matte gold (the section's "Matte Gold"), neutral grey */
+var GLOWS = { blue: '0, 98, 217', gold: '176, 141, 87', grey: '110, 112, 122',
+  /* Joel 2026-11-29 "各自產品的主題顏色": each circle in its own laptop's colour, sampled from the product photos -
+     after the swap (fixPairs): 13 sits with Modern Urban Elite = Tranquil Blue-Gray (lid 86,92,102, a little more blue so it
+     reads as colour, not shadow); 11 sits with Classic Executive = Matte Gold (hinge 185,156,83) */
+  theme: { '13': '92, 110, 140', '11': '185, 156, 83' } };
+var G = GLOWS[qs.get('g')] || qs.get('g') === 'off' ? qs.get('g') : 'theme';
+function url() { return '?d=' + d + '&v=' + V + '&g=' + G; }
+function setG(g) {
+  G = g; history.replaceState(null, '', url());
+  document.querySelectorAll('header button[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === g); });
+  frames.forEach(function (f) { try { f.contentWindow.__jcdGlow(g === 'off' ? null : GLOWS[g]); } catch (e) {} });
+}
+document.querySelectorAll('header button[data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === G); b.onclick = function () { setG(b.dataset.g); }; });
+document.querySelectorAll('header a').forEach(function (a) { a.className = a.dataset.d === d ? 'on' : ''; a.onclick = function (e) { e.preventDefault(); d = a.dataset.d; location.search = url(); }; });
+document.querySelectorAll('header button[data-v]').forEach(function (b) {
+  b.classList.toggle('on', b.dataset.v === V);
+  b.onclick = function () { V = b.dataset.v; history.replaceState(null, '', url()); document.querySelectorAll('header button[data-v]').forEach(function (x) { x.classList.toggle('on', x === b); }); build(); };
+});
+document.getElementById('mark').onchange = function () { var m = this.checked; frames.forEach(function (f) { try { f.contentWindow.__jcdMark(m); } catch (e) {} }); };
+var gs = document.getElementById('goto');
+Object.keys(IMGS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k + ' ' + IMGS[k]; gs.appendChild(o); });
+gs.onchange = function () { var v = this.value; frames.forEach(function (f) { try { f.contentWindow.__jcdGo(v); } catch (e) {} }); this.value = ''; };
+document.getElementById('reload').onclick = function () { build(); };
+
+var TILT = null;   /* the site's own tilt.js source */
+fetch(SITE + '/assets/js/tilt.js').then(function (r) { return r.text(); }).then(function (t) { TILT = t; build(); });
+
+/* Content fix shown in the mockup (Joel 2026-11-29 "圓形圖片放反了，交換位置"). Right pairing:
+   Modern Urban Elite = blue-gray laptop 10 + round photo 13 (man in the blue jacket) + "Tranquil Blue-Gray & Platinum";
+   Classic Executive = black laptop 12 + round photo 11 (grey suit) + "Obsidian Black & Matte Gold".
+   Computer: only the round photos 11 / 13 were swapped. Phone: round photos, laptop photos 10 / 12 and the two colour lines were swapped. */
+function fixPairs(doc, phone) {
+  function swapImgs(a, b) {
+    var A = null, B = null;
+    [].forEach.call(doc.querySelectorAll('img'), function (i) { var s = i.getAttribute('src') || ''; if (s.indexOf(a) >= 0) A = i; else if (s.indexOf(b) >= 0) B = i; });
+    if (!A || !B) return;
+    ['src', 'srcset', 'alt'].forEach(function (k) { var x = A.getAttribute(k), y = B.getAttribute(k);
+      if (y === null) A.removeAttribute(k); else A.setAttribute(k, y); if (x === null) B.removeAttribute(k); else B.setAttribute(k, x); });
+  }
+  swapImgs('sagittarius-laptop-11-', 'sagittarius-laptop-13-');
+  if (!phone) return;
+  swapImgs('sagittarius-laptop-10-', 'sagittarius-laptop-12-');
+  var t = [], tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = tw.nextNode())) if (/^\s*(Obsidian Black & Matte Gold|Tranquil Blue-Gray & Platinum)\s*$/.test(n.textContent)) t.push(n);
+  if (t.length === 2) { var x = t[0].textContent; t[0].textContent = t[1].textContent; t[1].textContent = x; }
+}
+
+/* Runs INSIDE each frame: labels the picked images, then (computer frame, effect on) runs tilt.js with them as EXTRA. */
+function setupFrame(f, tilt) {
+  fixPairs(f.contentDocument, /\/m\//.test(f.contentWindow.location.pathname));
+  var w = f.contentWindow, doc = f.contentDocument, PICK = /sagittarius-laptop-(01|05|10|12)-/, ids = [], by = {};   /* 06 now scroll-flips instead (below) */
+  var st = doc.createElement('style');
+  st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}' +
+    '.j3m{outline:1px dashed #0062D9;outline-offset:4px}.j3m::after{content:attr(data-j3d);position:absolute;left:6px;top:6px;z-index:9;font:600 11px system-ui;color:#fff;background:#0062D9;padding:1px 6px;border-radius:2px}';
+  doc.head.appendChild(st);
+  [].forEach.call(doc.querySelectorAll('img'), function (img) {
+    var m = (img.currentSrc || img.src).match(PICK); if (!m) return;
+    var c = img.closest('[id^="comp-"]'); if (!c || !c.getBoundingClientRect().width) return;
+    if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+    c.setAttribute('data-j3d', m[1]); ids.push(c.id); by[m[1]] = c;
+  });
+  w.__jcdMark = function (on) { ids.forEach(function (id) { doc.getElementById(id).classList.toggle('j3m', on); }); };
+  w.__jcdGo = function (n) { var c = by[n]; if (!c) return; var r = c.getBoundingClientRect(); w.scrollTo({ top: w.scrollY + r.top - w.innerHeight * .25 }); };
+  w.__jcdMark(document.getElementById('mark').checked);
+
+  /* Round persona photos 11 / 13 (Joel 2026-11-29: "這兩張圓圈圖背景要光暈動態發散"): three soft halos behind the circle grow from
+     the centre outward and fade, staggered, in a loop. isolation keeps them inside the photo's own stacking (above the white
+     section, below the photo). All devices; reduced motion = one still halo. */
+  var gst = doc.createElement('style');
+  gst.textContent = '.jgl{isolation:isolate}' +
+    '.jgl-h{position:absolute;inset:0;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;' +
+      'background:radial-gradient(closest-side,rgba(var(--jgl),.95),rgba(var(--jgl),.55) 62%,rgba(var(--jgl),0));animation:jgl 3.6s cubic-bezier(.2,.7,.2,1) infinite}' +
+    /* Joel 2026-11-29 "光暈太透明了，明顯點": stronger colour (.5/.2 -> .95/.55), fades later;
+       then "擴散範圍太大了，小小的即可": spreads only a little past the circle (2.05x -> 1.32x) */
+    '.jgl-h.b{animation-delay:1.2s}.jgl-h.c{animation-delay:2.4s}' +
+    '@keyframes jgl{0%{transform:scale(.95);opacity:0}15%{opacity:1}55%{opacity:.8}100%{transform:scale(1.32);opacity:0}}' +
+    '@media (prefers-reduced-motion:reduce){.jgl-h{animation:none;transform:scale(1.18);opacity:.8}.jgl-h.b,.jgl-h.c{display:none}}' +
+    '.jgl-off .jgl-h{display:none}';
+  doc.head.appendChild(gst);
+  var rounds = [];
+  [].forEach.call(doc.querySelectorAll('img'), function (img) {
+    var m = (img.currentSrc || img.src).match(/sagittarius-laptop-(11|13)-/); if (!m) return;
+    var c = img.closest('[id^="comp-"]'); if (!c || !c.getBoundingClientRect().width || c.classList.contains('jgl')) return;
+    if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+    c.classList.add('jgl'); c.setAttribute('data-j3d', m[1]); by[m[1]] = c;
+    ['a', 'b', 'c'].forEach(function (k) { var h = doc.createElement('div'); h.className = 'jgl-h ' + k; c.insertBefore(h, c.firstChild); });
+    rounds.push(c);
+  });
+  /* rgb = one colour for both, or { '11': rgb, '13': rgb } = each circle its own product colour */
+  w.__jcdGlow = function (rgb) { rounds.forEach(function (c) { var v = rgb && typeof rgb === 'object' ? rgb[c.getAttribute('data-j3d')] : rgb;
+    c.classList.toggle('jgl-off', !v); if (v) c.style.setProperty('--jgl', v); }); };
+  w.__jcdGlow(G === 'off' ? null : GLOWS[G]);
+
+  /* One-direction tilt (Joel 2026-11-29): the pointer offset is projected onto one screen direction, so the photo only tips
+     along that line. 06 top view of the keyboard: 90° = straight up/down. (07 had an 18° diagonal; Joel 2026-11-29 removed 07's effect.) */
+  var DIR = {};   /* (06 had 90° = up/down only; Joel 2026-11-29 replaced it with the scroll flip below) */
+
+  /* 06 top view of the keyboard: scroll flip copied from Joel's Wix page (Joel 2026-11-29: "滑鼠滾動時，剛滾下去時很大，
+     畫面中間正常，滾下去再變大…開合效果"). Measured on the Wix page: perspective ≈ 0.44 × the photo width (500px on 1131px),
+     rotateX about the photo centre; flat when its centre is at ~55% of the screen height; entering from below the top edge
+     comes toward you (to −51° at the bottom), leaving upward the bottom edge does (to +68° near the top) - the lid "opens"
+     and "closes". All devices (it follows scrolling, not the mouse); off with reduced motion. */
+  (function () {
+    var img = null; [].forEach.call(doc.querySelectorAll('img'), function (i) { if (/sagittarius-laptop-06-/.test(i.currentSrc || i.src) && i.getBoundingClientRect().width) img = i; });
+    if (!img) return;
+    var comp = img.closest('[id^="comp-"]'), el = comp.firstElementChild || comp;
+    comp.setAttribute('data-j3d', '06'); by['06'] = comp;
+    if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.style.transformOrigin = '50% 50%'; el.style.willChange = 'transform';
+    function upd() {
+      if (V === 'now') { el.style.transform = ''; return; }
+      var r = comp.getBoundingClientRect(), k = (r.top + r.height / 2) / w.innerHeight;   /* 0 = top of screen, 1 = bottom */
+      /* Joel 2026-11-29 "透視變形太大了": camera 3x further away (perspective 0.44 -> 1.3 x photo width) and at most 50°
+         (was 68°), so the near edge grows much less - still opens and closes, without the strong keystone;
+         then "大點": in between - perspective 0.8 x photo width, at most 58° */
+      var a = Math.max(-58, Math.min(58, -75 * (k - .55)));
+      el.style.transform = 'perspective(' + Math.round(comp.offsetWidth * .8) + 'px) rotateX(' + a.toFixed(2) + 'deg)';
+    }
+    w.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', upd); upd();
+    w.__jcdFlip = upd;
+  })();
+  if (tilt && TILT) w.eval(TILT
+    .replace(/var EXTRA = \[[^\]]*\];/, 'var EXTRA = ' + JSON.stringify(ids) + '; var DIR = ' + JSON.stringify(DIR) + ';')
+    .replace('c.ty = nx * c.maxY; c.tx = -ny * c.maxX;',
+      'if (DIR[c.hb.id] != null) { var da = DIR[c.hb.id] * Math.PI / 180, tt = nx * Math.cos(da) + ny * Math.sin(da); nx = tt * Math.cos(da); ny = tt * Math.sin(da); } c.ty = nx * c.maxY; c.tx = -ny * c.maxX;'));
+  return ids.length;
+}
+
+var main = document.getElementById('main');
+function build() {
+  if (TILT === null) return;
+  main.innerHTML = ''; frames = [];
+  var list = d === 'all' ? ['phone', 'ipad', 'ipadl', 'desktop'] : [d];
+  var W = main.clientWidth - 24 - 16 * (list.length - 1), H = main.clientHeight - 24 - 40;
+  var ratio = list.reduce(function (s, k) { return s + DEV[k].w / DEV[k].h; }, 0), h = Math.min(H, W / ratio);
+  list.forEach(function (k) {
+    var v = DEV[k], s = h / v.h, wrap = document.createElement('div'); wrap.className = 'dev';
+    wrap.innerHTML = '<div><b>' + v.name + '</b> <span>' + v.note + '</span></div>';
+    var box = document.createElement('div'); box.className = 'box'; box.style.width = Math.round(v.w * s) + 'px'; box.style.height = Math.round(v.h * s) + 'px';
+    var f = document.createElement('iframe'); f.width = v.w; f.height = v.h; f.style.transform = 'scale(' + s + ')';
+    f.src = SITE + '/' + SLUG + '/?' + (k === 'ipad' || k === 'ipadl' ? 'tablet=1&' : '') + 'pv=' + Date.now();
+    f.addEventListener('load', function () {
+      try {
+        [].forEach.call(f.contentDocument.querySelectorAll('img[loading="lazy"]'), function (i) { i.loading = 'eager'; });   /* so every picked image has its size */
+        setTimeout(function () { f._n = setupFrame(f, V === 'on' && k === 'desktop'); }, 1500);
+      } catch (e) { console.error(e); }
+    });
+    box.appendChild(f); wrap.appendChild(box); main.appendChild(wrap); frames.push(f);
+  });
+}
+var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+</script>
+</body>
+</html>
