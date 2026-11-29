@@ -1,0 +1,19 @@
+/* ---------- About signature: "Joel Chang" -> "Tzu I Chang" on hover / press-and-hold (Joel 2026-11-29) ----------
+   Second image added by src/js/about/signature-swap.js. It fills the same box, left-aligned and centred in height (its
+   ratio is wider than the box), and cross-fades like the About portrait (.6s; touch .35s). The first signature fades out
+   under it: the reveal rule (signature-reveal.css) sets transition with !important, so the opacity fade is added here with
+   the same strength and the reveal's mask transition kept. */
+.jcd-sigswap .jcd-sigswap-b { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; object-position: 0 50%;
+  opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+#comp-mujp6oap.jcd-sigswap #img_comp-mujp6oap { transition: opacity .6s ease !important; }
+#comp-mujp6oap.jcd-sigswap #img_comp-mujp6oap.jcd-sig-in {
+  transition: -webkit-mask-position 1.6s cubic-bezier(.45, .05, .35, 1), mask-position 1.6s cubic-bezier(.45, .05, .35, 1), opacity .6s ease !important; }
+@media (hover: hover) and (pointer: fine) {
+  .jcd-sigswap:not(.jcd-sigswap-touch):hover .jcd-sigswap-b { opacity: 1; }
+  .jcd-sigswap:not(.jcd-sigswap-touch):hover #img_comp-mujp6oap { opacity: 0 !important; }
+}
+.jcd-sigswap.jcd-on .jcd-sigswap-b { opacity: 1; }
+.jcd-sigswap.jcd-on #img_comp-mujp6oap { opacity: 0 !important; }
+.jcd-sigswap-touch { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.jcd-sigswap-touch img { -webkit-touch-callout: none; pointer-events: none; }
+.jcd-sigswap-touch .jcd-sigswap-b { transition-duration: .35s; }

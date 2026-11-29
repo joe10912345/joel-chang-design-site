@@ -53,3 +53,4 @@ home/logo-marquee.js
 global/boot-reveal.js
 product/sagittarius-flip.js
 product/sagittarius-round-glow.js
+about/signature-swap.js

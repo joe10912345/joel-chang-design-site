@@ -11,6 +11,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### About: signature changes to "Tzu I Chang" on hover About 簽名滑過換圖
+- Joel: "about 的joel chang簽名，滑鼠hover上去後請變成這張圖" (file in `media-new/`). With the mouse on the "Joel Chang" signature it
+  cross-fades to the "Tzu I Chang" signature, like the About portrait; touch (phone, iPad): press and hold, let go to return.
+  The new signature fits the same box (left-aligned, centred in height), so nothing moves; the left-to-right reveal still plays.
+  滑鼠移到「Joel Chang」簽名上會淡入「Tzu I Chang」簽名（同大頭照做法）；手機、iPad 按住換圖、放開換回。新簽名放在原本的框內，版面不動。
+- Image 圖片: `media-originals/about/about-07-1068x218.png` (original, not in git) → `site/assets/media/about/about-07-1068x218.webp`
+  (WebP q86, transparency kept), recorded in `reference/media-map.json`; `data-jcd-alt` on the signature in both About pages.
+- Files 檔案: `src/js/about/signature-swap.js` (new), `src/css/about/signature-swap.css` (new), `src/js/ORDER.txt`, `src/css/ORDER.txt`,
+  `site/about/index.html`, `site/m/about/index.html`, built `custom.css` / `custom.js`, every page (`?v=`), `DESIGN-SYSTEM.md`, `src/README.md`.
+
 ### Sagittarius round-photo glow: slower, a wave from the centre Sagittarius 圓圖光暈：放慢、從中間發散
 - Then "光暈太淺了，鮮豔點": same hues, more saturated (blue-gray 64,108,176; gold 214,166,52) and stronger (1 / .8 colour, .9 mid-wave).
   之後依「鮮豔點」：同色相提高飽和度（藍灰 64,108,176、金 214,166,52），光暈更濃。
