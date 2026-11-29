@@ -14,6 +14,8 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 ### Sagittarius round-photo glow: slower, a wave from the centre Sagittarius 圓圖光暈：放慢、從中間發散
 - Then "光暈太淺了，鮮豔點": same hues, more saturated (blue-gray 64,108,176; gold 214,166,52) and stronger (1 / .8 colour, .9 mid-wave).
   之後依「鮮豔點」：同色相提高飽和度（藍灰 64,108,176、金 214,166,52），光暈更濃。
+- Then "剛剛的圓圖光暈太粗了，縮小點": the wave ends at 1.2x the circle (was 1.35x), a thinner ring; still glow 1.1x.
+  之後依「太粗了，縮小點」：擴散終點 1.35 倍 → 1.2 倍，光暈帶變細。
 - Joel: "這個呼吸效果太快了，且要從中間發散出". Each wave now starts at the centre behind the photo (0.6x), comes out past the circle
   and fades at 1.35x (was 0.95x → 1.32x, which read as a halo pulsing in place); 7.5s per wave (was 3.6s), three waves 2.5s apart.
   每一波從照片後方的圓心長出、越過圓圈後淡出（原本像原地呼吸）；一波 7.5 秒（原 3.6 秒），三波相隔 2.5 秒。

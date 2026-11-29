@@ -148,7 +148,7 @@ Other rules 其他:
 | About portrait 大頭照 | Black-and-white; hover (computer) / press-and-hold (touch) shows the colour photo. 黑白，滑過或按住變彩色 |
 | Photo hover tilt 照片滑過傾斜 | `tilt.js` (computer mouse only, like the About portrait): tilts toward the pointer, at most 3°, perspective 1100px, outline kept in place. Used on the About portrait and Sagittarius photos 01, 05, 10, 12 (list `EXTRA` in tilt.js). 只限電腦滑鼠，最多 3°，用在 About 大頭照與 Sagittarius 01、05、10、12 |
 | Scroll flip 捲動開合 | Sagittarius photo 06: rotateX with scrolling (flat at 55% of the screen, perspective 0.8 × photo width, at most 58°), every platform, still with reduced motion (`sagittarius-flip.js`). 06 隨捲動開合，三平台 |
-| Round photo glow 圓圖光暈 | Sagittarius persona photos: three waves come out from the centre (0.6× behind the photo → 1.35×) and fade, 7.5s each, 2.5s apart, in each laptop's colour (Tranquil Blue-Gray / Matte Gold), every platform (`sagittarius-round-glow.*`). 光暈用各自產品色、只擴散一小圈 |
+| Round photo glow 圓圖光暈 | Sagittarius persona photos: three waves come out from the centre (0.6× behind the photo → 1.2×) and fade, 7.5s each, 2.5s apart, in each laptop's colour (Tranquil Blue-Gray / Matte Gold), every platform (`sagittarius-round-glow.*`). 光暈用各自產品色、只擴散一小圈 |
 | Selection / context menu 選字與右鍵 | Disabled site-wide (form fields excepted). 全站禁止（表單除外） |
 | Tooltips 提示框 | None: no `title` attributes (no file names on hover). 不顯示任何 title |
 | Reduced motion 減少動態 | Every looping/moving effect off under `prefers-reduced-motion`. |

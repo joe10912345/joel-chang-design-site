@@ -16,8 +16,8 @@
   animation: jcd-sag-halo 7.5s cubic-bezier(.3, .55, .45, 1) infinite; }
 .jcd-sag-halo.b { animation-delay: 2.5s; }
 .jcd-sag-halo.c { animation-delay: 5s; }
-@keyframes jcd-sag-halo { 0% { transform: scale(.6); opacity: 0; } 20% { opacity: 1; } 60% { opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes jcd-sag-halo { 0% { transform: scale(.6); opacity: 0; } 20% { opacity: 1; } 60% { opacity: .9; } 100% { transform: scale(1.2); opacity: 0; } }   /* "太粗了，縮小點": 1.35x -> 1.2x */
 @media (prefers-reduced-motion: reduce) {
-  .jcd-sag-halo { animation: none; transform: scale(1.18); opacity: .8; }
+  .jcd-sag-halo { animation: none; transform: scale(1.1); opacity: .8; }
   .jcd-sag-halo.b, .jcd-sag-halo.c { display: none; }
 }
