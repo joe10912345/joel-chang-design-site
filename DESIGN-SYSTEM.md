@@ -142,7 +142,7 @@ Other rules 其他:
 | Linked category cards 有連結的類別卡 | Whole card is clickable (photo included) on every platform; photo zooms 1.06 inside its frame on hover/press; round frosted >> (40px) on hover (computer) / always (touch). 整張卡可點；照片在框內放大 1.06；圓形 >> |
 | Cards that are not links 無連結卡片 | Subtle hover only, default cursor, no >>. 只有低調滑過 |
 | Round >> 圓形 >> | Fills blue left → right (.9s) while hovered / pressed; click opens at once. 滑過／按住時由左到右填藍 |
-| Home category words 首頁類別字 | Computer/iPad: scale 1.05 on hover, pressed = blue, no fill. Phone: grey press fill. |
+| Home category words 首頁類別字 | Computer/iPad: scale 1.05 on hover, pressed = blue, no fill. Phone: grey press fill. Every platform: a short bounce when pressed (dip, spring past, settle, .45s), the page opens 0.26s later so it is seen (Joel 2026-11-29). 按下彈一下，0.26 秒後換頁 |
 | Home Selected grid 精選 12 格 | Spotlight: hovered tile bright + photo 1.06 + white line + name + >>; others brightness .38. Touch: name + >> always. Round >> 26px computer / 34px iPad / 22px phone 圓圈尺寸. |
 | Home client logos 首頁合作品牌 logo | Marquee: 3 rows on every device in the wall's box, alternate directions, ends faded, ~20 px/s (phone 14) + faster while scrolling; mouse over a row = pause (hovered logo brighter); drag / fling sideways (touch-action pan-y); every tile gap equal; reduced motion = still image (`home/logo-marquee`). 跑馬燈：三平台 3 排、交錯流動、兩端淡出；捲動加快；滑鼠停留暫停；可左右拖動；減少動態時靜止 |
 | About portrait 大頭照 | Black-and-white; hover (computer) / press-and-hold (touch) shows the colour photo. 黑白，滑過或按住變彩色 |

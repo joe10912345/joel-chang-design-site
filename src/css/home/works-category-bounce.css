@@ -1,0 +1,7 @@
+/* ---------- Home "Works" category words: bounce when pressed, every platform (Joel 2026-11-29: "按下去要彈一下") ----------
+   .jcd-pop is added on press by src/js/home/works-category-bounce.js: the word dips, springs past its size and settles
+   (.45s). Keeps the computer's blue press and the phone's grey press fill (works-category-hover.css / -buttons.css). */
+a[data-jcd-bounce] .StylableButton2545352419__label { display: inline-block; }
+a[data-jcd-bounce].jcd-pop .StylableButton2545352419__label { animation: jcd-cat-pop .45s cubic-bezier(.3, .7, .3, 1); }
+@keyframes jcd-cat-pop { 0% { transform: scale(1); } 25% { transform: scale(.88); } 60% { transform: scale(1.12); } 82% { transform: scale(.97); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { a[data-jcd-bounce].jcd-pop .StylableButton2545352419__label { animation: none; } }

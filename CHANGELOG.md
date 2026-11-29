@@ -11,6 +11,15 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-29
 
+### Home category words bounce when pressed 首頁類別字按下彈一下
+- Joel: "首頁的這幾個，當我按下去要彈一下" (Defense, Networking, Electronics, Lifestyle, Industrial, Experimental). Pressing makes the word
+  dip, spring a little past its size and settle (.45s); the page opens 0.26s later so the bounce is seen - still one click / one tap
+  (touch taps through one-tap-links.js, which now waits for links marked data-jcd-bounce). Blue press (computer/iPad) and grey press
+  (phone) kept; reduced motion: no bounce, no wait. Phone, iPad and computer.
+  按下時文字先縮、彈過頭再回原樣（0.45 秒），0.26 秒後換頁讓彈跳看得到；仍是點一下就換頁。三平台。
+- Files 檔案: `src/js/home/works-category-bounce.js` (new), `src/css/home/works-category-bounce.css` (new), `src/js/global/one-tap-links.js`,
+  `src/js/ORDER.txt`, `src/css/ORDER.txt`, built `custom.css` / `custom.js`, every page (`?v=`), `DESIGN-SYSTEM.md`, `src/README.md`.
+
 ### About: signature changes to "Tzu I Chang" on hover About 簽名滑過換圖
 - Joel: "about 的joel chang簽名，滑鼠hover上去後請變成這張圖" (file in `media-new/`). With the mouse on the "Joel Chang" signature it
   cross-fades to the "Tzu I Chang" signature, like the About portrait; touch (phone, iPad): press and hold, let go to return.

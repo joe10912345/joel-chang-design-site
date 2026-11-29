@@ -41,7 +41,10 @@
       var href = el.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(href)) return;
       e.preventDefault();   /* no hover-first tap, no second (late) click */
-      if (el.target === '_blank') window.open(el.href, '_blank', 'noopener'); else location.href = el.href;
+      if (el.target === '_blank') { window.open(el.href, '_blank', 'noopener'); return; }
+      /* home category words bounce first (Joel 2026-11-29, home/works-category-bounce.js sets the wait) */
+      var go = el.href, wait = el.hasAttribute('data-jcd-bounce') ? (window.__jcdBounceWait || 0) : 0;
+      if (wait) setTimeout(function () { location.href = go; }, wait); else location.href = go;
     }, { passive: false, capture: true });
   });
 

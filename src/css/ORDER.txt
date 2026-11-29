@@ -74,3 +74,4 @@ home/logo-marquee.css
 product/sagittarius-seam.css
 product/sagittarius-round-glow.css
 about/signature-swap.css
+home/works-category-bounce.css
