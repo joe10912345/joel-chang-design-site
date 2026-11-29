@@ -9,6 +9,15 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-11-29
+
+### About: LinkedIn recommendation cards fade in one by one 推薦卡片逐一滾動顯現
+- Joel: "我發現linkedined 卡片好像沒有逐一滑動顯現的效果，尤其在手機板". The cards are built by script (no Wix id), so the scroll reveal only
+  faded the heading. Cards are now marked `data-jcd-reveal` and `scroll-reveal.js` picks such pieces up: computer / iPad the featured
+  card, then each row of two together; phone the 5 cards one by one. Hover lift kept.
+  推薦卡片由程式產生、原本沒有滾動顯現；現在每張卡各自顯現：電腦／iPad 主卡後每列兩張一起，手機 5 張依序出現；滑過上浮效果保留。
+- Files 檔案: `src/js/about/recommendation-cards.js`, `src/js/global/scroll-reveal.js`, `src/css/about/recommendation-cards.css`.
+
 ## 2026-11-28
 
 ### Phone About: Joel's saved layout 手機 About：套用 Joel 的排版

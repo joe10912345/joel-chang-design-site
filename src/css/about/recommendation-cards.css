@@ -25,6 +25,8 @@
   background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .09); border-radius: 6px; box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
   -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); -webkit-tap-highlight-color: transparent;
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, background-color .35s, box-shadow .35s; }
+.jcd-rec-card.jcd-rv { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, background-color .35s, box-shadow .35s,
+  opacity var(--jcd-rv-smooth, .12s) linear; }   /* scroll reveal keeps the hover lift (Joel 2026-11-29) */
 .jcd-rec-card.feat { grid-column: 1 / -1; padding: 34px 36px 28px; }
 .jcd-rec-card:hover, .jcd-rec-card:focus-visible { transform: translateY(-4px); border-color: rgba(255, 255, 255, .2); background-color: rgba(255, 255, 255, .055); outline: none; }
 .jcd-rec-card.has-link:active { transform: translateY(-1px) scale(.99); }

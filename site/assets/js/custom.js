@@ -1160,7 +1160,8 @@
         var tag = p.li ? 'a' : 'div';
         var attrs = p.li ? ' href="' + esc(p.li) + '" target="_blank" rel="noopener" aria-label="' + esc(p.n) + ' on LinkedIn"' : '';
         var ini = p.n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2);
-        return '<' + tag + ' class="jcd-rec-card' + (i ? '' : ' feat') + (p.li ? ' has-link' : '') + '"' + attrs + '>' +
+        /* data-jcd-reveal: each card fades in on scroll by itself (Joel 2026-11-29: "linkedin 卡片好像沒有逐一滑動顯現的效果，尤其在手機板") */
+        return '<' + tag + ' class="jcd-rec-card' + (i ? '' : ' feat') + (p.li ? ' has-link' : '') + '" data-jcd-reveal' + attrs + '>' +
           '<span class="jcd-rec-q">\u201C</span><p class="jcd-rec-txt">' + esc(p.t) + '</p>' +
           '<div class="jcd-rec-who"><div class="jcd-rec-ava">' + ini + '</div><div><div class="jcd-rec-nm">' + esc(p.n) + '</div>' +
           '<div class="jcd-rec-rl">' + esc(p.r) + ' \u00b7 <i>' + esc(p.x) + '</i></div></div>' +
@@ -2295,6 +2296,9 @@
     }
     var use = secs.slice(1); if (use.length && imageSection(use[use.length - 1])) use.pop();
     use.forEach(function (s) { var g = grid(s); if (g) collect(g, 0); });
+    /* pieces built by our own scripts (no Wix id), e.g. About's LinkedIn recommendation cards: marked data-jcd-reveal, one
+       item each (Joel 2026-11-29: "linkedin 卡片好像沒有逐一滑動顯現的效果，尤其在手機板") */
+    use.forEach(function (s) { [].forEach.call(s.querySelectorAll('[data-jcd-reveal]'), function (e) { if (items.indexOf(e) < 0) items.push(e); }); });
     if (!items.length) return;
     items.forEach(function (e) { e.classList.add('jcd-rv'); });
     /* where the content really is: a piece whose parts were moved (phone layout, e.g. Lifestyle's Drone card moved up
