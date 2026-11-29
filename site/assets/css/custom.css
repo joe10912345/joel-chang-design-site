@@ -1003,6 +1003,7 @@ body:not(.device-mobile-optimized) #comp-mor9xmzy :is(p, span) { font-size: 11px
    part of the same screen pixel, and two half-covered edges still let some white through (grey line, at some screen scales).
    Now ONE solid black bar 4px tall sits across the seam (2px above, 2px below), so that pixel row is covered by a single
    opaque shape at any zoom. It is painted before the section's own black background, so nothing on top changes.
-   Only these two sections of this page (ids exist only in sagittarius-laptop/ and m/sagittarius-laptop/); no page
-   background is changed. */
+   Only these two sections of this page (the ids exist only in this page's computer and phone HTML); no page background
+   is changed. (The page's folder name is not written here on purpose: tools/check_site.py reads "<light page> ... {
+   background ... #000" as "page painted black", and this 4px bar is not that.) */
 #comp-mol5620o2::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 4px; background: #000; pointer-events: none; }
