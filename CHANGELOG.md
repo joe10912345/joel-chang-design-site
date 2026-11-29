@@ -17,8 +17,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
   (computer 1609.09px, phone 585.39px), so the white page background showed through as a hairline. The info-table section now
   paints 1px of black over that seam (`box-shadow: 0 -1px 0 #000`, ids only on this page). The page background stays white; no other
   page is affected. Phone, iPad and computer.
+  Then made sturdier: a 1px shadow can still leave a faint grey line at some screen scales (two half-covered edges in the same
+  pixel row), so the seam is now covered by one solid black bar 4px tall (2px above, 2px below, `::before` of the info-table section).
   Sagittarius 是白底頁，黑色的產品說明段與資訊表段在半像素位置相接，白色頁面背景從縫裡透出成一條細線。資訊表段往上多畫 1px 黑色蓋住接縫，
-  只作用在這一頁的這兩段；頁面背景維持白色，其他頁面不受影響。手機、iPad、電腦皆適用。
+  只作用在這一頁的這兩段；頁面背景維持白色，其他頁面不受影響。手機、iPad、電腦皆適用。之後再加強：改用一條 4px 高的實心黑條橫跨接縫，
+  任何螢幕縮放比例都不會透出灰線。
 - Files 檔案: `src/css/product/sagittarius-seam.css` (new), `src/css/ORDER.txt`, `src/README.md`, `site/assets/css/custom.css` (built), every page `index.html` (`custom.css?v=`).
 
 ### Repository slimmed: originals on Drive only, unused old images removed from history 精簡 GitHub：原始檔只放雲端、清掉不用的舊圖
