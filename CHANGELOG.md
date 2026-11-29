@@ -20,6 +20,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
   原始檔不再上 GitHub（只在雲端硬碟），歷史中不再使用的圖片全部清除；程式與文字的歷史、225 個版本都保留，網站檔案完全不變。GitHub 934 MB → 98 MB。
   舊歷史完整備份在專案資料夾旁的 .bundle 檔。
 - Files 檔案: `.gitignore`, `README.md`, `AGENTS.md`, `ASSETS.md`.
+- Local repository: Google Drive kept two "ghost" folders inside `.git/` (`objects/7c`, `logs`) that could not be opened or created, so
+  the local clean-up failed and a later commit could have failed too. Git's data now lives in `.gitdata/` and `.git` is a one-line
+  pointer file (`gitdir: .gitdata`); the old local history folder was moved to `Joel-Web/joel-chang-design-site-old-git-2026-11-29`
+  (can be deleted once you are happy; the .bundle backup has everything). Local git data 943 MB → 99 MB.
+  本機：Google 雲端硬碟在 `.git/` 裡留下兩個打不開的「幽靈資料夾」，可能讓之後的 commit 失敗；Git 資料改放 `.gitdata/`，`.git` 變成一行指向它的檔案。
+  舊的本機歷史資料夾移到專案旁，確認沒問題後可刪除（.bundle 備份有完整內容）。
 
 ### About: LinkedIn recommendation cards fade in one by one 推薦卡片逐一滾動顯現
 - Joel: "我發現linkedined 卡片好像沒有逐一滑動顯現的效果，尤其在手機板". The cards are built by script (no Wix id), so the scroll reveal only

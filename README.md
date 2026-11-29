@@ -62,6 +62,7 @@ joel-chang-design-site/
 └─ *.md                       README, AGENTS, DESIGN-SYSTEM, TODO, CHANGELOG, PAGES, ASSETS; CLAUDE.md just points to AGENTS.md
 ```
 
+Git's data is in `.gitdata/` (`.git` is a pointer file to it, because Google Drive broke folders inside `.git/`; 2026-11-29) Git 資料在 `.gitdata/`。
 Each sub-folder with its own rules has a short `README.md` (`src/`, `preview/`, `tools/`, `reference/`, `content/`, `media-originals/`).
 有自己規則的子資料夾各有一份簡短 `README.md`。
 

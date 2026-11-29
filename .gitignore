@@ -12,3 +12,6 @@ reference/archive/unused-wix-media/
 private/
 # Full-size originals live only on Joel's Google Drive, not on GitHub (Joel 2026-11-29: "原始檔只放雲端硬碟，github 只放必要的")
 media-originals/
+# Git's own data lives in .gitdata/ (.git is a one-line pointer file): Google Drive kept ghost folders inside .git/ that could not
+# be opened, which would have broken commits (2026-11-29)
+.gitdata/
