@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: Wi-Fi 7 Gaming Home Gateway 文案精簡：Wi-Fi 7 Gaming Home Gateway
+- Condensed the 168-word three-paragraph hero intro (`comp-mozwpyht7`) into two crisp paragraphs (83 words, -51%) keeping overseas Wi-Fi 7 flagship positioning, refined gaming strategy, sports-car/orca form inspiration, and 2023 full product program delivery; rewrote the opening of `Project Background` (`comp-mp02oi79`) to remove the duplicate sentence (closed the TODO item). Applied identically to computer/iPad and phone HTML.
+  將頁首三段 168 字超長簡介濃縮為兩段 83 字（精簡 51%），完整保留海外旗艦定位、電競精緻化策略、跑車／虎鯨造型靈感與 2023 完整量產驗證；改寫 `Project Background` 開頭以消除與頁首逐字重複的句子（並關閉對應 TODO）。電腦／iPad 版與手機版同步更新。
+- Files 檔案: `site/wi-fi7-gaming-home-gateway/index.html`, `site/m/wi-fi7-gaming-home-gateway/index.html`, `TODO.md`.
+
 ### Copy tightening: Wi-Fi 7 Extender 文案精簡：Wi-Fi 7 Extender
 - Tightened body copy with Joel line-by-line (keeping all headings intact, no em-dashes, faithful to original engineering and design details), applied identically to computer/iPad and phone HTML (white page kept white):
   - Tightened intro (keeping biomimetic language, UX/assembly/thermal trade-offs, and Italian networking brand launch), cuttlefish trapezoidal silhouette, form & perforation exploration, mass-produced PCB compactness, side/rear airflow & lower-socket anti-sagging footpad, secondary support point, and Ocean Series golden sample + recycled plastic CMF exploration.
