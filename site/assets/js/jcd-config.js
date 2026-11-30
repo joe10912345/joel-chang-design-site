@@ -163,6 +163,14 @@ window.JCD_CONFIG = {
     scale: [{ from: 12.5, to: 17, size: 12 }, { from: 17, to: 24, size: 20 }],
     catScale: [{ from: 17, to: 24, size: 21 }],   /* category pages: the page title (Defense was 22, the others 21)  類別頁標題 21px */
     minText: 10, minLabel: 9, subText: 8, subTextExcept: ['', 'about', 'contact', '1', '2', '3', '4'] },
+  /* Desktop & iPad layout tuned by Joel with preview/mockups/desktop-layout.html (Joel 2026-11-30).
+     電腦與 iPad 橫式／直式共用之版面微調，由 src/js/global/desktop-layout.js 套用。 */
+  desktop: {
+    layout: {
+      '': { 'comp-mt3o61t2': {w: 698, x: 114}, 'comp-mnfjtg8m': {w: 845, x: -46}, 'comp-m276lw99': {w: 641, x: 107} },   /* home text widths & offsets (Joel 2026-11-30) */
+      'about': { 'comp-mujp6oap': {y: -61}, 'comp-mujmuuzh': {fs: 22, y: 5, w: 561}, 'comp-mujmu1hu': {w: 568, y: -2} },   /* about portrait + intro widths & size (Joel 2026-11-30) */
+    },
+  },
 };
 
 /* iPad layout width for a page slug ('' = home) and orientation.  某頁在 iPad 直／橫向的排版寬度。 */
