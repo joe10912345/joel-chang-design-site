@@ -11,6 +11,14 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: T. Interceptor MP 文案精簡：T. Interceptor MP
+- Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
+  - Updated tagline to highlight multi-purpose (MP) airspace defense; tightened two-paragraph intro while keeping AI flight control, visual recognition, modular hardware, and cloud connectivity.
+  - Upgraded headings (`From Prototype to Product, Meeting Every Requirement Without Losing the Design Voice`, `Shaping a Fastback Silhouette Around the Internal Stack`, `Modular Architecture & Thermal Validation`, `Form Follows Performance`).
+  - Condensed the 5-paragraph Design Development story into 2 crisp paragraphs; tightened Flight Testing, Rear Battery Swap, Multi-Sensor Gimbal, and CG-Aligned Angled Net Launcher copy.
+  與 Joel 逐句定稿（零破折號、自然專業語氣），同步更新電腦／iPad 版與手機版：頁首副標突顯多功能（MP）定位、精簡雙段簡介並保留雲端連線與 AI 飛控；升級四組章節標題；將五段設計發展濃縮為兩段精實敘述，並精簡實飛測試、快拆電池、多感測雲台與重心對齊斜角捕網發射器說明。
+- Files 檔案: `site/t-interceptormp/index.html`, `site/m/t-interceptormp/index.html`.
+
 ### Copy tightening: Home, About, and Defense 文案精簡：首頁、About 與 Defense 類別頁
 - Tightened English copy with Joel line-by-line (no em-dashes, plain-spoken senior industrial design tone clear to design directors, HR, and general readers), applied identically to computer/iPad and phone HTML:
   - **Home**: tightened intro (keeping cross-category versatility and commercial success), End-to-End Expertise (non-first-person, emphasizing hands-on execution, industrial design aesthetics, engineering, cost, and production delivery), Design Approach cards 01–04 (`visual tension`, `form follows function`, `tooling, cost, and assembly`), and Cross-Category description (contrasting emotionally engaging consumer devices with durable, cost-effective commercial hardware).
