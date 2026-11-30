@@ -9,6 +9,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-11-30
+
+### Copy tightening: Home, About, and Defense 文案精簡：首頁、About 與 Defense 類別頁
+- Tightened English copy with Joel line-by-line (no em-dashes, plain-spoken senior industrial design tone clear to design directors, HR, and general readers), applied identically to computer/iPad and phone HTML:
+  - **Home**: tightened intro (keeping cross-category versatility and commercial success), End-to-End Expertise (non-first-person, emphasizing hands-on execution, industrial design aesthetics, engineering, cost, and production delivery), Design Approach cards 01–04 (`visual tension`, `form follows function`, `tooling, cost, and assembly`), and Cross-Category description (contrasting emotionally engaging consumer devices with durable, cost-effective commercial hardware).
+  - **About**: tightened bio to highlight both brand-side (Tron Future Tech: radar & drone defense) and ODM (Gemtek: telecom hardware + in-house product design languages) experience with 10 shipped products; refined two phrases in "What I Believe" (`It starts with people...`, `with user needs always at the center`).
+  - **Defense**: refined intro to `critical environments` and `site awareness`.
+  與 Joel 逐句討論定稿（零破折號、自然專業且設計總監／HR／一般讀者皆易懂），同步更新電腦／iPad 版與手機版：首頁精簡首段、End-to-End（無第一人稱，強調工業設計美學、工程成本與落地）、Design Approach 01–04 卡片（加入表現張力 `visual tension`、型隨機能、開模／成本／組裝）與跨領域說明（消費性情緒價值 vs 商用耐用與成本）；About 精簡簡介突顯品牌端（創未來）與 ODM（正文）雙重歷練與 10 款量產產品，並微調 What I Believe 兩處用字；Defense 類別頁微調為關鍵環境與場域感知。
+- Files 檔案: `site/index.html`, `site/m/index.html`, `site/about/index.html`, `site/m/about/index.html`, `site/defense/index.html`, `site/m/defense/index.html`.
+
 ## 2026-11-29
 
 ### Networking: Airgain frame, ID Family names, Geometry photo 網通頁：Airgain 框、ID Family 標題、幾何系列圖
