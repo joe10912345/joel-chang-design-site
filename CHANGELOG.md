@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: T. Blade 文案精簡：T. Blade
+- Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
+  - Updated tagline to highlight tube-launched reconnaissance; condensed two-paragraph intro into one focused on flexible mobility, long-range patrol monitoring, and a cost-effective clean airframe.
+  - Updated stowed/folding copy with multi-tube arrays across helicopters, drones, and mobile ground vehicles; tightened wing deployment and vehicle-specific adjustable elevation launcher copy.
+  與 Joel 逐句定稿（零破折號、自然專業語氣），同步更新電腦／iPad 版與手機版：副標點出筒射偵察定位；雙段簡介濃縮為一段，突顯彈性移動、長距離巡航監控與低成本洗鍊機身；收納段具體寫出多管排列與直升機／無人機／地面載具平台；精簡展開飛行與依載具調整發射仰角說明。
+- Files 檔案: `site/t-blade/index.html`, `site/m/t-blade/index.html`.
+
 ### Copy tightening: T. Interceptor CS 文案精簡：T. Interceptor CS
 - Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
   - Updated tagline and intro for scalable radar-linked swarm defense; corrected interception method from net capture to direct impact (`disabling hostile drones through direct impact`) while keeping the reduced on-site personnel highlight.
