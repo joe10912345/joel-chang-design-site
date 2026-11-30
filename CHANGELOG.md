@@ -11,6 +11,14 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Business-context hero intros across 11 flagship product pages 11 個主力產品頁開頭簡介升級（加入商業背景 Why 與成果）
+- Upgraded the hero intro copy of 11 flagship product pages with Joel one-by-one (zero em-dashes, natural senior/principal industrial designer tone, desktop + mobile HTML synced):
+  - **Defense**: `t-interceptormp` (first flagship quadcopter, international defense tenders, small-batch field trials in civil security & law enforcement), `t-interceptor-cs` (expanding radar ecosystem into scalable swarm defense).
+  - **Networking**: `wi-fi7-hgu-ap` (ODM differentiation pitch, home fiber pain points, 50% cost cut vertical sleeve, client validation), `wi-fi7-extender` (strategic product, world's most compact Wi-Fi 7 extender, existing PCB, Italian brand launch), `wi-fi7-2022` (multi-segment roadmap for investor briefings & exhibitions + Joel's storytelling philosophy), `airgain-fwa-easy-installation-kit` (Airgain brief, rubber support net, safer field setup, adopted & showcased at MWC), `moai-router` (clinical-data AI LLM avatar, hospital/clinic + home/eldercare use, COMPUTEX 2025 Best Choice Award), `ocean-series` (design-driven ODM family, PCR plastics, product identity), `geometry-series` (5G/Coax family, personally designed model selected by Canadian telecom Cogeco for 2025 mass production).
+  - **Electronics**: `zenfone-9` (CMF & storytelling differentiation, Sony Xperia Arc S + modern dance narrative), `speeder-pro-earbuds` (refined low-latency gaming alternative).
+  與 Joel 逐頁定稿 11 個主力產品頁的開頭簡介（零破折號、自然專業的資深設計顧問視角，電腦／iPad 與手機版同步更新），將「商業背景（Why）、設計策略與實際量產／展會／標案成果」自然融入開頭（含 MP 民警場域小批量實測、Extender 世界最緊湊戰略機、Airgain 獲採用並於 MWC 展示、MoAI 臨床數據 LLM 與 COMPUTEX 2025 Best Choice Award、Geometry Series 獲加拿大電信商 Cogeco 選用並於 2025 量產出貨等）。
+- Files 檔案: desktop + mobile `index.html` of `t-interceptormp`, `t-interceptor-cs`, `wi-fi7-hgu-ap`, `wi-fi7-extender`, `wi-fi7-2022`, `airgain-fwa-easy-installation-kit`, `moai-router`, `ocean-series`, `geometry-series`, `zenfone-9`, `speeder-pro-earbuds`.
+
 ### Copy tightening: Interstellar 05 文案精簡：Interstellar 05
 - Tightened the 6 longest narrative blocks on `interstellar05` (651 → 322 words, -51%, no em-dashes, natural senior industrial design tone), keeping Star Wars / TIE Fighter inspiration, aluminum enclosure, dual RGB lighting, hardware architecture refinement, and 1:1 CNC acrylic + 3D-printed prototype validation with real PC components. Applied identically to computer/iPad and phone HTML.
   精簡 `Interstellar 05` 全頁最長的 6 段敘事長文（651 字 → 322 字，減少 51%，零破折號、自然專業語氣），完整保留星戰／鈦戰機靈感、鋁合金機身、雙 RGB 燈條、硬體配置精修與 1:1 CNC 壓克力／3D 列印實機硬體組裝驗證；電腦／iPad 版與手機版同步更新。
