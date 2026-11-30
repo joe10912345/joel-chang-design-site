@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: T. Interceptor CS 文案精簡：T. Interceptor CS
+- Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
+  - Updated tagline and intro for scalable radar-linked swarm defense; corrected interception method from net capture to direct impact (`disabling hostile drones through direct impact`) while keeping the reduced on-site personnel highlight.
+  - Upgraded headings (`Coordinated Swarm Interception`, `Form Follows Performance`, matching MP); tightened swarm coordination, flight testing, and high-speed stackable body copy.
+  與 Joel 逐句定稿（零破折號、自然專業語氣），同步更新電腦／iPad 版與手機版：精簡頁首副標與雷達聯動簡介；修正原版誤植的捕網描述為直接撞擊（保留減少現場人員重點）；升級標題並與 MP 統一為 `Form Follows Performance`；精簡蜂群協同、實飛測試與高速可堆疊機身說明。
+- Files 檔案: `site/t-interceptor-cs/index.html`, `site/m/t-interceptor-cs/index.html`.
+
 ### Copy tightening: T. Interceptor MP 文案精簡：T. Interceptor MP
 - Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
   - Updated tagline to highlight multi-purpose (MP) airspace defense; tightened two-paragraph intro while keeping AI flight control, visual recognition, modular hardware, and cloud connectivity.
