@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: Wi-Fi 7 HGU/AP 文案精簡：Wi-Fi 7 HGU/AP
+- Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML (white page kept white):
+  - Tightened hero tagline and intro (keeping marine-life / sea anemone inspiration and rear I/O UX), Form & Surfacing, Flowing Surface, Minimal UI, Installation UX (CJM resolved through form and structural design), Wall Mount, Thermal Scaling, Prototyping & DFM Validation, and ESG Packaging.
+  - Upgraded headings (`Form & Surfacing`, `Hardware UX from Customer Journey Mapping`, `Installation UX`, `Cutting Cost in Half with a Vertical Sleeve Assembly`, `Thermal Scaling for High-Tier Wi-Fi 7 SKUs`, `100% Recyclable Plant-Fiber Packaging`), while keeping `Balancing Design Intent and DFM Optimization` intact for the home-page anchor link.
+  與 Joel 逐句定稿（零破折號、自然專業語氣），同步更新電腦／iPad 版與手機版（維持白底頁）：精簡頁首副標與簡介（保留海洋生物與海葵脈絡及背部 I/O）、Form & Surfacing、光影曲面、極簡正面 UI、CJM 安裝體驗（造型與結構並重）、懸浮壁掛、高階散熱、打樣與 DFM 驗證及 ESG 植物纖維包裝；升級六組章節標題，並保留 `Balancing Design Intent and DFM Optimization` 錨點標題不變。
+- Files 檔案: `site/wi-fi7-hgu-ap/index.html`, `site/m/wi-fi7-hgu-ap/index.html`.
+
 ### Copy tightening: T. Blade 文案精簡：T. Blade
 - Tightened English copy with Joel line-by-line (no em-dashes, natural senior industrial design tone), applied identically to computer/iPad and phone HTML:
   - Updated tagline to highlight tube-launched reconnaissance; condensed two-paragraph intro into one focused on flexible mobility, long-range patrol monitoring, and a cost-effective clean airframe.
