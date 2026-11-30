@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: Interstellar 05 文案精簡：Interstellar 05
+- Tightened the 6 longest narrative blocks on `interstellar05` (651 → 322 words, -51%, no em-dashes, natural senior industrial design tone), keeping Star Wars / TIE Fighter inspiration, aluminum enclosure, dual RGB lighting, hardware architecture refinement, and 1:1 CNC acrylic + 3D-printed prototype validation with real PC components. Applied identically to computer/iPad and phone HTML.
+  精簡 `Interstellar 05` 全頁最長的 6 段敘事長文（651 字 → 322 字，減少 51%，零破折號、自然專業語氣），完整保留星戰／鈦戰機靈感、鋁合金機身、雙 RGB 燈條、硬體配置精修與 1:1 CNC 壓克力／3D 列印實機硬體組裝驗證；電腦／iPad 版與手機版同步更新。
+- Files 檔案: `site/interstellar05/index.html`, `site/m/interstellar05/index.html`.
+
 ### Copy tightening: Wi-Fi 7 Gaming Home Gateway 文案精簡：Wi-Fi 7 Gaming Home Gateway
 - Condensed the 168-word three-paragraph hero intro (`comp-mozwpyht7`) into two crisp paragraphs (83 words, -51%) keeping overseas Wi-Fi 7 flagship positioning, refined gaming strategy, sports-car/orca form inspiration, and 2023 full product program delivery; rewrote the opening of `Project Background` (`comp-mp02oi79`) to remove the duplicate sentence (closed the TODO item). Applied identically to computer/iPad and phone HTML.
   將頁首三段 168 字超長簡介濃縮為兩段 83 字（精簡 51%），完整保留海外旗艦定位、電競精緻化策略、跑車／虎鯨造型靈感與 2023 完整量產驗證；改寫 `Project Background` 開頭以消除與頁首逐字重複的句子（並關閉對應 TODO）。電腦／iPad 版與手機版同步更新。
