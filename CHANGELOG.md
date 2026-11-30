@@ -14,8 +14,8 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 ### Desktop layout tool + Home & About text widths 橫式版面調整器與首頁／About 排版微調
 - Joel: "你能做個橫式layout 調整器嗎?我想調整 文字區域方塊的寬度" → "首頁跟about 已更新儲存，上線".
   - Added `preview/mockups/desktop-layout.html` (same Illustrator-style controls as `phone-layout.html`, scaled for 1440 / 1536 / 1920px desktop pages, dividing measurements by `window.__jcdZoom`) and `src/js/global/desktop-layout.js` (reads `jcd-config.js` `desktop.layout` on computer and iPad).
-  - Applied Joel's saved desktop layout for **Home** (`comp-m276lw99`, `comp-mt3o61t2`, `comp-mnfjtg8m` widths & x offsets) and **About** (`comp-mujp6oap` portrait y, `comp-mujmuuzh` & `comp-mujmu1hu` intro widths / font size) into `jcd-config.js` `desktop.layout` and bumped `jcd-config.js?v=` + `custom.js?v=` across all pages.
-  新增橫式版面調整器 `desktop-layout.html` 與對應執行程式 `desktop-layout.js`（套用於電腦與 iPad）；將 Joel 存好的首頁（首段、End-to-End、跨領域說明寬度與水平位置）與 About（大頭照高度、兩段簡介寬度與字級）寫進 `jcd-config.js`，並更新全站 `?v=`。
+  - Applied Joel's saved desktop layout for **Home** (`comp-m276lw99`, `comp-mt3o61t2`, `comp-mnfjtg8m` widths & x offsets) and **About** (`comp-mujp6oap` portrait y, `comp-mujmuuzh` & `comp-mujmu1hu` intro widths / font size, `comp-mujq4ude6` What I Believe width & x) into `jcd-config.js` `desktop.layout` and bumped `jcd-config.js?v=` + `custom.js?v=` across all pages.
+  新增橫式版面調整器 `desktop-layout.html` 與對應執行程式 `desktop-layout.js`（套用於電腦與 iPad）；將 Joel 存好的首頁（首段、End-to-End、跨領域說明寬度與水平位置）與 About（大頭照高度、兩段簡介與 What I Believe 寬度／位置／字級）寫進 `jcd-config.js`，並更新全站 `?v=`。
 - Files 檔案: `preview/mockups/desktop-layout.html` (new), `src/js/global/desktop-layout.js` (new), `src/js/ORDER.txt`, `src/README.md`, `site/assets/js/jcd-config.js`, `site/assets/js/custom.js` (built), every page `index.html` (`?v=`).
 
 ### Copy tightening: Wi-Fi 7 HGU/AP 文案精簡：Wi-Fi 7 HGU/AP

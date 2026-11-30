@@ -168,7 +168,7 @@ window.JCD_CONFIG = {
   desktop: {
     layout: {
       '': { 'comp-mt3o61t2': {w: 698, x: 114}, 'comp-mnfjtg8m': {w: 845, x: -46}, 'comp-m276lw99': {w: 641, x: 107} },   /* home text widths & offsets (Joel 2026-11-30) */
-      'about': { 'comp-mujp6oap': {y: -61}, 'comp-mujmuuzh': {fs: 22, y: 5, w: 561}, 'comp-mujmu1hu': {w: 568, y: -2} },   /* about portrait + intro widths & size (Joel 2026-11-30) */
+      'about': { 'comp-mujp6oap': {y: -61}, 'comp-mujmuuzh': {fs: 22, y: 5, w: 561}, 'comp-mujmu1hu': {w: 568, y: -2}, 'comp-mujq4ude6': {w: 786, x: 50} },   /* about portrait, intro & What I Believe widths/offsets (Joel 2026-11-30) */
     },
   },
 };
