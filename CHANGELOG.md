@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-11-30
 
+### Copy tightening: Wi-Fi 7 Extender 文案精簡：Wi-Fi 7 Extender
+- Tightened body copy with Joel line-by-line (keeping all headings intact, no em-dashes, faithful to original engineering and design details), applied identically to computer/iPad and phone HTML (white page kept white):
+  - Tightened intro (keeping biomimetic language, UX/assembly/thermal trade-offs, and Italian networking brand launch), cuttlefish trapezoidal silhouette, form & perforation exploration, mass-produced PCB compactness, side/rear airflow & lower-socket anti-sagging footpad, secondary support point, and Ocean Series golden sample + recycled plastic CMF exploration.
+  與 Joel 逐句定稿（標題維持原版、零破折號、完整保留原設計與工程細節），同步更新電腦／iPad 版與手機版（維持白底頁）：精簡頁首簡介、烏賊梯形造型、曲面與散熱孔探索、量產 PCB 緊湊封裝、側背散熱與低位壁插防下垂橡膠支撐、第二支撐點圖說，以及 Ocean Series 黃金色樣與再生塑膠 CMF 探索。
+- Files 檔案: `site/wi-fi7-extender/index.html`, `site/m/wi-fi7-extender/index.html`.
+
 ### Desktop layout tool + Home & About text widths 橫式版面調整器與首頁／About 排版微調
 - Joel: "你能做個橫式layout 調整器嗎?我想調整 文字區域方塊的寬度" → "首頁跟about 已更新儲存，上線".
   - Added `preview/mockups/desktop-layout.html` (same Illustrator-style controls as `phone-layout.html`, scaled for 1440 / 1536 / 1920px desktop pages, dividing measurements by `window.__jcdZoom`) and `src/js/global/desktop-layout.js` (reads `jcd-config.js` `desktop.layout` on computer and iPad).
