@@ -43,23 +43,23 @@ joel-chang-design-site/
 ├─ media-new/                 drop new images here for the AI to process 新圖放這裡給 AI 處理
 ├─ preview/
 │  ├─ devices.html            ★ three-device preview (phone / iPad / computer side by side) 三平台預覽
-│  └─ mockups/                design studies shown to Joel (the code comments point to them) + Joel's tuning tools 設計提案與調整工具
+│  ├─ tools/                  ★ Joel's 5 active tuning tools (phone/desktop layout, photo/believe align, scroll fade) 常用調整工具
+│  └─ studies/                historical design studies shown to Joel 歷史設計提案
 ├─ tools/
 │  ├─ build_assets.py         joins src/ into custom.css + custom.js and bumps ?v= 組合 src/ 並更新 ?v=
-│  ├─ make_blank_page.py      copies a product page as a blank start for a new page (into private/) 複製空白版型
-│  ├─ protect_page.js         encrypts private/<page>/content.html → site/<page>/protected.json 加密受保護頁面
-│  ├─ clean_text.py           alt text / Wix labels / typo clean-up (safe to re-run) 文字清理
-│  ├─ seo_apply.py, seo_verify.py, siteconfig.py   SEO tags + sitemap from one SITE_BASE SEO 產生器
 │  ├─ check_site.py           run before every commit 每次 commit 前執行
-│  └─ i18n_apply.py, i18n/    unpublished translations (writes i18n-archive/ when run) 未上線的翻譯
+│  ├─ protect_page.js         encrypts private/<page>/content.html → site/<page>/protected.json 加密受保護頁面
+│  ├─ seo_apply.py, seo_verify.py, siteconfig.py   SEO tags + sitemap from one SITE_BASE SEO 產生器
+│  └─ (image & helper scripts: see tools/README.md 圖片與輔助腳本見 tools/README.md)
+├─ docs/                      reference lists: PAGES.md, ASSETS.md 參考清單
 ├─ reference/
 │  ├─ media-map.json          every image: new name → original, crop, pages 圖片對照表
 │  ├─ asset-sources.json      Wix source URL of every file Wix 來源網址
-│  └─ archive/unused-wix-media/  old Wix images no page uses — local only, git-ignored 沒用到的 Wix 舊圖（只在本機）
-├─ content/                   page text snapshot from the export (2026-11-23; not updated) 匯出時的文字快照
+│  └─ archive/                historical logs, Wix-export content snapshot, unused Wix media (git-ignored) 歷史紀錄與封存檔
+├─ local/                     local-only working spreadsheets / notes (git-ignored) 本機工作檔（不上傳）
 ├─ .github/workflows/pages.yml   publishes site/ to GitHub Pages 自動部署
 ├─ .claude/launch.json        local preview servers ("site" 8765, "devices" 8766) 本機預覽伺服器
-└─ *.md                       README, AGENTS, DESIGN-SYSTEM, TODO, CHANGELOG, PAGES, ASSETS; CLAUDE.md just points to AGENTS.md
+└─ *.md                       README, AGENTS, DESIGN-SYSTEM, TODO, CHANGELOG; CLAUDE.md just points to AGENTS.md
 ```
 
 Git's data is in `.gitdata/` (`.git` is a pointer file to it, because Google Drive broke folders inside `.git/`; 2026-11-29) Git 資料在 `.gitdata/`。
@@ -103,8 +103,8 @@ out at the width from `jcd-config.js` and scaled; computers → the desktop page
 5. **Joel's tuning tools** (devices server, port 8766). Joel adjusts, presses 儲存 (saved in his browser), then tells the AI
    "Saved, apply it": the AI reads the saved values (the tool's localStorage) and writes them into `jcd-config.js`.
    Joel 的調整工具：調好按「儲存」，再跟 AI 說「Saved, apply it」，AI 讀取存好的數值寫進 jcd-config.js。
-   - **Phone layout 手機版排版** — `http://localhost:8766/preview/mockups/phone-layout.html?p=<page>`: click a text or photo
-     on the real phone page, Shift-click to select more, drag / arrow keys to move, width, space ABOVE an item (it and
+   - **Phone layout 手機版排版** — `http://localhost:8766/preview/tools/phone-layout.html?p=<page>`: click a text or photo
+     on the real phone page, Shift-click to select more, drag / arrow keys to move, width, text alignment (left / center / right), space ABOVE an item (it and
      everything below it move, the following sections follow), space under a section, text size (字級, also for several
      selected titles at once), left-drag from empty space = box selection (Shift adds), Illustrator-like handles (text:
      left / right edge = width; photo: corners = scale; box / card: bottom edge = height `h`, 高度 slider sets several selected
@@ -115,9 +115,10 @@ out at the width from `jcd-config.js` and scaled; computers → the desktop page
      neighbours, at least 20px under each section) and clears the tool's saved copy so it starts from the site again.
      **Before clearing, read the saved copy again and check the tool tab is not showing unsaved work** (2026-11-28: a
      clear + reload while Joel was editing another page lost that work). 清除前要再讀一次存檔、確認工具沒有未存的調整。
-     點選文字或圖片（Shift 多選）、拖曳或方向鍵移動、調寬度與段落下方間距、對齊頁面或彼此。
-   - Photo framing 照片取景 — `preview/mockups/photo-align.html?key=<photoFrames key>&p=/<page>/` → `photoFrames`.
-   - Scroll fade 捲動淡入 — `preview/mockups/scroll-fade.html` → `scrollReveal`.
+     點選文字或圖片（Shift 多選）、拖曳或方向鍵移動、調寬度、文字對齊與段落下方間距、對齊頁面或彼此。
+   - **Desktop / iPad layout 橫式版面排版** — `http://localhost:8766/preview/tools/desktop-layout.html?p=<page>` → `jcd-config.js` `desktop.layout` (applied by `src/js/global/desktop-layout.js`).
+   - Photo framing 照片取景 — `preview/tools/photo-align.html?key=<photoFrames key>&p=/<page>/` → `photoFrames`.
+   - Scroll fade 捲動淡入 — `preview/tools/scroll-fade.html` → `scrollReveal`.
 
 Without the servers: `cd site && python -m http.server 8000`, or double-click `site/index.html`. 沒有伺服器也可直接開。
 

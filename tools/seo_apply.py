@@ -18,7 +18,7 @@ from siteconfig import SITE_BASE, LANGS, DEFAULT_LANG, PUBLISH_I18N  # noqa: E40
 
 REPO = TOOLS.parent
 SITE = REPO / 'site'
-CONTENT = REPO / 'content'
+CONTENT = REPO / 'reference' / 'archive' / 'wix-export-content-2026-11-23'
 
 # Keep these Wix verification tags as-is; this script never removes them.
 KEEP_META_NAMES = {

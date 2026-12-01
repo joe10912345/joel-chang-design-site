@@ -15,3 +15,6 @@ media-originals/
 # Git's own data lives in .gitdata/ (.git is a one-line pointer file): Google Drive kept ghost folders inside .git/ that could not
 # be opened, which would have broken commits (2026-11-29)
 .gitdata/
+
+# Local working spreadsheets / notes (Joel 2026-12-01)
+local/

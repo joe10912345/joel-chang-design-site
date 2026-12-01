@@ -11,6 +11,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Repository cleanup for easy handoff 資料夾結構精簡整理（方便他人直接接手）
+- Reorganized non-site folders so anyone can understand and take over the repo at a glance (no changes to `site/`):
+  1. Split `preview/mockups/` into `preview/tools/` (5 active tuning tools: `phone-layout.html`, `desktop-layout.html`, `photo-align.html`, `believe-align.html`, `scroll-fade.html`) and `preview/studies/` (22 historical design studies).
+  2. Archived the outdated 2026-11-23 Wix text snapshot `content/` into `reference/archive/wix-export-content-2026-11-23/` (updated `tools/seo_apply.py` and `tools/clean_text.py` paths; closed the TODO item).
+  3. Moved `PAGES.md` and `ASSETS.md` into `docs/`, and moved local working spreadsheets into git-ignored `local/`.
+  4. Moved 3 one-off 2026-11-27 conversion logs in `reference/` into `reference/archive/logs/`.
+  5. Reorganized `tools/README.md` into "Daily tools (4)" vs. "Image & helper tools", and updated `README.md`, `AGENTS.md`, `preview/README.md`, and `.gitignore`.
+  整理非 `site/` 資料夾結構讓接手更直覺（完全不動線上網站本體）：將 `preview/mockups/` 拆分為 `preview/tools/`（5 個常用調整器）與 `preview/studies/`（22 個歷史提案）；封存過期的 `content/` 至 `reference/archive/wix-export-content-2026-11-23/`（並同步修正腳本路徑與關閉 TODO）；將 `PAGES.md`、`ASSETS.md` 收進 `docs/`，本機工作表移入 `.gitignore` 忽略的 `local/`；將 3 份一次性轉檔紀錄收進 `reference/archive/logs/`；重整 `tools/README.md` 區分常用與輔助腳本，並同步更新各項說明文件。
+- Files 檔案: `preview/tools/`, `preview/studies/`, `docs/`, `reference/archive/`, `tools/README.md`, `tools/seo_apply.py`, `tools/clean_text.py`, `preview/README.md`, `README.md`, `AGENTS.md`, `TODO.md`, `.gitignore`.
+
 ### Layout updates: Wi-Fi 7 HGU/AP (desktop + phone), Wi-Fi 7 Extender (phone), About (desktop) 版面調整：Wi-Fi 7 HGU/AP（電腦＋手機）、Extender（手機）、About（電腦）
 - Applied Joel's saved layout edits into `jcd-config.js` and bumped `jcd-config.js?v=` across all pages:
   - **Desktop / iPad**: `about` (`comp-mujq4ude6` `w: 768, x: 59`, `comp-mujnhrtl`, `comp-mujnu0tu`, `comp-mujnglui`), `wi-fi7-hgu-ap` (`comp-m5t72rw7`, `comp-m5t5srru`, `comp-m5t5uose`).

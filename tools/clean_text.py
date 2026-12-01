@@ -114,7 +114,7 @@ if __name__ == '__main__':
         if t != s:
             open(f, 'w', encoding='utf-8', newline='').write(t)
             n += 1
-    for f in glob.glob(os.path.join(ROOT, 'content', '*.md')):
+    for f in glob.glob(os.path.join(ROOT, 'reference', 'archive', 'wix-export-content-2026-11-23', '*.md')):
         s = open(f, encoding='utf-8').read()
         t = s
         for k, v in TYPO:
