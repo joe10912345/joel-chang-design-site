@@ -2408,6 +2408,15 @@
         if (lh && f0) e.style.setProperty('line-height', (lh * px / f0).toFixed(2) + 'px', 'important');
       });
     }
+    /* text-align override (Joel 2026-12-01: "版面編輯器全平台增加文字靠左、中、右功能") */
+    var taWas = [];
+    function setTa(c, align) {
+      var els = [c].concat([].slice.call(c.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, div')));
+      els.forEach(function (e) {
+        taWas.push([e, e.style.getPropertyValue('text-align'), e.style.getPropertyPriority('text-align')]);
+        e.style.setProperty('text-align', align, 'important');
+      });
+    }
     function topSection(e) { var s = e.closest('section'); while (s && s.parentElement && s.parentElement.closest('section')) s = s.parentElement.closest('section'); return s; }
     /* the components directly inside a container (a section or a box), not the ones inside those */
     function kids(container) {
@@ -2423,6 +2432,9 @@
         if (w[1]) w[0].style.setProperty('font-size', w[1], w[2]); else w[0].style.removeProperty('font-size');
         if (w[3]) w[0].style.setProperty('line-height', w[3], w[4]); else w[0].style.removeProperty('line-height'); }
       fsWas = [];
+      for (var m = taWas.length - 1; m >= 0; m--) { var tw = taWas[m];
+        if (tw[1]) tw[0].style.setProperty('text-align', tw[1], tw[2]); else tw[0].style.removeProperty('text-align'); }
+      taWas = [];
       var all = ((window.JCD_CONFIG && JCD_CONFIG.phone && JCD_CONFIG.phone.layout) || {})[slug] || {};
       var shift = [], secGrow = [];   /* [element, dx, dy], [section, px] */
       function add(list, e, a, b) { for (var i = 0; i < list.length; i++) if (list[i][0] === e) { list[i][1] += a; if (b != null) list[i][2] += b; return; } list.push(b != null ? [e, a, b] : [e, a]); }
@@ -2450,6 +2462,7 @@
         if (v.x || v.y) add(shift, e, v.x || 0, v.y || 0);
         if (v.w) { keep(e); e.style.setProperty('width', v.w + 'px', 'important'); e.style.setProperty('max-width', 'none', 'important'); }
         if (v.fs) setFs(e, v.fs);
+        if (v.ta) setTa(e, v.ta);
         if (v.h) { keep(e); e.style.setProperty('height', v.h + 'px', 'important'); e.style.setProperty('min-height', v.h + 'px', 'important'); }
         if (v.s && v.s !== 1) { keep(e); e.style.setProperty('transform-origin', '0 0'); e.style.setProperty('scale', String(v.s)); }
         if (v.below) add(secGrow, e, v.below);
@@ -2507,6 +2520,15 @@
         if (lh && f0) e.style.setProperty('line-height', (lh * px / f0).toFixed(2) + 'px', 'important');
       });
     }
+    /* text-align override (Joel 2026-12-01: "版面編輯器全平台增加文字靠左、中、右功能") */
+    var taWas = [];
+    function setTa(c, align) {
+      var els = [c].concat([].slice.call(c.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, div')));
+      els.forEach(function (e) {
+        taWas.push([e, e.style.getPropertyValue('text-align'), e.style.getPropertyPriority('text-align')]);
+        e.style.setProperty('text-align', align, 'important');
+      });
+    }
     function topSection(e) { var s = e.closest('section'); while (s && s.parentElement && s.parentElement.closest('section')) s = s.parentElement.closest('section'); return s; }
     function kids(container) {
       return [].filter.call(container.querySelectorAll('[id^="comp-"]'), function (c) {
@@ -2521,6 +2543,9 @@
         if (w[1]) w[0].style.setProperty('font-size', w[1], w[2]); else w[0].style.removeProperty('font-size');
         if (w[3]) w[0].style.setProperty('line-height', w[3], w[4]); else w[0].style.removeProperty('line-height'); }
       fsWas = [];
+      for (var m = taWas.length - 1; m >= 0; m--) { var tw = taWas[m];
+        if (tw[1]) tw[0].style.setProperty('text-align', tw[1], tw[2]); else tw[0].style.removeProperty('text-align'); }
+      taWas = [];
       var all = ((window.JCD_CONFIG && JCD_CONFIG.desktop && JCD_CONFIG.desktop.layout) || {})[slug] || {};
       var z = window.__jcdZoom || 1;
       var shift = [], secGrow = [];
@@ -2546,6 +2571,7 @@
         if (v.x || v.y) add(shift, e, v.x || 0, v.y || 0);
         if (v.w) { keep(e); e.style.setProperty('width', v.w + 'px', 'important'); e.style.setProperty('max-width', 'none', 'important'); }
         if (v.fs) setFs(e, v.fs);
+        if (v.ta) setTa(e, v.ta);
         if (v.h) { keep(e); e.style.setProperty('height', v.h + 'px', 'important'); e.style.setProperty('min-height', v.h + 'px', 'important'); }
         if (v.s && v.s !== 1) { keep(e); e.style.setProperty('transform-origin', '0 0'); e.style.setProperty('scale', String(v.s)); }
         if (v.below) add(secGrow, e, v.below);

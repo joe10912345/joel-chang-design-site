@@ -17,7 +17,7 @@
   header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); height: 54px; }
   h1 { font-size: 15px; margin: 0 6px 0 0; }
   select, button, input[type=number] { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
-  button { cursor: pointer; } button.main { background: var(--jcd-blue); border-color: var(--jcd-blue); color: #fff; }
+  button { cursor: pointer; } button.main, button.on { background: var(--jcd-blue); border-color: var(--jcd-blue); color: #fff; }
   .wrap { display: flex; gap: 14px; padding: 12px 14px; height: calc(100vh - 54px); align-items: stretch; }
   .stage-wrap { flex: 1; min-width: 0; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; }
   .stage { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #000; }
@@ -67,6 +67,8 @@
       <div class="row"><label>上下 y</label><input type="range" id="y" min="-600" max="600" step="1"><input type="number" id="yn"></div>
       <div class="row"><label>高度（方塊）</label><input type="range" id="hh" min="20" max="1200" step="1"><input type="number" id="hhn"></div>
       <div class="row"><label>字級（文字）</label><input type="range" id="fz" min="10" max="120" step="0.5"><input type="number" id="fzn" step="0.5"></div>
+      <div class="row"><label title="設定選取文字方塊的文字對齊（Shift 多選可一起改）">文字對齊</label>
+        <button data-ta="left">靠左</button><button data-ta="center">置中</button><button data-ta="right">靠右</button><button data-ta="">預設</button></div>
       <div class="row"><label>縮放 %（圖片）</label><input type="range" id="s" min="30" max="200" step="1"><input type="number" id="sn"></div>
       <div class="row"><label title="此項目和下方所有元素一起上下移">上方空間</label><input type="range" id="g" min="-500" max="500" step="1"><input type="number" id="gn"></div>
       <div class="row"><label>這段下方間距</label><input type="range" id="b" min="-500" max="500" step="1"><input type="number" id="bn"></div>
@@ -385,6 +387,7 @@
     [['x', v.x || 0], ['y', v.y || 0], ['w', w], ['hh', v.h || Math.round(r.height)], ['fz', fsNow], ['s', Math.round((v.s || 1) * 100)], ['g', v.gap || 0], ['b', sv.below || 0]].forEach(function (p) {
       document.getElementById(p[0]).value = p[1]; document.getElementById(p[0] + 'n').value = p[1];
     });
+    [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) { bt.classList.toggle('on', (v.ta || '') === bt.getAttribute('data-ta')); });
   }
   [['x', 'x'], ['y', 'y'], ['w', 'w'], ['hh', 'h'], ['fz', 'fs'], ['s', 's'], ['g', 'gap'], ['b', 'below']].forEach(function (p) {
     function go(val) {
@@ -400,6 +403,15 @@
     }
     document.getElementById(p[0]).oninput = function () { go(this.value); };
     document.getElementById(p[0] + 'n').onchange = function () { go(this.value); };
+  });
+  /* text alignment: left / center / right / default (Joel 2026-12-01) */
+  [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) {
+    bt.onclick = function () {
+      if (!picked.length) return;
+      var val = bt.getAttribute('data-ta');
+      picked.forEach(function (e) { put(e.id, { ta: val }); });
+      done();
+    };
   });
   [].forEach.call(document.querySelectorAll('[data-al]'), function (bt) {
     bt.onclick = function () {

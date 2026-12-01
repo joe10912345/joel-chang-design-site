@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Layout editors (all platforms): text alignment (left / center / right) 全平台版面編輯器新增文字靠左／置中／靠右
+- Joel: "首面編輯器(全平台)能不能增加文字靠左,中,右的功能". Added `ta` (`left` / `center` / `right`) support in `src/js/global/desktop-layout.js` and `src/js/global/phone-layout.js`, plus `文字對齊` (`靠左` / `置中` / `靠右` / `預設`) buttons with multi-select support in both `preview/mockups/desktop-layout.html` and `preview/mockups/phone-layout.html`. Covers phone, iPad (portrait + landscape), and computer.
+  於 `desktop-layout.js` 與 `phone-layout.js` 加入 `ta`（`left` / `center` / `right`）文字對齊支援，並在橫式與手機版面調整器面板新增「文字對齊：靠左／置中／靠右／預設」按鈕（支援 Shift 多選），涵蓋手機、iPad 直橫向與電腦。
+- Files 檔案: `src/js/global/desktop-layout.js`, `src/js/global/phone-layout.js`, `preview/mockups/desktop-layout.html`, `preview/mockups/phone-layout.html`, `site/assets/js/custom.js` (built), every page `index.html` (`custom.js?v=`).
+
 ### Home copy refinement: restore original intro & remove repeated "business value" 首頁文案微調：還原頁首原版並消除重複的商業價值用語
 - Restored the original Home hero intro (`comp-m276lw99`, keeping its subtle closing "adds business value"), tightened End-to-End (`comp-mt3o61t2`) and Design Approach 04 (`comp-m296kiu6`) so each section focuses on its own theme without repeating "business value", and blended the original and new Cross-Category copy (`comp-mnfjtg8m`). Applied identically to computer/iPad and phone HTML.
   還原首頁頁首簡介原版（保留原本自然含蓄的「adds business value」收尾），微調 End-to-End 與 Design Approach 04 去除重複的商業價值用語，並合併原版與新版 Cross-Category 說明；電腦／iPad 與手機版同步更新。
