@@ -3,7 +3,7 @@
 | File / Folder 檔案或資料夾 | What 內容 |
 |---|---|
 | `devices.html` | **Three-device preview**: phone, iPad portrait, iPad landscape and computer monitor side by side, all showing the real site. Keep it open while working (`AGENTS.md`). **三平台預覽**：手機、iPad 直橫向與電腦並排顯示真實網站；工作時常駐開啟。 |
-| `tools/` | **Joel's 5 active tuning tools** (`README.md` §3.5): `phone-layout.html` (phone layout & text alignment; keep open while working), `desktop-layout.html` (desktop & iPad layout, text widths & alignment), `photo-align.html` (card photo framing), `believe-align.html` (About photo framing), `scroll-fade.html` (scroll reveal). **Joel 的 5 個常用調整工具**：手機排版、橫式（電腦／iPad）排版、照片取景、About 照片、捲動淡入。 |
+| `tools/` | **Joel's active tuning & reference tools** (`README.md` §3.5): `phone-layout.html` (phone layout & text alignment; keep open while working), `desktop-layout.html` (desktop & iPad layout, text widths & alignment), `photo-align.html` (card photo framing), `believe-align.html` (About photo framing), `scroll-fade.html` (scroll reveal), `slide-specimen.html` (16:9 Visual Identity & Design System slide deck preview). **Joel 的常用調整與參考工具**：手機排版、橫式（電腦／iPad）排版、照片取景、About 照片、捲動淡入、16:9 識別系統簡報範例。 |
 | `studies/` | Historical design studies and mockups shown to Joel before building (reference only, not part of the live site). 開發過程中給 Joel 選擇的歷史設計提案（僅供參考，不上線）。 |
 
 Open 開啟: start the "devices" server (`.claude/launch.json`, port 8766), then:

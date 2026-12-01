@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joel Chang Design · Visual Identity &amp; Design System (16:9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* (Joel 2026-12-01) Official Brand Identity & Design System Presentation (16:9 · 1920x1080):
+   - 100% Poppins (+ Noto Sans TC), matching joel-chang-design.com
+   - Coherent 8-slide narrative: Cover -> Philosophy -> Colour -> Dual Canvas -> Typography -> Grid & Geometry -> Surfaces & Motion -> Governance
+   - Refined Swiss hairlines, surgical #0062D9 accent, zero heavy boxes, zero loud blue blocks */
+:root {
+  --blue: #0062D9;
+  --blue-soft: #4F86CC;
+  --navy: #00176C;
+  --shell: #090B0F;
+  --font: 'Poppins', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--shell);
+  color: #FFFFFF;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Top Control Bar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 24px;
+  background: rgba(9, 11, 15, 0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  flex-wrap: wrap;
+}
+
+.tb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tb-brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tb-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.tb-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 90ms ease-out;
+}
+
+.seg .btn { border-color: transparent; background: transparent; }
+.btn:hover { background: rgba(255, 255, 255, 0.11); }
+.btn:active { transform: scale(0.97); }
+.btn.active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+
+/* Slide Jump Bar */
+.jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 24px;
+  background: #0D1016;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+}
+
+.jpill {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 120ms ease, transform 90ms ease-out;
+}
+.jpill:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.3); }
+.jpill:active { transform: scale(0.97); }
+.jpill.active { color: #FFFFFF; border-color: var(--blue); background: rgba(0, 98, 217, 0.2); }
+
+/* Deck Container */
+.deck {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 32px 24px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* Present Mode */
+body.present-mode .deck {
+  max-width: none;
+  padding: 18px 32px 76px;
+  gap: 0;
+  min-height: calc(100vh - 104px);
+  display: grid;
+  place-items: center;
+}
+
+body.present-mode .slide-block {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 1460px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 300ms;
+}
+
+body.present-mode .slide-block.current {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.slide-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.slide-meta-l { font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+.slide-meta-r { color: rgba(255, 255, 255, 0.48); }
+
+/* 16:9 Fixed Stage Viewport */
+.slide-vp {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+  background: #000000;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1920px; height: 1080px;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.slide.dark { background: #000000; color: #FFFFFF; }
+.slide.light { background: #FFFFFF; color: #111827; }
+
+/* Safe Frame: 5.35% (102.72px) left/right, 72px top/bottom */
+.safe {
+  position: absolute;
+  top: 72px; bottom: 82px;
+  left: 102.72px; right: 102.72px;
+}
+
+/* Swiss Grid Overlay */
+.grid-ov {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+body.show-grid .grid-ov { display: block; }
+.grid-box {
+  position: absolute;
+  top: 72px; bottom: 72px; left: 102.72px; right: 102.72px;
+  border: 1px dashed rgba(0, 98, 217, 0.8);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+.grid-c {
+  background: rgba(0, 98, 217, 0.08);
+  border-left: 1px solid rgba(0, 98, 217, 0.22);
+  border-right: 1px solid rgba(0, 98, 217, 0.22);
+}
+
+/* =====================================================================
+   CORE TYPOGRAPHY (100% POPPINS · WEIGHT + SCALE TENSION)
+   ===================================================================== */
+.kicker {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.slide.dark .kicker { color: var(--blue-soft); }
+.slide.light .kicker { color: var(--blue); }
+
+.display-xl {
+  font-size: 124px;
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+.display-xl .thin { font-weight: 300; }
+
+.display-lg {
+  font-size: 68px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.display-lg .thin { font-weight: 300; }
+
+.headline {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.headline .thin { font-weight: 300; }
+
+.lead {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.48;
+  max-width: 60ch;
+}
+.slide.dark .lead { color: rgba(255, 255, 255, 0.8); }
+.slide.light .lead { color: #374151; }
+
+.body {
+  font-size: 18.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+.slide.dark .body { color: rgba(255, 255, 255, 0.82); }
+.slide.light .body { color: #374151; }
+
+.caption {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.slide.dark .caption { color: rgba(255, 255, 255, 0.54); }
+.slide.light .caption { color: #6B7280; }
+
+.tick {
+  width: 48px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.slide-foot {
+  position: absolute;
+  bottom: 28px;
+  left: 102.72px; right: 102.72px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  z-index: 10;
+  font-variant-numeric: tabular-nums;
+}
+.slide.dark .slide-foot { color: rgba(255, 255, 255, 0.36); }
+.slide.light .slide-foot { color: rgba(17, 24, 39, 0.42); }
+
+/* =====================================================================
+   SLIDE-SPECIFIC COMPOSITIONS
+   ===================================================================== */
+
+/* Slide 01: Brand Cover */
+.s01-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Slide 02: Brand Philosophy (3 Pillars) */
+.s02-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+  margin-top: 72px;
+}
+.s02-pillar {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 28px;
+}
+.s02-pillar.accent {
+  border-top-color: var(--blue);
+}
+
+/* Slide 03: Colour System */
+.s03-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.s03-sw {
+  display: flex;
+  flex-direction: column;
+}
+.s03-chip {
+  height: 220px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.s03-contrast-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Slide 04: Dual-Canvas Rule (50/50 Dark vs Light) */
+.s04-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.s04-half {
+  padding: 72px 72px 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.s04-half.dark-h { background: #000000; color: #FFFFFF; padding-left: 102.72px; }
+.s04-half.light-h { background: #FFFFFF; color: #111827; padding-right: 102.72px; }
+.s04-photo {
+  width: 100%;
+  height: 410px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 28px 0;
+}
+.s04-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Slide 05: Typography Scale (Light) */
+.s05-grid {
+  display: grid;
+  grid-template-columns: 62% 38%;
+  gap: 72px;
+  margin-top: 42px;
+  flex: 1;
+}
+.s05-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid #E5E7EB;
+  gap: 20px;
+}
+.s05-row:last-child { border-bottom: none; }
+.s05-rules {
+  border-left: 1px solid #E5E7EB;
+  padding-left: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Slide 06: Grid, Margins & Radius Scale (Light) */
+.s06-grid {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  gap: 64px;
+  margin-top: 44px;
+  flex: 1;
+}
+.mini-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #F8FAFC;
+  border: 1px solid #D1D5DB;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mini-safe {
+  position: absolute;
+  top: 6.7%; bottom: 6.7%;
+  left: 5.35%; right: 5.35%;
+  border: 1px dashed var(--blue);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+}
+.mini-col {
+  background: rgba(0, 98, 217, 0.1);
+}
+.radius-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.rad-card {
+  border: 1px solid #D1D5DB;
+  padding: 24px;
+  background: #FFFFFF;
+}
+
+/* Slide 07: Surfaces & Motion (Dark) */
+.s07-grid {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  gap: 68px;
+  margin-top: 48px;
+  flex: 1;
+}
+.glass-sample {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 32px;
+}
+.glass-panel {
+  background: rgba(18, 20, 26, 0.52);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 26px 32px;
+  margin-top: 20px;
+}
+.motion-row {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+.motion-row:last-child { border-bottom: none; }
+
+/* Slide 08: Governance & Closing (Dark) */
+.s08-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 52px;
+  padding: 48px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Present Nav */
+.present-nav {
+  display: none;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: rgba(14, 17, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  border-radius: 6px;
+  padding: 7px 12px;
+  align-items: center;
+  gap: 12px;
+}
+body.present-mode .present-nav { display: flex; }
+.present-counter {
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 58px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <span class="tb-brand">Joel Chang Design</span>
+    <span class="tb-sub">Visual Identity &amp; Design System Deck · 100% Poppins (1920 × 1080)</span>
+  </div>
+  <div class="tb-controls">
+    <div class="seg">
+      <button class="btn active" id="btnOverview" onclick="setMode('overview')">總覽 Overview</button>
+      <button class="btn" id="btnPresent" onclick="setMode('present')">播放 Present</button>
+    </div>
+    <button class="btn" id="btnGrid" onclick="toggleGrid()">瑞士格線 Grid (G)</button>
+  </div>
+</header>
+
+<nav class="jump-bar">
+  <button class="jpill active" onclick="goSlide(0)">01 封面 Cover</button>
+  <button class="jpill" onclick="goSlide(1)">02 品牌哲學 Philosophy</button>
+  <button class="jpill" onclick="goSlide(2)">03 色彩與對比 Colour</button>
+  <button class="jpill" onclick="goSlide(3)">04 黑白雙畫布 Dual Canvas</button>
+  <button class="jpill" onclick="goSlide(4)">05 字體與語氣 Typography</button>
+  <button class="jpill" onclick="goSlide(5)">06 格線與幾何 Grid &amp; Radii</button>
+  <button class="jpill" onclick="goSlide(6)">07 材質與動態 Surfaces &amp; Motion</button>
+  <button class="jpill" onclick="goSlide(7)">08 系統總覽 Governance</button>
+</nav>
+
+<main class="deck">
+
+  <!-- SLIDE 01: COVER -->
+  <section class="slide-block current" data-idx="0">
+    <div class="slide-meta">
+      <span class="slide-meta-l">01 · Cover — Joel Chang Design 識別系統簡報封面</span>
+      <span class="slide-meta-r">Dark Canvas · Pure Architectural Opening</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="safe" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="kicker">Visual Identity · Design System</span>
+            <span class="caption tabular">Rev 2026 · 16:9 Specification</span>
+          </div>
+
+          <div>
+            <div class="tick" style="margin-bottom:34px;"></div>
+            <h1 class="display-xl">Joel Chang<br><span class="thin">Design System</span></h1>
+            <p class="lead" style="margin-top:32px;">
+              A unified visual language for industrial design portfolios, web experiences, and executive presentations.
+            </p>
+          </div>
+
+          <div class="s01-meta">
+            <div><div class="kicker" style="font-size:12.5px; margin-bottom:5px;">Visual Direction</div><div style="font-size:17px;">Swiss International · Precision</div></div>
+            <div><div class="kicker" style="font-size:12.5px; margin-bottom:5px;">Typeface</div><div style="font-size:17px;">Poppins · Noto Sans TC</div></div>
+            <div><div class="kicker" style="font-size:12.5px; margin-bottom:5px;">Signature Accent</div><div class="tabular" style="font-size:17px;">#0062D9 · Surgical Blue</div></div>
+            <div><div class="kicker" style="font-size:12.5px; margin-bottom:5px;">Reference Site</div><div style="font-size:17px;">joel-chang-design.com</div></div>
+          </div>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 02: BRAND PHILOSOPHY -->
+  <section class="slide-block" data-idx="1">
+    <div class="slide-meta">
+      <span class="slide-meta-l">02 · Brand Philosophy — 三大視覺核心原則</span>
+      <span class="slide-meta-r">Dark Canvas · Foundation</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="safe" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="kicker">01 · Brand Philosophy</div>
+            <h2 class="display-lg" style="margin-top:18px; max-width:1280px;">
+              Precision hardware meets <span class="thin">Swiss visual discipline.</span>
+            </h2>
+          </div>
+
+          <div class="s02-pillars">
+            <div class="s02-pillar">
+              <div class="caption tabular">Principle 01</div>
+              <h3 style="font-size:30px; font-weight:500; margin-top:14px;">Calm Restraint</h3>
+              <p class="body" style="margin-top:16px;">
+                Strip away decorative noise, heavy borders, and loud color blocks so product form, surface craft, and engineering decisions hold full attention.
+              </p>
+            </div>
+            <div class="s02-pillar">
+              <div class="caption tabular">Principle 02</div>
+              <h3 style="font-size:30px; font-weight:500; margin-top:14px;">Architectural Grid</h3>
+              <p class="body" style="margin-top:16px;">
+                Every layout locks to consistent side margins, crisp 1px hairlines, and balanced negative space across phone, iPad, desktop monitors, and 16:9 slides.
+              </p>
+            </div>
+            <div class="s02-pillar accent">
+              <div class="caption tabular" style="color:#4F86CC;">Principle 03</div>
+              <h3 style="font-size:30px; font-weight:500; margin-top:14px;">Surgical Accent</h3>
+              <p class="body" style="margin-top:16px;">
+                Pure black and pure white form the stage. A single calibrated blue acts like an instrument indicator, signaling focus and intent without ever dominating the frame.
+              </p>
+            </div>
+          </div>
+
+          <div class="caption">Every visual decision traces back to a single source of truth: DESIGN-SYSTEM.md · tokens.css · jcd-config.js</div>
+        </div>
+        <div class="slide-foot">
+          <span>Joel Chang Design · Visual Identity System</span>
+          <span>02 / 08</span>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 03: COLOUR & CONTRAST SYSTEM -->
+  <section class="slide-block" data-idx="2">
+    <div class="slide-meta">
+      <span class="slide-meta-l">03 · Colour &amp; Contrast — 單一品牌藍與 WCAG 可讀性標準</span>
+      <span class="slide-meta-r">Dark Canvas · tokens.css</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="safe" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="kicker">02 · Colour System · tokens.css</div>
+            <h2 class="headline" style="margin-top:14px; max-width:1180px;">
+              One signature blue. <span class="thin">Calibrated for both dark and light readability.</span>
+            </h2>
+
+            <div class="s03-swatches">
+              <div class="s03-sw">
+                <div class="s03-chip" style="background:#000000; color:rgba(255,255,255,0.75);">#000000</div>
+                <div style="font-size:17px; font-weight:500; margin-top:14px;">Pure Black</div>
+                <div class="caption" style="margin-top:4px;">Dark canvas for defense, home, and dramatic hardware.</div>
+              </div>
+              <div class="s03-sw">
+                <div class="s03-chip" style="background:#FFFFFF; color:#111827;">#FFFFFF</div>
+                <div style="font-size:17px; font-weight:500; margin-top:14px;">Pure White</div>
+                <div class="caption" style="margin-top:4px;">Light canvas for white-studio product renders. Never inverted.</div>
+              </div>
+              <div class="s03-sw">
+                <div class="s03-chip" style="background:#0062D9; border-color:#0062D9; color:#FFFFFF;">--jcd-blue · #0062D9</div>
+                <div style="font-size:17px; font-weight:500; margin-top:14px;">Signature Blue</div>
+                <div class="caption" style="margin-top:4px;">Active states, indicators, light-slide accents. Never small text on black (2.75:1).</div>
+              </div>
+              <div class="s03-sw">
+                <div class="s03-chip" style="background:#4F86CC; border-color:#4F86CC; color:#000000;">--jcd-blue-text-dark</div>
+                <div style="font-size:17px; font-weight:500; margin-top:14px;">Dark-Canvas Label</div>
+                <div class="caption" style="margin-top:4px;">#4F86CC · 5.6:1 contrast on black for small section labels.</div>
+              </div>
+              <div class="s03-sw">
+                <div class="s03-chip" style="background:#00176C; border-color:rgba(255,255,255,0.2); color:#FFFFFF;">--jcd-navy · #00176C</div>
+                <div style="font-size:17px; font-weight:500; margin-top:14px;">Deep Navy</div>
+                <div class="caption" style="margin-top:4px;">Secondary gradient depth paired subtly with Signature Blue.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s03-contrast-bar">
+            <div><div class="kicker" style="font-size:12.5px;">Dark Headings</div><div class="tabular" style="font-size:20px; margin-top:4px;">#FFFFFF · 100%</div></div>
+            <div><div class="kicker" style="font-size:12.5px;">Dark Body Copy</div><div class="tabular" style="font-size:20px; margin-top:4px;">White · 82–90%</div></div>
+            <div><div class="kicker" style="font-size:12.5px;">Minimum Small Grey</div><div class="tabular" style="font-size:20px; margin-top:4px;">White · 50% (5.3:1)</div></div>
+            <div><div class="kicker" style="font-size:12.5px;">Hairline Dividers</div><div class="tabular" style="font-size:20px; margin-top:4px;">1px · 16% Opacity</div></div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Joel Chang Design · Visual Identity System</span>
+          <span>03 / 08</span>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 04: DUAL-CANVAS DISCIPLINE -->
+  <section class="slide-block" data-idx="3">
+    <div class="slide-meta">
+      <span class="slide-meta-l">04 · Dual-Canvas Discipline — 黑白雙畫布黃金原則（對應網站真實產品圖）</span>
+      <span class="slide-meta-r">50/50 Dark &amp; Light · Chapter-Locked Rule</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="s04-split">
+          <div class="s04-half dark-h">
+            <div>
+              <div class="kicker">03 · Dual-Canvas Rule · Dark Mode</div>
+              <h2 style="font-size:40px; font-weight:500; margin-top:12px; letter-spacing:-0.02em;">Dark Canvas <span style="font-weight:300; color:rgba(255,255,255,0.6);">#000000</span></h2>
+              <p class="body" style="margin-top:14px; font-size:17px;">
+                Reserved for dark-lit defense hardware, dramatic studio renders, and full-bleed field photography. Keeps each dark project chapter visually seamless.
+              </p>
+            </div>
+            <div class="s04-photo">
+              <img src="../../site/assets/media/t-interceptormp/t-interceptormp-01-2560x1400.webp" alt="T. Interceptor MP dark studio render">
+            </div>
+            <div class="caption">Applied to · Home · About · Defense · T. Interceptor MP · T. Blade · Audio</div>
+          </div>
+
+          <div class="s04-half light-h">
+            <div>
+              <div class="kicker" style="color:#0062D9;">03 · Dual-Canvas Rule · Light Mode</div>
+              <h2 style="font-size:40px; font-weight:500; margin-top:12px; letter-spacing:-0.02em; color:#111827;">Light Canvas <span style="font-weight:300; color:#6B7280;">#FFFFFF</span></h2>
+              <p class="body" style="margin-top:14px; font-size:17px; color:#374151;">
+                White product pages always stay white. Never place a white-background studio render inside a white rectangle on a black slide.
+              </p>
+            </div>
+            <div class="s04-photo" style="border:1px solid #E5E7EB;">
+              <img src="../../site/assets/media/wi-fi7-hgu-ap/wi-fi7-hgu-ap-30-2400x1472.webp" alt="Wi-Fi 7 HGU and AP white studio render" style="object-position:center 48%;">
+            </div>
+            <div class="caption" style="color:#6B7280;">Applied to · Wi-Fi 7 Series · MoAI Router · Airgain FWA · Sagittarius · Assistive</div>
+          </div>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 05: TYPOGRAPHY & VOICE -->
+  <section class="slide-block" data-idx="4">
+    <div class="slide-meta">
+      <span class="slide-meta-l">05 · Typography &amp; Editorial Voice — 100% Poppins 字級階梯與文案鐵則</span>
+      <span class="slide-meta-r">Light Canvas · Poppins × Noto Sans TC</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide light">
+        <div class="safe" style="display:flex; flex-direction:column; height:100%;">
+          <div>
+            <div class="kicker">04 · Typography &amp; Copy Discipline</div>
+            <h2 class="headline" style="margin-top:12px;">
+              One geometric typeface. <span class="thin">Tension through scale and weight.</span>
+            </h2>
+          </div>
+
+          <div class="s05-grid">
+            <div>
+              <div class="s05-row">
+                <span style="font-size:60px; font-weight:500; line-height:0.96; letter-spacing:-0.035em;">Cover <span style="font-weight:300;">Display</span></span>
+                <span class="caption tabular">500 / 300 · 86–124px · -0.035em</span>
+              </div>
+              <div class="s05-row">
+                <span style="font-size:38px; font-weight:500; line-height:1.1; letter-spacing:-0.025em;">Takeaway Headline</span>
+                <span class="caption tabular">Medium 500 · 44–56px · -0.025em</span>
+              </div>
+              <div class="s05-row">
+                <span style="font-size:15px; font-weight:500; color:#0062D9;">Section Kicker · Sentence Case</span>
+                <span class="caption tabular">Medium 500 · 14–15px · +0.03em</span>
+              </div>
+              <div class="s05-row">
+                <span style="font-size:18.5px; color:#374151;">Regular 400 body stays crisp on projectors and video calls.</span>
+                <span class="caption tabular">Regular 400 · 18.5–20px · 1.6</span>
+              </div>
+              <div class="s05-row" style="align-items:center;">
+                <span class="tabular" style="font-size:80px; font-weight:300; color:#0062D9; line-height:0.9; letter-spacing:-0.04em;">50%</span>
+                <span class="caption tabular">Hero KPI · Light 300 · Tabular</span>
+              </div>
+            </div>
+
+            <div class="s05-rules">
+              <div>
+                <div class="kicker" style="font-size:13.5px;">Editorial Voice Rules</div>
+                <div style="margin-top:20px; display:flex; flex-direction:column; gap:20px;">
+                  <div>
+                    <div style="font-size:17px; font-weight:500; color:#111827;">Calm Principal ID Tone</div>
+                    <div class="caption" style="margin-top:4px;">Direct, concrete, and grounded. Clear to Design Directors, engineering leads, and recruiters alike.</div>
+                  </div>
+                  <div>
+                    <div style="font-size:17px; font-weight:500; color:#111827;">Punctuation Signature</div>
+                    <div class="caption" style="margin-top:4px;">Intentional middle dot (·) for metadata separation. Zero em-dashes, zero en-dashes, zero AI clichés.</div>
+                  </div>
+                  <div>
+                    <div style="font-size:17px; font-weight:500; color:#111827;">Bilingual Pairing</div>
+                    <div class="caption" style="margin-top:4px;">English in Poppins (300/400/500/600); Traditional Chinese paired cleanly with Noto Sans TC.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="caption" style="border-top:1px solid #E5E7EB; padding-top:16px;">Max measure · 60 characters per line · One core message per slide</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Joel Chang Design · Visual Identity System</span>
+          <span>05 / 08</span>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 06: GRID, MARGINS & GEOMETRY -->
+  <section class="slide-block" data-idx="5">
+    <div class="slide-meta">
+      <span class="slide-meta-l">06 · Grid, Margins &amp; Geometry — 5.35% 瑞士安全邊界與「不要太圓」圓角級距</span>
+      <span class="slide-meta-r">Light Canvas · jcd-config.js</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide light">
+        <div class="safe" style="display:flex; flex-direction:column; height:100%;">
+          <div>
+            <div class="kicker">05 · Grid, Margins &amp; Geometry</div>
+            <h2 class="headline" style="margin-top:12px;">
+              Sharp corners. Generous air. <span class="thin">Inherited from the live site.</span>
+            </h2>
+          </div>
+
+          <div class="s06-grid">
+            <div style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="mini-canvas">
+                  <div class="mini-safe">
+                    <div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div>
+                    <div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div>
+                    <div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div><div class="mini-col"></div>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px;">
+                  <div><div class="caption">Side Margins</div><div class="tabular" style="font-size:24px; font-weight:500; margin-top:4px;">5.35%</div><div class="caption">102.7px on 1920w</div></div>
+                  <div><div class="caption">Swiss Columns</div><div class="tabular" style="font-size:24px; font-weight:500; margin-top:4px;">12 Col</div><div class="caption">24px gutter · 72px top/bot</div></div>
+                  <div><div class="caption">Open Whitespace</div><div class="tabular" style="font-size:24px; font-weight:500; margin-top:4px;">35–45%</div><div class="caption">Split slides if crowded</div></div>
+                </div>
+              </div>
+              <div class="caption" style="border-top:1px solid #E5E7EB; padding-top:16px;">
+                Directional cue · Plain Poppins Medium <strong style="color:#0062D9;">&gt;&gt;</strong> with no circle or frame; shifts +3px right on focus.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="kicker" style="font-size:13.5px; margin-bottom:18px;">Radius Scale · "Not Too Round"</div>
+                <div class="radius-grid">
+                  <div class="rad-card" style="border-radius:2px;">
+                    <div class="tabular" style="font-size:34px; font-weight:300; color:#0062D9;">0–2px</div>
+                    <div style="font-size:16px; font-weight:500; margin-top:8px;">Photos &amp; Frames</div>
+                    <div class="caption" style="margin-top:4px;">Crisp hardware photography and hairline boxes.</div>
+                  </div>
+                  <div class="rad-card" style="border-radius:4px;">
+                    <div class="tabular" style="font-size:34px; font-weight:300; color:#0062D9;">4px</div>
+                    <div style="font-size:16px; font-weight:500; margin-top:8px;">Tiles &amp; Icons</div>
+                    <div class="caption" style="margin-top:4px;">Small UI controls, badges, and micro indicators.</div>
+                  </div>
+                  <div class="rad-card" style="border-radius:6px;">
+                    <div class="tabular" style="font-size:34px; font-weight:300; color:#0062D9;">6px</div>
+                    <div style="font-size:16px; font-weight:500; margin-top:8px;">Cards (Max)</div>
+                    <div class="caption" style="margin-top:4px;">Recommendation cards and structured modules.</div>
+                  </div>
+                  <div class="rad-card" style="border-radius:8px;">
+                    <div class="tabular" style="font-size:34px; font-weight:300; color:#0062D9;">8px</div>
+                    <div style="font-size:16px; font-weight:500; margin-top:8px;">Floating Panels</div>
+                    <div class="caption" style="margin-top:4px;">Dropdowns and password dialogs. Never pill-heavy.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="caption" style="border-top:1px solid #E5E7EB; padding-top:16px;">
+                Zero thick outer spec-sheet borders · Zero full-slide blue color blocks.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Joel Chang Design · Visual Identity System</span>
+          <span>06 / 08</span>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 07: SURFACES, MOTION & SLIDE MODES -->
+  <section class="slide-block" data-idx="6">
+    <div class="slide-meta">
+      <span class="slide-meta-l">07 · Surfaces, Motion &amp; Modes — 毛玻璃表面、克制動態與簡報雙密度模式</span>
+      <span class="slide-meta-r">Dark Canvas · Interaction &amp; Presentation Rules</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="safe" style="display:flex; flex-direction:column; height:100%;">
+          <div>
+            <div class="kicker">06 · Surfaces, Motion &amp; Slide Modes</div>
+            <h2 class="headline" style="margin-top:12px;">
+              Restrained depth. <span class="thin">Purposeful movement.</span>
+            </h2>
+          </div>
+
+          <div class="s07-grid">
+            <div style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="kicker" style="font-size:13.5px; margin-bottom:18px;">Frosted Glass Surfaces (Web &amp; HTML Decks)</div>
+                <div class="glass-sample">
+                  <div style="font-size:18px; font-weight:500;">Card Surface · 6px Radius</div>
+                  <div class="caption tabular" style="margin-top:8px;">Fill rgba(255,255,255, 0.035) · blur(22px) saturate(150%) · 1px edge 0.09</div>
+                </div>
+                <div class="glass-panel">
+                  <div style="font-size:18px; font-weight:500;">Floating Panel · 8px Radius</div>
+                  <div class="caption tabular" style="margin-top:8px;">Fill rgba(18,20,26, 0.42) · blur(20px) saturate(150%) · 1px edge 0.16</div>
+                </div>
+              </div>
+              <div class="caption" style="border-top:1px solid rgba(255,255,255,0.14); padding-top:16px;">
+                PPTX Export Rule · Omit CSS backdrop blur and reserve +10% text width buffer so PowerPoint never wraps unexpectedly.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="kicker" style="font-size:13.5px; margin-bottom:10px;">Motion &amp; Presentation Pacing</div>
+                <div class="motion-row">
+                  <div><div style="font-size:18px; font-weight:500;">Scroll &amp; Slide Reveals</div><div class="caption">Opacity cross-fade only; no bouncing or flying entrances.</div></div>
+                  <span class="caption tabular">300–350ms</span>
+                </div>
+                <div class="motion-row">
+                  <div><div style="font-size:18px; font-weight:500;">Tactile Press Feedback</div><div class="caption">Instant pointer-down response; every hover has a touch match.</div></div>
+                  <span class="caption tabular">scale(0.97) · 120ms</span>
+                </div>
+                <div class="motion-row">
+                  <div><div style="font-size:18px; font-weight:500;">Live Speaking Deck Mode</div><div class="caption">1 headline + 1 visual anchor for interviews and keynotes.</div></div>
+                  <span class="caption tabular">15–25 words / slide</span>
+                </div>
+                <div class="motion-row">
+                  <div><div style="font-size:18px; font-weight:500;">Async Reading Deck Mode</div><div class="caption">Self-contained case studies for hiring managers and PDFs.</div></div>
+                  <span class="caption tabular">45–55 words / slide</span>
+                </div>
+              </div>
+              <div class="caption" style="border-top:1px solid rgba(255,255,255,0.14); padding-top:16px;">
+                Accessibility · Respect prefers-reduced-motion and prefers-reduced-transparency across all interactive decks.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Joel Chang Design · Visual Identity System</span>
+          <span>07 / 08</span>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 08: SYSTEM GOVERNANCE & CLOSING -->
+  <section class="slide-block" data-idx="7">
+    <div class="slide-meta">
+      <span class="slide-meta-l">08 · Governance &amp; Closing — 跨平台與 AI 協作單一真理來源</span>
+      <span class="slide-meta-r">Dark Canvas · Closing</span>
+    </div>
+    <div class="slide-vp">
+      <div class="slide dark">
+        <div class="safe" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="kicker">07 · System Governance</div>
+            <div class="display-xl" style="font-size:112px; margin-top:20px;">
+              One system.<br><span class="thin">Every surface.</span>
+            </div>
+          </div>
+
+          <div class="s08-cols">
+            <div>
+              <div class="kicker" style="font-size:13px;">Portfolio Website</div>
+              <div style="font-size:22px; font-weight:500; margin-top:10px;">jcd-config.js · tokens.css</div>
+              <div class="caption" style="margin-top:8px;">Unified across phone (320px), iPad portrait &amp; landscape (5.35% margins), and five full-width desktop monitor sizes.</div>
+            </div>
+            <div>
+              <div class="kicker" style="font-size:13px;">Presentations &amp; Pitch Decks</div>
+              <div style="font-size:22px; font-weight:500; margin-top:10px;">16:9 HTML · Native PPTX</div>
+              <div class="caption" style="margin-top:8px;">Chapter-locked dark and light canvases, 100% Poppins hierarchy, surgical blue indicators, and clean Speaking vs Reading density.</div>
+            </div>
+            <div>
+              <div class="kicker" style="font-size:13px;">AI Design Handoff</div>
+              <div style="font-size:22px; font-weight:500; margin-top:10px;">DESIGN-SYSTEM.md · Skills</div>
+              <div class="caption" style="margin-top:8px;">Bilingual specification readable by Antigravity, Claude, Codex, and slide generators with zero ambiguity.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <div style="font-size:28px; font-weight:500;">Joel Chang</div>
+              <div class="caption" style="margin-top:2px;">Principal Industrial Designer · Defense, Telecom &amp; Consumer Hardware</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:18px; font-weight:500; color:#4F86CC;">www.joel-chang-design.com</div>
+              <div class="caption" style="margin-top:2px;">Visual Identity &amp; Design System · Rev 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-ov"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="present-nav">
+  <button class="btn" onclick="stepSlide(-1)">← 上一頁</button>
+  <span class="present-counter" id="presentCounter">1 / 8</span>
+  <button class="btn" onclick="stepSlide(1)">下一頁 →</button>
+</div>
+
+<script>
+document.querySelectorAll('.grid-ov').forEach(ov => {
+  const box = document.createElement('div');
+  box.className = 'grid-box';
+  for (let i = 0; i < 12; i++) {
+    const c = document.createElement('div');
+    c.className = 'grid-c';
+    box.appendChild(c);
+  }
+  ov.appendChild(box);
+});
+
+function scaleSlides() {
+  document.querySelectorAll('.slide-vp').forEach(vp => {
+    const s = vp.querySelector('.slide');
+    if (s && vp.clientWidth > 0) {
+      s.style.transform = `scale(${vp.clientWidth / 1920})`;
+    }
+  });
+}
+
+window.addEventListener('resize', scaleSlides);
+const ro = new ResizeObserver(scaleSlides);
+document.querySelectorAll('.slide-vp').forEach(vp => ro.observe(vp));
+
+let currentIdx = 0;
+let mode = 'overview';
+const blocks = Array.from(document.querySelectorAll('.slide-block'));
+const pills = Array.from(document.querySelectorAll('.jpill'));
+
+function updateUI(pushHash = false) {
+  blocks.forEach((b, i) => b.classList.toggle('current', i === currentIdx));
+  pills.forEach((p, i) => p.classList.toggle('active', i === currentIdx));
+  document.getElementById('presentCounter').textContent = `${currentIdx + 1} / ${blocks.length}`;
+  if (pushHash && mode === 'present') {
+    history.replaceState(null, '', `#/${currentIdx + 1}`);
+  }
+  requestAnimationFrame(scaleSlides);
+}
+
+function setMode(next) {
+  mode = next;
+  document.body.classList.toggle('present-mode', mode === 'present');
+  document.getElementById('btnOverview').classList.toggle('active', mode === 'overview');
+  document.getElementById('btnPresent').classList.toggle('active', mode === 'present');
+  if (mode === 'overview') history.replaceState(null, '', window.location.pathname);
+  updateUI(mode === 'present');
+}
+
+function goSlide(idx) {
+  currentIdx = Math.max(0, Math.min(blocks.length - 1, idx));
+  updateUI(mode === 'present');
+  if (mode === 'overview') blocks[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function stepSlide(d) { goSlide(currentIdx + d); }
+
+function toggleGrid() {
+  const on = document.body.classList.toggle('show-grid');
+  document.getElementById('btnGrid').classList.toggle('active', on);
+}
+
+const hm = window.location.hash.match(/^#\/(\d+)$/);
+if (hm) {
+  const n = parseInt(hm[1], 10) - 1;
+  if (n >= 0 && n < blocks.length) { currentIdx = n; setMode('present'); }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'g' || e.key === 'G') toggleGrid();
+  if (mode === 'present') {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stepSlide(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
+    if (e.key === 'Escape') setMode('overview');
+  }
+});
+
+scaleSlides();
+updateUI();
+</script>
+</body>
+</html>

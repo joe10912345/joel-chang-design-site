@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Finalized Slide Design System (§9), interactive 16:9 specimen & global `joel-slides` skill 定案簡報設計系統、新增 16:9 識別系統簡報範例與全域 `joel-slides` Skill
+- Refined `DESIGN-SYSTEM.md` §9 by synthesizing Joel's live website rules with his November Swiss white interview deck (`local/2026_Tzu_I_Chang_Interview_Garmin.pdf`): 100% Poppins (Medium 500 × Light 300 display contrast, Regular 400 body, `tabular-nums`), top 1px Swiss header rail, split white/dark cover, frameless 1px horizontal hairline tables, 4×2 portfolio index grid, chapter-locked Pure White primary / Pure Black dark canvas pacing, product-chapter CMF exception, surgical `#0062D9` accent (banning full-slide blue blocks and heavy outer frames), Speaking vs Reading density modes, and PPTX export safety rules.
+- Added interactive 8-slide 16:9 Visual Identity & Design System deck at `preview/tools/slide-specimen.html` and installed custom global skill `joel-slides` (`~/.gemini/config/skills/joel-slides/` & `~/.agents/skills/joel-slides/`). Moved local interview PDFs into git-ignored `local/`.
+- 整合 Joel 11 月白色面試簡報語彙與網站設計規範，定案 `DESIGN-SYSTEM.md` §9（100% Poppins 字重反差與投影內文、頂部 1px 瑞士頁首線、半白半黑封面、無框水平細線表、4×2 作品網格、章節式白主黑輔畫布與 CMF 例外、精準 `#0062D9` 並禁用滿版藍塊與厚外框、口說／自閱雙密度與 PPTX 防呆）；新增 `preview/tools/slide-specimen.html` 識別系統簡報範例並建立本機全域 `joel-slides` Skill；兩份面試 PDF 已移入 `local/`。
+- Files: `DESIGN-SYSTEM.md`, `preview/tools/slide-specimen.html`, `preview/README.md`, `CHANGELOG.md`.
+
 ### Presentation & Slide Deck Design System added to DESIGN-SYSTEM.md 完善設計系統：新增簡報與投影片規範（§9）
 - Joel: "我的視覺系統可以幫我完善嗎? 未來我要用這design system 系統給其他ai幫我設計簡報".
 - Added **§9 Presentation & Slide Deck Design System** to `DESIGN-SYSTEM.md` (bilingual, aligned with `tokens.css` and `jcd-config.js`): brand visual personality (Swiss International Style, crisp geometry), dark (`#000000`) & light (`#FFFFFF`) slide palettes with contrast rules (`#0062D9` / `#4F86CC` / `#00176C`), 16:9 (1920×1080) Poppins + Noto Sans TC typography scale, 5.35% safe margins & 12-column grid, 7 standard case-study slide layouts, strict AI copywriting rules (zero em/en-dashes, zero AI clichés, calm Principal ID tone, word budget), and a ready-to-paste AI prompt header.
