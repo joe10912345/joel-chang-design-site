@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Presentation & Slide Deck Design System added to DESIGN-SYSTEM.md 完善設計系統：新增簡報與投影片規範（§9）
+- Joel: "我的視覺系統可以幫我完善嗎? 未來我要用這design system 系統給其他ai幫我設計簡報".
+- Added **§9 Presentation & Slide Deck Design System** to `DESIGN-SYSTEM.md` (bilingual, aligned with `tokens.css` and `jcd-config.js`): brand visual personality (Swiss International Style, crisp geometry), dark (`#000000`) & light (`#FFFFFF`) slide palettes with contrast rules (`#0062D9` / `#4F86CC` / `#00176C`), 16:9 (1920×1080) Poppins + Noto Sans TC typography scale, 5.35% safe margins & 12-column grid, 7 standard case-study slide layouts, strict AI copywriting rules (zero em/en-dashes, zero AI clichés, calm Principal ID tone, word budget), and a ready-to-paste AI prompt header.
+  於 `DESIGN-SYSTEM.md` 新增 **§9 簡報與作品集投影片設計系統**（中英對照，完整對齊網站 `tokens.css` 與 `5.35%` 留白規範）：涵蓋品牌視覺人格、明暗雙模式簡報色票與對比鐵則、16:9 簡報字級階層、12 欄瑞士格線與留白比例、7 種標準作品集簡報版型、AI 文案語氣禁令（零破折號、去 AI 感、沉穩專業）與一鍵給其他 AI 使用的指令範本。
+- Files 檔案: `DESIGN-SYSTEM.md`.
+
 ### Repository cleanup for easy handoff 資料夾結構精簡整理（方便他人直接接手）
 - Reorganized non-site folders so anyone can understand and take over the repo at a glance (no changes to `site/`):
   1. Split `preview/mockups/` into `preview/tools/` (5 active tuning tools: `phone-layout.html`, `desktop-layout.html`, `photo-align.html`, `believe-align.html`, `scroll-fade.html`) and `preview/studies/` (22 historical design studies).

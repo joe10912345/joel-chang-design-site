@@ -9,7 +9,8 @@ Joel 為這個網站定下的視覺規則。**任何人（或 AI）改外觀都�
 版面數字在 `site/assets/js/jcd-config.js`；顏色等數值在 `src/css/`（顏色變數在 `src/css/global/tokens.css`）；互動行為在
 `src/js/`，一個效果一個檔，由 `tools/build_assets.py` 組合成 custom.css / custom.js。每條規則的來由寫在 `CHANGELOG.md`。
 
-Last updated 最後更新: 2026-11-28.
+Last updated 最後更新: 2026-12-01.
+> **Using this file for presentations / slide decks 給其他 AI 做簡報時**：read **§1 Colour**, **§2 Surfaces**, **§3 Typography & Copy**, and **§9 Presentation & Slide Deck System** (ready-to-use 16:9 grid, dark/light slide rules, 7 standard layouts, and strict AI copywriting rules). 請直接參考第 1、2、3 節與 **第 9 節簡報設計系統**。
 
 ---
 
@@ -182,4 +183,82 @@ Other rules 其他:
 | Guest Area dialog (T. Scope, Defense) 訪客區視窗 | `src/js/product/guest-area-dialog.js`, `src/css/product/guest-area-dialog.css`: dark glass panel 8px, round blue lock icon, Poppins 22/14px (phone 14/9.5), outline button → blue; replaces the separate Wix password page |
 | Black product page template (T. Scope) 黑底產品子頁範本 | `site/assets/css/product-page.css` (blocks .pp-hero, .pp-title, .pp-info, .pp-text, .pp-frame, .pp-pair, .pp-features, .pp-closing), one responsive page; content 5.35% from the edges; password gate in the Guest Area style |
 | Footer 頁尾 | removed on every page (`#SITE_FOOTER { display: none }`) |
-| Three-device preview 三平台預覽 | `preview/devices.html`; design studies 設計提案 `preview/mockups/` |
+| Three-device preview 三平台預覽 | `preview/devices.html`; tuning tools 調整工具 `preview/tools/`; historical studies 歷史提案 `preview/studies/` |
+
+---
+
+## 9. Presentation & Slide Deck Design System 簡報與作品集投影片設計系統（AI 簡報規範）
+
+> **Purpose 用途**：Hand this file directly to any AI (Claude, ChatGPT, Gemini, Figma AI, Gamma, HTML/PPTX generator) to produce portfolio decks, interview presentations, or client proposals that match **joel-chang-design.com** seamlessly. 把本檔直接交給其他 AI，即可產出與個人網站視覺、字體、配色與語氣完全一致的作品集簡報或客戶提案。
+
+### 9.1 Brand Visual Personality 品牌視覺人格
+- **Style 風格**：Swiss International Style × Precision Hardware（方正瑞士國際風格 × 精密工業設計）。
+- **Keywords 關鍵詞**：Calm（沉靜）、Disciplined（克制）、Architectural（結構感）、High-Contrast（高對比）、Zero Clutter（零多餘裝飾）。
+- **Geometry 幾何**：Sharp, crisp edges — "not too round 不要太圓". Photos & structural frames: **0–2px** radius; cards: **6px** max; floating callout panels: **8px** max. Never use pill-heavy consumer-app UI or bubbly 16–24px rounded corners.
+- **Line work 線條**：1px–1.5px crisp hairlines (`rgba(255,255,255,0.16)` on dark / `#E5E7EB` on light) to separate columns, specs, and metadata.
+
+### 9.2 Slide Canvas & Colour System 簡報明暗雙模式與色票
+Matches the website's **black-and-white dual-canvas discipline** (`AGENTS.md` rule 9: white product renders stay on white; dark/dramatic renders stay on pure black).
+
+| Role 角色 | Dark Slide 深色投影片（Defense / Home / Dramatic） | Light Slide 淺色投影片（White-studio renders: Wi-Fi 7 / MoAI / Airgain / Sagittarius） |
+|---|---|---|
+| **Canvas 背景** | `#000000` (Pure Black 純黑) | `#FFFFFF` (Pure White 純白) |
+| **Elevated Surface 卡片底** | `#0E1117` or frosted `rgba(255,255,255,0.04)` + 1px `rgba(255,255,255,0.10)` | `#F8FAFC` or `#FFFFFF` + 1px `#E5E7EB` |
+| **Primary Text 主標題／重點字** | `#FFFFFF` (100%) | `#111827` (Charcoal Black) |
+| **Body Text 內文** | `rgba(255,255,255,0.85)` | `#374151` |
+| **Secondary / Caption 次要與圖說** | `rgba(255,255,255,0.55)` (≥5.3:1 contrast, never below 0.50) | `#6B7280` |
+| **Hairline Divider 分隔線** | `rgba(255,255,255,0.16)` | `#E5E7EB` |
+| **Brand Accent Blue 品牌互動藍** | `#0062D9` (fills, active bars, highlights, callout dots — **NOT for small text on black**) | `#0062D9` (labels, highlights, key numbers, underlines) |
+| **Accessible Blue Text 黑底小藍字** | `#4F86CC` (5.6:1 on black — use for eyebrow labels & tags) | `#0062D9` |
+| **Gradient End 深藍漸層尾** | `#00176C` (subtle radial glow paired with `#0062D9`, low alpha 12–20%) | Avoid gradients on light slides 淺色頁不用漸層 |
+
+**Strict Colour Rules 配色鐵則**：
+1. **One accent colour only**：Only `#0062D9` (and `#4F86CC` for dark-canvas small text). Never introduce random oranges, greens, or rainbow charts unless showing an actual product CMF swatch or real thermal/CAE simulation.
+2. **Match photo background to slide canvas**：Never paste a white-background product render inside a white rectangle on a black slide — switch that slide to a **Light Slide (`#FFFFFF`)**.
+
+### 9.3 Typography for 16:9 Slides (1920 × 1080) 簡報字體與字級階層
+- **Primary Font 主字體**：**Poppins** (`Light 300`, `Regular 400`, `Medium 500`, `SemiBold 600`).
+- **Traditional Chinese Fallback 繁中搭配**：**Noto Sans TC** / **PingFang TC** (`Light`, `Regular`, `Medium`).
+- **Monospace / Spec Labels 規格數據（選用）**：Poppins Medium tabular numerals (or clean sans-serif).
+
+| Level 層級 | Weight 字重 | Size (1920×1080 px / PPT pt) | Line Height 行高 | Tracking 字距 | Colour & Usage 用途 |
+|---|---|---|---|---|---|
+| **Cover / Section Hero** | Light (300) / Regular (400) | `64–80px` (`48–60pt`) | `1.08` | `-0.02em` | Cover title, chapter dividers 封面與章節大標 |
+| **Slide Headline 主標題** | Medium (500) / SemiBold (600) | `36–44px` (`27–33pt`) | `1.18` | `-0.01em` | Takeaway headline (1–2 lines max) 結論型主標 |
+| **Eyebrow / Category Label** | SemiBold (600) | `14–16px` (`11–12pt`) | `1.2` | `+0.12em` | UPPERCASE, `#4F86CC` (dark) / `#0062D9` (light) 段落標籤 |
+| **Lead / Subhead 導言副標** | Light (300) | `22–26px` (`16–20pt`) | `1.45` | `0` | 1–2 sentence intro under hero title 首頁導言 |
+| **Body Copy 內文** | Light (300) / Regular (400) | `18–20px` (`14–15pt`) | `1.55` | `0` | Max 35–55 words per slide, left-aligned 內文上限 55 字 |
+| **Caption / Callout 圖說標註** | Light (300) | `14–16px` (`10.5–12pt`) | `1.4` | `0` | Secondary opacity, 8–14 words per callout 圖面短標註 |
+| **Hero KPI Number 大數字** | Light (300) | `72–96px` (`54–72pt`) | `1.0` | `-0.03em` | `50%`, `10`, `2025` — pair with 14px label beneath 量化成果 |
+
+### 9.4 16:9 Grid, Margins & Whitespace 格線、邊界與留白
+- **Canvas 畫布**：`1920 × 1080px` (`16:9`).
+- **Safe Margins 安全留白**：**5.35% left & right** (`~102px`, inheriting `jcd-config.js` `ipad.margin`), **72px top & bottom** (`~6.7%`). Never place text outside these margins; full-bleed photography may extend edge-to-edge.
+- **Grid 格線**：12 columns, `24px` gutter. Align every text edge, hairline, and image frame to the same column lines.
+- **Whitespace 留白率**：Maintain **35–45% open space** on every content slide. If a slide feels crowded, split it into two slides rather than shrinking text below `14px`.
+- **Footer / Page Number 頁碼**：Minimal `12px` Light at bottom-left (`JOEL CHANG DESIGN`) and bottom-right (`04 / 18`) at 35–40% opacity; omit on full-bleed photo covers.
+
+### 9.5 Seven Standard Slide Layouts 七種標準簡報版型
+Every case study in an interview deck should follow **Business Why → Key Trade-off → Engineering/DFM Proof → Impact**, using these 7 modular layouts:
+
+| # | Layout 版型 | Structure 結構 | Best For 適用情境 |
+|---|---|---|---|
+| **01** | **Project Cover 專案封面** | Full-bleed hero render/photo (dark or white); left-aligned Eyebrow + Title + 1-line tagline + bottom 4-column metadata strip (`Client / Year / Role / Outcome`). | Opening each project 每個專案開場 |
+| **02** | **Executive Summary 10 秒總覽** | Top takeaway headline + 3 equal hairline-framed columns (`Business Why` · `Core Challenge` · `Impact`) over or beside 1 hero visual. | Giving Design Directors instant context 讓總監 10 秒掌握商業價值 |
+| **03** | **60/40 Split Narrative 圖文雙欄** | 60–65% crisp visual (left or right, edge-aligned) + 35–40% text column (Eyebrow + Headline + 2–3 line paragraph, vertically centred). | Explaining design strategy, UX insight, or form story 設計理念與 UX 洞察 |
+| **04** | **Trade-off Matrix 取捨對比** | 2 or 3 equal columns separated by 1px hairlines (e.g., `ME Constraint` / `HW Constraint` / `ID Resolution`, or `Function First` / `Form First` / `Balanced`). | Highlighting senior judgment & cross-functional alignment 展現資深取捨判斷 |
+| **05** | **DFM / CMF Callout 工程拆解標註** | Clean exploded CAD, section view, or real prototype photo with thin 1px leader lines + short 8–12 word technical captions (parting line, stack-up, material spec). | Proving real mass-production & supplier fluency 證明量產與模具實戰力 |
+| **06** | **Full-Bleed Breather 全滿版實拍** | 100% real-world photo (field trial, MWC / Defense exhibition, physical CMF samples, studio hero) + minimal corner caption only. | Visual pacing & proof of shipped reality 視覺呼吸與實機鐵證 |
+| **07** | **Impact & Closing 成果與收尾** | 3–4 oversized Light KPI numbers (`50% Cost Cut`, `10 Shipped`, `COMPUTEX Award`) + real client/exhibition photo or quote + clean contact bar. | Case-study wrap-up & deck closing 專案成果與簡報結尾 |
+
+### 9.6 Copywriting & Voice Rules for AI 文案與語氣鐵則（產出簡報文字必守）
+1. **Zero Dashes 禁用破折號**：Never use em-dashes (`—`), en-dashes (`–`), or spaced hyphens (` - `) in English copy. Use periods, commas, or clean short sentences (normal compound hyphens like `mass-produced` or `low-latency` are fine).
+2. **Zero AI Clichés 禁用 AI 套話**：Never use *elevate, seamless, synergy, leverage, delve, underscore, holistic, distilled, cohesive, paradigm, turning X into Y, not just X but Y*.
+3. **Tone 語氣標準**：Calm, grounded, plain-spoken Principal Industrial Designer — **not arrogant, not literary/stiff (`文謅謅`), not overly casual (`太口語`)**. Must be immediately clear to Design Directors, HR, and non-designers alike.
+4. **One Theme Per Slide 每頁一個重點**：Do not repeat "business value" or "mass production" on every slide. Let each slide own one clear point (e.g., Slide 2 = Business Why, Slide 4 = Trade-off, Slide 6 = DFM Proof, Slide 8 = Commercial Impact).
+5. **Word Budget 字數上限**：Headline ≤ 10 words; body copy ≤ 45–55 words per slide; callouts ≤ 12 words.
+6. **Naming Consistency 命名規範**：`T. Interceptor MP`, `T. Interceptor CS`, `T. Blade` (dot + space); space before opening bracket `Marcus Kung (Design Director)`.
+
+### 9.7 Quick AI Prompt Header 給其他 AI 的一鍵指令範本
+When asking another AI to build slides for Joel, attach `DESIGN-SYSTEM.md` and start with:
+> Follow `DESIGN-SYSTEM.md` (§1–§3 and §9) strictly: 16:9 (1920×1080), Swiss International grid with 5.35% side margins, Poppins font family, pure `#000000` dark slides for dark/defense imagery and pure `#FFFFFF` light slides for white-studio product renders, `#0062D9` as the sole accent blue (`#4F86CC` for small text on dark), max 6px card radius, ≥35% whitespace, max 50 words per slide, zero em/en-dashes, and zero AI buzzwords. Write in a calm, concrete Principal Industrial Designer voice.
