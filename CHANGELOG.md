@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Layout updates: Wi-Fi 7 HGU/AP (desktop + phone), Wi-Fi 7 Extender (phone), About (desktop) 版面調整：Wi-Fi 7 HGU/AP（電腦＋手機）、Extender（手機）、About（電腦）
+- Applied Joel's saved layout edits into `jcd-config.js` and bumped `jcd-config.js?v=` across all pages:
+  - **Desktop / iPad**: `about` (`comp-mujnhrtl`, `comp-mujnu0tu`, `comp-mujnglui`), `wi-fi7-hgu-ap` (`comp-m5t72rw7`, `comp-m5t5srru`, `comp-m5t5uose`).
+  - **Phone**: `wi-fi7-hgu-ap` (`comp-m5t74yz1`, `comp-m5t5qc84`, `comp-m5t0533s`, `comp-m5t0f0an`, `comp-m5seh4kz2`), `wi-fi7-extender` (`comp-m5zk2kbe`, `comp-m5zl4an11`, `comp-m5zl4an3`, `comp-mown5o4p`, `comp-m5zlfs8s`, `comp-m5zkcs24`).
+  套用 Joel 存好的電腦／iPad（About、Wi-Fi 7 HGU/AP）與手機（Wi-Fi 7 HGU/AP、Wi-Fi 7 Extender）版面微調至 `jcd-config.js`，並更新全站 `?v=`。
+- Files 檔案: `site/assets/js/jcd-config.js`, every page `index.html` (`jcd-config.js?v=`).
+
 ### Layout updates: Home (desktop + phone) & About (phone) 首頁（電腦＋手機）與 About（手機）版面微調
 - Applied Joel's saved layout edits into `jcd-config.js` and bumped `jcd-config.js?v=` across all pages:
   - **Desktop / iPad Home**: `comp-m276lw99` (`w: 773, x: 41, ta: center`), `comp-mnfjtg8m` (`w: 763, x: -5, ta: center`), `comp-m276lfoi` (`below: -22`).
