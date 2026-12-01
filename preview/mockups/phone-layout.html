@@ -17,6 +17,8 @@
   h1 { font-size: 16px; margin: 0 6px 0 0; }
   select, button, input[type=number] { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
   button { cursor: pointer; } button.main, button.on { background: var(--jcd-blue); border-color: var(--jcd-blue); color: #fff; }
+  button.ta-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 9px; }
+  button.ta-btn svg { width: 15px; height: 13px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; fill: none; display: block; }
   .wrap { display: flex; gap: 22px; padding: 16px 18px; align-items: flex-start; flex-wrap: wrap; }
   .phone { width: 400px; height: calc(100vh - 110px); min-height: 520px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: #000; flex: none; }
   /* 320px of page + the scrollbar, which falls outside the frame (hidden): the page is exactly a phone's width and the
@@ -70,7 +72,10 @@
       <div class="row"><label title="方塊（卡片、有底色的框）的高度；Shift 多選可把幾個方塊設成同一個高度">高度（方塊）</label><input type="range" id="hh" min="20" max="600" step="1"><input type="number" id="hhn"></div>
       <div class="row"><label title="文字大小（手機版面 px），行高跟著等比例；Shift 多選可一起改">字級（文字）</label><input type="range" id="fz" min="6" max="48" step="0.5"><input type="number" id="fzn" step="0.5"></div>
       <div class="row"><label title="設定選取文字方塊的文字對齊（Shift 多選可一起改）">文字對齊</label>
-        <button data-ta="left">靠左</button><button data-ta="center">置中</button><button data-ta="right">靠右</button><button data-ta="">預設</button></div>
+        <button class="ta-btn" data-ta="left" title="靠左"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="1" y1="7" x2="10.5" y2="7"/><line x1="1" y1="11.5" x2="13" y2="11.5"/></svg></button>
+        <button class="ta-btn" data-ta="center" title="置中"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="3.2" y1="7" x2="12.8" y2="7"/><line x1="2" y1="11.5" x2="14" y2="11.5"/></svg></button>
+        <button class="ta-btn" data-ta="right" title="靠右"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="5.5" y1="7" x2="15" y2="7"/><line x1="3" y1="11.5" x2="15" y2="11.5"/></svg></button>
+        <button data-ta="" title="還原預設對齊">預設</button></div>
       <div class="row"><label>縮放 %（圖片）</label><input type="range" id="s" min="30" max="200" step="1"><input type="number" id="sn"></div>
       <div class="row"><label title="這個項目和它下面的所有東西一起上下移，後面的段落也跟著移">上方空間</label><input type="range" id="g" min="-400" max="300" step="1"><input type="number" id="gn"></div>
       <div class="row"><label>這段下方間距</label><input type="range" id="b" min="-300" max="300" step="1"><input type="number" id="bn"></div>
