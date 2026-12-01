@@ -11,6 +11,14 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-01
 
+### Layout updates: Home (desktop + phone) & About (phone) 首頁（電腦＋手機）與 About（手機）版面微調
+- Applied Joel's saved layout edits into `jcd-config.js` and bumped `jcd-config.js?v=` across all pages:
+  - **Desktop / iPad Home**: `comp-m276lw99` (`w: 773, x: 41, ta: center`), `comp-mnfjtg8m` (`w: 763, x: -5, ta: center`), `comp-m276lfoi` (`below: -22`).
+  - **Phone Home**: `comp-m276lw99` (`w: 223, x: 29`), `comp-mnfjtg8m` (`w: 239, x: -4, ta: center`), `comp-mt3o61t2` (`w: 247, x: -7, ta: center`).
+  - **Phone About**: `comp-mujp6oap` (`x: -8, y: -9`).
+  套用 Joel 存好的電腦／iPad 與手機版面調整至 `jcd-config.js`（含文字置中對齊、寬度、位置與段落下方間距），並更新全站 `?v=`。
+- Files 檔案: `site/assets/js/jcd-config.js`, every page `index.html` (`jcd-config.js?v=`).
+
 ### Layout editors (all platforms): text alignment (left / center / right) 全平台版面編輯器新增文字靠左／置中／靠右
 - Joel: "首面編輯器(全平台)能不能增加文字靠左,中,右的功能". Added `ta` (`left` / `center` / `right`) support in `src/js/global/desktop-layout.js` and `src/js/global/phone-layout.js`, plus `文字對齊` (`靠左` / `置中` / `靠右` / `預設`) buttons with multi-select support in both `preview/mockups/desktop-layout.html` and `preview/mockups/phone-layout.html`. Covers phone, iPad (portrait + landscape), and computer.
   於 `desktop-layout.js` 與 `phone-layout.js` 加入 `ta`（`left` / `center` / `right`）文字對齊支援，並在橫式與手機版面調整器面板新增「文字對齊：靠左／置中／靠右／預設」按鈕（支援 Shift 多選），涵蓋手機、iPad 直橫向與電腦。
