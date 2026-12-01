@@ -9,6 +9,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-01
+
+### Home copy refinement: restore original intro & remove repeated "business value" 首頁文案微調：還原頁首原版並消除重複的商業價值用語
+- Restored the original Home hero intro (`comp-m276lw99`, keeping its subtle closing "adds business value"), and tightened End-to-End (`comp-mt3o61t2`) and Design Approach 04 (`comp-m296kiu6`) so each section focuses on its own theme (full-stage hands-on execution vs. engineering/supplier collaboration) without repeating "business value" three times on the same page. Applied identically to computer/iPad and phone HTML.
+  還原首頁頁首簡介原版（保留原本自然含蓄的「adds business value」收尾），並微調 End-to-End 與 Design Approach 04，使首頁各段聚焦各自主題（全階段實作落地、工程與供應商協作），不再在同一頁重複出現三次商業價值用語；電腦／iPad 與手機版同步更新。
+- Files 檔案: `site/index.html`, `site/m/index.html`.
+
 ## 2026-11-30
 
 ### Business-context hero intros across 11 flagship product pages 11 個主力產品頁開頭簡介升級（加入商業背景 Why 與成果）
