@@ -1753,8 +1753,11 @@
         else { e.style.removeProperty('transform'); e.style.removeProperty('transform-origin'); }
       });
       var H = sec.offsetHeight;
+      /* (Joel 2026-12-03) End media flush with section bottom (H + imgH, not H + imgH + vh) and clip sec itself so the
+         last section never adds an extra 100vh black scroll area below "What I Believe" on desktop browsers. */
+      sec.style.setProperty('overflow', 'clip', 'important');
       if (media.parentElement) media.parentElement.style.setProperty('overflow', 'clip', 'important');
-      [['position', 'absolute'], ['top', (c - vh) + 'px'], ['left', '0'], ['width', '100%'], ['height', (H + imgH + vh) + 'px'],
+      [['position', 'absolute'], ['top', (c - vh) + 'px'], ['left', '0'], ['width', '100%'], ['height', (H + imgH) + 'px'],
        ['margin', '0'], ['overflow', 'visible'], ['transform', 'none']].forEach(function (p) { media.style.setProperty(p[0], p[1], 'important'); });
       [['position', 'sticky'], ['top', c + 'px'], ['bottom', 'auto'], ['left', 'auto'], ['width', '100%'], ['height', imgH + 'px'],
        ['display', 'block'], ['transform', 'none'], ['margin', '0']].forEach(function (p) { wi.style.setProperty(p[0], p[1], 'important'); });

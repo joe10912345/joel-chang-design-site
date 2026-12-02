@@ -9,6 +9,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-03
+
+### Fixed extra black scroll space below About "What I Believe" section 修正 About 頁 What I Believe 下方多出全黑滾動區
+- Joel: "為甚麼我的桌機版本what i believe 還可以滾下去到全黑畫面??" — in `src/js/about/believe-reveal.js`, `#bgMedia_comp-mujj9yyt` was given `height: H + imgH + vh`, extending an extra `100vh` below the last section. Trimmed its height to `H + imgH` (ending flush at `H`, matching `closing-photo-reveal.js`) and added `overflow: clip` on `#comp-mujj9yyt` itself so no browser can scroll past "What I Believe" on desktop, iPad, or phone.
+- 修正 `src/js/about/believe-reveal.js` 中背景容器高度多加了一個螢幕高（`H + imgH + vh`）的問題，改為貼齊段落底緣的 `H + imgH` 並在段落本身加上 `overflow: clip`，避免桌機／iPad／手機任何瀏覽器在 What I Believe 下方滾出全黑畫面。
+- Files: `src/js/about/believe-reveal.js`, `site/assets/js/custom.js`, all `site/**/index.html`, `CHANGELOG.md`.
+
 ## 2026-12-02
 
 ### Applied desktop & iPad layout edits for Wi-Fi 7 HGU/AP, Defense, MoAI Router, and NLG MMA200 套用電腦與 iPad 橫式排版微調（Wi-Fi 7 HGU/AP、Defense、MoAI Router、NLG MMA200）
