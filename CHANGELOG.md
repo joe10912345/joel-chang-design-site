@@ -9,6 +9,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-02
+
+### Applied desktop & iPad layout edits for Wi-Fi 7 HGU/AP, Defense, MoAI Router, and NLG MMA200 套用電腦與 iPad 橫式排版微調（Wi-Fi 7 HGU/AP、Defense、MoAI Router、NLG MMA200）
+- Joel: "改好了，部屬" — applied saved adjustments from `desktop-layout.html` into `site/assets/js/jcd-config.js` (`wi-fi7-hgu-ap`, `defense`, `moai-router`, `nlg-mma200`) and bumped `jcd-config.js?v=` across all page HTML files.
+- 套用 Joel 於 `desktop-layout.html` 儲存的電腦／iPad 排版微調（`wi-fi7-hgu-ap`、`defense`、`moai-router`、`nlg-mma200`）至 `site/assets/js/jcd-config.js`，並更新全站 HTML 的 `?v=` 版本號。
+- Files: `site/assets/js/jcd-config.js`, all `site/**/index.html`, `CHANGELOG.md`.
+
 ## 2026-12-01
 
 ### Finalized Slide Design System (§9), interactive 16:9 specimen & global `joel-slides` skill 定案簡報設計系統、新增 16:9 識別系統簡報範例與全域 `joel-slides` Skill
