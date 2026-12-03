@@ -5,12 +5,21 @@
   ready(function () {
     if (document.body.classList.contains('device-mobile-optimized')) return;
     var slug = location.pathname.replace(/^.*\/site\//, '').replace(/^\/joel-chang-design-site\//, '').replace(/^\//, '').replace(/(^|\/)index\.html$/, '').replace(/\/$/, '').split('/')[0];
-    var touched = [], PROPS = ['translate', 'width', 'max-width', 'height', 'min-height', 'padding-bottom', 'margin-bottom', 'scale', 'transform-origin', 'object-position', 'clip-path'];
+    var touched = [], PROPS = ['translate', 'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'align-self', 'padding-bottom', 'margin-bottom', 'scale', 'transform-origin', 'object-position', 'clip-path'];
     function keep(e) {
       for (var i = 0; i < touched.length; i++) if (touched[i].e === e) return touched[i];
       var t = { e: e, was: {} };
       PROPS.forEach(function (p) { var c = e.style.getPropertyValue(p); t.was[p] = c ? { v: c, pr: e.style.getPropertyPriority(p) } : null; });
       touched.push(t); return t;
+    }
+    /* Sync inner Wix fill / mesh layers so filled boxes actually enlarge & stretch vertically (Joel 2026-12-04). */
+    function syncBoxInner(e, hasW, hasH) {
+      var inners = e.querySelectorAll(':scope > [data-testid="container-bg"], :scope > [data-hook="bgLayers"], :scope > [data-testid="colorUnderlay"], :scope > .wixui-box, :scope > [data-mesh-id$="inlineContent"], :scope > [data-mesh-id$="inlineContent"] > [data-mesh-id$="gridContainer"], :scope > div > svg, :scope > svg');
+      [].forEach.call(inners, function (ch) {
+        keep(ch);
+        if (hasW) { ch.style.setProperty('width', '100%', 'important'); ch.style.setProperty('max-width', 'none', 'important'); }
+        if (hasH) { ch.style.setProperty('height', '100%', 'important'); ch.style.setProperty('min-height', '0px', 'important'); ch.style.setProperty('max-height', 'none', 'important'); }
+      });
     }
     var fsWas = [];
     function setFs(c, px) {
@@ -53,14 +62,22 @@
       var z = window.__jcdZoom || 1;
       var shift = [], secGrow = [];
       function add(list, e, a, b) { for (var i = 0; i < list.length; i++) if (list[i][0] === e) { list[i][1] += a; if (b != null) list[i][2] += b; return; } list.push(b != null ? [e, a, b] : [e, a]); }
+      /* Walk up nested Wix wrappers to section so gap works reliably in multi-column strips too (Joel 2026-12-04). */
       Object.keys(all).forEach(function (id) {
         var e = document.getElementById(id), v = all[id]; if (!e || !v || !v.gap) return;
         var sec = topSection(e); if (!sec) return;
-        var top = e.getBoundingClientRect().top / z - 1;
-        var box = e.parentElement && e.parentElement.closest('[id^="comp-"]');
-        kids(box || sec).forEach(function (c) { if (c === e || c.getBoundingClientRect().top / z >= top) add(shift, c, 0, v.gap); });
-        if (box && box !== sec) { var bb = box.getBoundingClientRect().bottom / z - 1;
-          kids(sec).forEach(function (c) { if (c !== box && !c.contains(box) && c.getBoundingClientRect().top / z >= bb) add(shift, c, 0, v.gap); }); }
+        var curEl = e;
+        while (curEl && curEl !== sec) {
+          var parentBox = (curEl.parentElement && curEl.parentElement.closest('[id^="comp-"]')) || sec;
+          var refEdge = curEl === e ? curEl.getBoundingClientRect().top / z - 1 : curEl.getBoundingClientRect().bottom / z - 1;
+          kids(parentBox).forEach(function (c) {
+            if (curEl === e ? (c === e || c.getBoundingClientRect().top / z >= refEdge) : (c !== curEl && !c.contains(curEl) && c.getBoundingClientRect().top / z >= refEdge)) {
+              add(shift, c, 0, v.gap);
+            }
+          });
+          if (parentBox === sec) break;
+          curEl = parentBox;
+        }
         add(secGrow, sec, v.gap);
       });
       Object.keys(all).forEach(function (id) {
@@ -72,10 +89,11 @@
         }
         var e = document.getElementById(id), v = all[id]; if (!e || !v) return;
         if (v.x || v.y) add(shift, e, v.x || 0, v.y || 0);
-        if (v.w) { keep(e); e.style.setProperty('width', v.w + 'px', 'important'); e.style.setProperty('max-width', 'none', 'important'); }
+        if (v.w) { keep(e); e.style.setProperty('width', v.w + 'px', 'important'); e.style.setProperty('min-width', '0px', 'important'); e.style.setProperty('max-width', 'none', 'important'); }
         if (v.fs) setFs(e, v.fs);
         if (v.ta) setTa(e, v.ta);
-        if (v.h) { keep(e); e.style.setProperty('height', v.h + 'px', 'important'); e.style.setProperty('min-height', v.h + 'px', 'important'); }
+        if (v.h) { keep(e); e.style.setProperty('height', v.h + 'px', 'important'); e.style.setProperty('min-height', v.h + 'px', 'important'); e.style.setProperty('max-height', 'none', 'important'); e.style.setProperty('align-self', 'start', 'important'); }
+        if (v.w || v.h) syncBoxInner(e, !!v.w, !!v.h);
         if (v.s && v.s !== 1) { keep(e); e.style.setProperty('transform-origin', '0 0'); e.style.setProperty('scale', String(v.s)); }
         if (v.below) add(secGrow, e, v.below);
       });
@@ -84,12 +102,24 @@
         s[0].style.setProperty('translate', ((b[0] || 0) + s[1]) + 'px ' + ((b[1] || 0) + s[2]) + 'px');
       });
       secGrow.forEach(function (g) {
-        var e = g[0], t = keep(e), pb0 = parseFloat(t.was['padding-bottom'] && t.was['padding-bottom'].v) || parseFloat(getComputedStyle(e).paddingBottom) || 0;
-        e.style.setProperty('padding-bottom', Math.max(0, pb0 + g[1]) + 'px', 'important');
+        var e = g[0], t = keep(e), cs0 = getComputedStyle(e);
+        var pb0 = parseFloat(t.was['padding-bottom'] && t.was['padding-bottom'].v) || parseFloat(cs0.paddingBottom) || 0;
+        var h0 = e.getBoundingClientRect().height / z;
+        /* Ensure sections with fixed Wix height still grow cleanly when g[1] > 0 (Joel 2026-12-04). */
+        if (pb0 + g[1] > 0) {
+          e.style.setProperty('height', 'auto', 'important');
+          e.style.setProperty('min-height', Math.max(0, Math.round(h0 + g[1])) + 'px', 'important');
+          e.style.setProperty('padding-bottom', Math.max(0, pb0 + g[1]) + 'px', 'important');
+          var bgL = e.querySelector(':scope > [data-hook="bgLayers"]');
+          if (bgL) { keep(bgL); bgL.style.setProperty('height', '100%', 'important'); }
+        } else {
+          e.style.setProperty('padding-bottom', Math.max(0, pb0 + g[1]) + 'px', 'important');
+        }
         if (pb0 + g[1] < 0) {
           e.style.setProperty('margin-bottom', (pb0 + g[1]) + 'px', 'important');
           var cut = -(pb0 + g[1]), sb = e.getBoundingClientRect().bottom, low = -1e9;
           [].forEach.call(e.querySelectorAll('img, svg, [data-testid="richTextElement"], .ih2JY1, .jcd-frame-box'), function (c) {
+            if (c.closest('[id^="bgMedia_"], [data-hook="bgLayers"], [data-testid="container-bg"], [data-testid="colorUnderlay"]')) return;
             var q = c.getBoundingClientRect(); if (!q.height || c.closest('.jcd-gg-hide')) return;
             var cs = getComputedStyle(c); if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') return;
             low = Math.max(low, q.bottom); });

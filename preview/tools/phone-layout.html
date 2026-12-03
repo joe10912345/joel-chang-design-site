@@ -1,125 +1,185 @@
 <!doctype html>
-<!-- Phone layout tool (Joel 2026-11-27: "把 wifi7 ap 跟摩艾的手機版頁面做出 mockup，我來調整 layout").
-     The real phone page; click a text or photo to select it, drag it to move it, set its width, or the space under its
-     section. "儲存" keeps the values here (localStorage); tell the AI "Saved, apply it" and they go into jcd-config.js
-     phone.layout, which the site applies with the same code (custom.js "phone-layout").
-     Open on the devices server: http://localhost:8766/preview/mockups/phone-layout.html?p=wi-fi7-hgu-ap -->
+<!-- Phone layout tool (Joel 2026-11-27; Illustrator-style UX, full 8-handle box resize, fixed section spacing & iconized inspector Joel 2026-12-04).
+     Open on the devices server: http://localhost:8766/preview/tools/phone-layout.html?p=wi-fi7-hgu-ap -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Layout</title>
 <style>
-  :root { --jcd-blue: #0062D9; --bg: #111; --panel: #1b1b1b; --line: #2c2c2c; --text: #eee; --dim: #9a9a9a; }
+  :root { --jcd-blue: #0062D9; --jcd-blue-h: #0052B8; --bg: #111214; --panel: #1A1C20; --panel2: #22252B; --line: #2E323A; --text: #F0F2F5; --dim: #9AA0A8; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
-  header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
-  h1 { font-size: 16px; margin: 0 6px 0 0; }
-  select, button, input[type=number] { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
-  button { cursor: pointer; } button.main, button.on { background: var(--jcd-blue); border-color: var(--jcd-blue); color: #fff; }
-  button.ta-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 9px; }
-  button.ta-btn svg { width: 15px; height: 13px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; fill: none; display: block; }
-  .wrap { display: flex; gap: 22px; padding: 16px 18px; align-items: flex-start; flex-wrap: wrap; }
-  .phone { width: 400px; height: calc(100vh - 110px); min-height: 520px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: #000; flex: none; }
-  /* 320px of page + the scrollbar, which falls outside the frame (hidden): the page is exactly a phone's width and the
-     scrollbar never covers it (Joel 2026-11-27: "右邊的視窗滾輪不要壓到畫面"); the wheel still scrolls */
-  .phone iframe { width: 337px; height: calc((100vh - 110px) / 1.25); min-height: 416px; border: 0; transform: scale(1.25); transform-origin: 0 0; }
-  .side { flex: 1; min-width: 300px; max-width: 520px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-  .card h2 { font-size: 13px; margin: 0 0 8px; color: var(--dim); font-weight: 600; }
-  .row { display: flex; gap: 10px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
-  .row label { width: 92px; color: var(--dim); font-size: 13px; }
-  .row input[type=range] { flex: 1; min-width: 140px; }
-  .row input[type=number] { width: 78px; }
-  #sel { font-size: 13px; } #sel b { color: #fff; }
-  #list { font: 12px/1.6 ui-monospace, monospace; color: var(--dim); white-space: pre-wrap; max-height: 260px; overflow: auto; }
-  .note { color: var(--dim); font-size: 12.5px; margin: 0; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: #15171A; }
+  h1 { font-size: 14.5px; font-weight: 600; margin: 0 4px 0 0; display: inline-flex; align-items: center; gap: 7px; letter-spacing: 0.01em; }
+  h1 svg { width: 16px; height: 16px; stroke: var(--jcd-blue); fill: none; stroke-width: 1.8; }
+  select, button, input[type=number] { font: inherit; font-size: 12.5px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+  select:focus, input[type=number]:focus { outline: none; border-color: var(--jcd-blue); }
+  button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background 110ms ease, border-color 110ms ease; }
+  button:hover { background: var(--panel2); border-color: #454B57; }
+  button.main, button.on { background: var(--jcd-blue); border-color: var(--jcd-blue); color: #fff; }
+  button.main:hover { background: var(--jcd-blue-h); border-color: var(--jcd-blue-h); }
+  button.ic { padding: 5px 7px; min-width: 30px; height: 29px; }
+  button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none; display: block; flex: none; }
+  .sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+  .wrap { display: flex; gap: 20px; padding: 14px 16px; align-items: flex-start; flex-wrap: wrap; }
+  .phone { width: 400px; height: calc(100vh - 84px); min-height: 520px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: #000; flex: none; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  .phone iframe { width: 337px; height: calc((100vh - 84px) / 1.25); min-height: 416px; border: 0; transform: scale(1.25); transform-origin: 0 0; }
+  .side { flex: 1; min-width: 320px; max-width: 440px; max-height: calc(100vh - 84px); overflow-y: auto; padding-right: 2px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; margin-bottom: 10px; }
+  .card h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 9px; color: var(--dim); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .sel-head { display: flex; align-items: center; gap: 8px; padding: 7px 9px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; margin-bottom: 10px; }
+  .sel-badge { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: rgba(0,98,217,.22); color: #6EA8FF; flex: none; }
+  .sel-txt { font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sel-id { font-size: 11px; color: var(--dim); font-family: ui-monospace, monospace; margin-left: auto; flex: none; }
+  .sec-lbl { font-size: 11px; font-weight: 600; color: var(--dim); margin: 10px 0 5px; display: flex; align-items: center; gap: 5px; }
+  .sec-lbl:first-of-type { margin-top: 2px; }
+  .xy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .num-cell { display: flex; align-items: center; gap: 6px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px 3px 8px; }
+  .num-cell span { font-size: 11.5px; font-weight: 600; color: var(--dim); width: 16px; flex: none; }
+  .num-cell input[type=number] { width: 100%; border: 0; background: transparent; padding: 2px 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  .row label { width: 76px; color: var(--dim); font-size: 12px; display: inline-flex; align-items: center; gap: 5px; flex: none; }
+  .row input[type=range] { flex: 1; min-width: 90px; accent-color: var(--jcd-blue); }
+  .row input[type=number] { width: 64px; padding: 4px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+  .seg { display: inline-flex; gap: 3px; background: var(--panel2); padding: 3px; border-radius: 7px; border: 1px solid var(--line); }
+  .seg button { border-color: transparent; background: transparent; padding: 4px 7px; height: 26px; }
+  .seg button:hover { background: rgba(255,255,255,.07); }
+  .seg button.on { background: var(--jcd-blue); color: #fff; }
+  .al-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .act-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .act-bar button { flex: 1; min-width: 96px; font-size: 12px; padding: 6px 8px; }
+  #list { font: 11.5px/1.6 ui-monospace, monospace; color: var(--dim); white-space: pre-wrap; max-height: 180px; overflow: auto; }
+  .note { color: var(--dim); font-size: 12px; margin: 0; }
+  .help-box { display: none; font-size: 12px; color: var(--dim); line-height: 1.6; }
+  .help-box.open { display: block; }
+  .help-box kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 11px; color: var(--text); font-family: ui-monospace, monospace; }
 </style>
 </head>
 <body>
 <header>
-  <h1>手機版排版調整</h1>
+  <h1><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="18.5" x2="14" y2="18.5"/></svg>手機排版</h1>
   <select id="page"></select>
-  <button id="reload">重新載入</button>
-  <button class="main" id="save">儲存</button>
-  <button id="resetPage">還原這頁</button>
+  <span class="sep"></span>
+  <button class="ic" id="undoBtn" title="復原 (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
+  <button class="ic" id="redoBtn" title="重做 (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
+  <button class="ic" id="reload" title="重新載入最新網站版"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+  <button class="main" id="save" title="儲存調整並告訴 AI Saved, apply it"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>儲存</button>
+  <button class="ic" id="resetPage" title="還原這頁所有調整"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+  <button class="ic" id="helpToggle" title="Illustrator 操作與快捷鍵說明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
   <span class="note" id="status"></span>
 </header>
 <div class="wrap">
   <div class="phone"><iframe id="f"></iframe></div>
   <div class="side">
-    <div class="card">
-      <h2>用法</h2>
-      <p class="note">在手機畫面上<b>點一下</b>文字或圖片來選取（藍框），<b>按住 Shift 點</b>可以多選（再點一次取消），<b>拖曳</b>就能一起移動；
-        也可以用方向鍵每次移 1px（按住 Shift 移 10px）。對齊按鈕會對齊所有選取的項目。
-        <b>框選</b>（像 Illustrator）：<b>從空白處按住左鍵拖出一個框</b>，框碰到的文字、圖片、方塊都會被選取（按住 Shift 拖曳可加選），再一起拖曳或對齊；在空白處只點一下則是選取整個段落。
-        <b>選後方物件</b>（像 Illustrator）：<b>按住 Ctrl（或 Alt）點</b>，選游標下、目前選取項目後面的那一個；同一點繼續 Ctrl＋點，會依序往後換（照片 → 灰方塊 → 段落 → 回到最上面）。
-        <b>方塊</b>：點有底色方塊露出的邊緣就能選取，或選取照片後按「選後方方塊」；選到後拉「上方空間」可在它上面加空間。
-        <b>字級</b>：選取文字後拉「字級」，Shift 多選可把幾個標題一起改成同一個大小。
-        <b>段落高度</b>：段落的虛線框底邊中央有控制點，直接上下拖；點段落裡的空白處可以選取整個段落。
-        <b>首圖取景</b>：點照片背景的空白處（不是文字），拖曳讓照片在框內左右、上下移動。<b>Ctrl+Z</b> 復原、<b>Ctrl+Shift+Z</b> 重做。
-        <b>拖外框的控制點縮放</b>（像 Illustrator）：文字拖左右兩邊改寬度（文字重新換行）；圖片拖四個角等比例縮放，對角固定不動；
-        <b>方塊</b>（卡片、有底色的框）拖下緣中央的控制點改高度，左右兩邊改寬度，下面的東西會跟著移；Shift 多選幾個方塊後拉「高度」可設成一樣高。
-        「左右 x／上下 y」只移動選取的項目，不會推開旁邊的東西；<b>要縮小或拉開兩段之間的空白，選空白下方的那個項目，拉「上方空間」</b>：
-        它和下面所有東西一起移動，後面的段落也跟著走。「這段下方間距」調整整段最下面的空間。調好按「儲存」，再跟 AI 說「Saved, apply it」。</p>
+    <div class="card help-box" id="helpCard">
+      <h2>Illustrator 操作與快捷鍵</h2>
+      <div>
+        • <b>選取／多選</b>：點選物件（藍框）；<kbd>Shift</kbd>+點多選；空白處拖曳可<b>框選</b>。<br>
+        • <b>選後方物件</b>：<kbd>Ctrl</kbd> 或 <kbd>Alt</kbd>+點，依序穿透選取後方填色方塊或段落。<br>
+        • <b>8 點縮放（像 Illustrator）</b>：填色方塊四邊可單軸拉寬／垂直伸長，四角可自由縮放（按住 <kbd>Shift</kbd> 等比例鎖定）。圖片拖四角等比例縮放；文字拖左右改寬換行。<br>
+        • <b>軸向鎖定與智慧參考線</b>：拖曳時按住 <kbd>Shift</kbd> 鎖定水平／垂直；靠近頁面中線與 20px 邊距自動顯示洋紅參考線並輕微吸附（按住 <kbd>Ctrl</kbd> 暫停吸附）。<br>
+        • <b>微調與復原</b>：方向鍵 <kbd>1px</kbd>（<kbd>Shift</kbd> <kbd>10px</kbd>）、<kbd>Ctrl+Z</kbd> 復原、<kbd>Ctrl+Shift+Z</kbd> 重做。<br>
+        • <b>段落高度</b>：點段落空白處，直接拖藍條底邊控制點上下伸長或縮短。
+      </div>
     </div>
+
     <div class="card">
-      <h2>選取的項目</h2>
-      <div id="sel">還沒選取</div>
-      <div class="row"><label>左右 x</label><input type="range" id="x" min="-160" max="160" step="1"><input type="number" id="xn"></div>
-      <div class="row"><label>上下 y</label><input type="range" id="y" min="-300" max="300" step="1"><input type="number" id="yn"></div>
-      <div class="row"><label>寬度</label><input type="range" id="w" min="30" max="320" step="1"><input type="number" id="wn"></div>
-      <div class="row"><label title="方塊（卡片、有底色的框）的高度；Shift 多選可把幾個方塊設成同一個高度">高度（方塊）</label><input type="range" id="hh" min="20" max="600" step="1"><input type="number" id="hhn"></div>
-      <div class="row"><label title="文字大小（手機版面 px），行高跟著等比例；Shift 多選可一起改">字級（文字）</label><input type="range" id="fz" min="6" max="48" step="0.5"><input type="number" id="fzn" step="0.5"></div>
-      <div class="row"><label title="設定選取文字方塊的文字對齊（Shift 多選可一起改）">文字對齊</label>
-        <button class="ta-btn" data-ta="left" title="靠左"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="1" y1="7" x2="10.5" y2="7"/><line x1="1" y1="11.5" x2="13" y2="11.5"/></svg></button>
-        <button class="ta-btn" data-ta="center" title="置中"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="3.2" y1="7" x2="12.8" y2="7"/><line x1="2" y1="11.5" x2="14" y2="11.5"/></svg></button>
-        <button class="ta-btn" data-ta="right" title="靠右"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="5.5" y1="7" x2="15" y2="7"/><line x1="3" y1="11.5" x2="15" y2="11.5"/></svg></button>
-        <button data-ta="" title="還原預設對齊">預設</button></div>
-      <div class="row"><label>縮放 %（圖片）</label><input type="range" id="s" min="30" max="200" step="1"><input type="number" id="sn"></div>
-      <div class="row"><label title="這個項目和它下面的所有東西一起上下移，後面的段落也跟著移">上方空間</label><input type="range" id="g" min="-400" max="300" step="1"><input type="number" id="gn"></div>
-      <div class="row"><label>這段下方間距</label><input type="range" id="b" min="-300" max="300" step="1"><input type="number" id="bn"></div>
-      <div class="row"><label>對齊頁面</label>
-        <button data-al="pageL" title="左緣貼齊頁面 20px 邊界">貼左邊</button><button data-al="pageC" title="以頁面中線置中">頁面置中</button><button data-al="pageR" title="右緣貼齊頁面 20px 邊界">貼右邊</button></div>
-      <div class="row"><label>彼此對齊</label>
-        <button data-al="L" title="左緣對齊最左的項目">左緣</button><button data-al="C" title="中線對齊第一個選取的項目">中線</button><button data-al="R" title="右緣對齊最右的項目">右緣</button>
-        <button data-al="T" title="上緣對齊最上面的項目">上緣</button><button data-al="M" title="垂直中線對齊第一個選取的項目">垂直中線</button><button data-al="B" title="下緣對齊最下面的項目">下緣</button></div>
-      <div class="row"><button id="parentBox" title="選取它後面（或外面）有底色的方塊，例如照片後面的灰方塊">選後方方塊</button><button id="resetItem">還原選取的項目</button><button id="resetSec">還原這段間距</button></div>
+      <div class="sel-head" id="sel">
+        <span class="sel-badge">未選取</span>
+        <span class="sel-txt">點畫面上的文字、圖片或填色方塊</span>
+      </div>
+
+      <div class="sec-lbl">變形 Transform (px)</div>
+      <div class="xy-grid">
+        <label class="num-cell" title="水平位移 X"><span>X</span><input type="number" id="xn" value="0"></label>
+        <label class="num-cell" title="垂直位移 Y"><span>Y</span><input type="number" id="yn" value="0"></label>
+        <label class="num-cell" title="寬度 W（文字方塊／填色方塊）"><span>W</span><input type="number" id="wn" value="0"></label>
+        <label class="num-cell" title="高度 H（填色方塊／卡片）"><span>H</span><input type="number" id="hhn" value="0"></label>
+      </div>
+      <div class="row"><label>左右 X</label><input type="range" id="x" min="-160" max="160" step="1"></div>
+      <div class="row"><label>上下 Y</label><input type="range" id="y" min="-300" max="300" step="1"></div>
+      <div class="row"><label>寬度 W</label><input type="range" id="w" min="20" max="320" step="1"></div>
+      <div class="row"><label>高度 H</label><input type="range" id="hh" min="16" max="800" step="1"></div>
+      <div class="row"><label>縮放 %</label><input type="range" id="s" min="30" max="200" step="1"><input type="number" id="sn" value="100"></div>
+
+      <div class="sec-lbl">文字 Typography</div>
+      <div class="row">
+        <label>字級 px</label><input type="range" id="fz" min="6" max="48" step="0.5"><input type="number" id="fzn" step="0.5" value="0">
+      </div>
+      <div class="row">
+        <label>對齊</label>
+        <div class="seg">
+          <button class="ta-btn" data-ta="left" title="靠左對齊"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="1" y1="7" x2="10.5" y2="7"/><line x1="1" y1="11.5" x2="13" y2="11.5"/></svg></button>
+          <button class="ta-btn" data-ta="center" title="置中對齊"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="3.2" y1="7" x2="12.8" y2="7"/><line x1="2" y1="11.5" x2="14" y2="11.5"/></svg></button>
+          <button class="ta-btn" data-ta="right" title="靠右對齊"><svg viewBox="0 0 16 14"><line x1="1" y1="2.5" x2="15" y2="2.5"/><line x1="5.5" y1="7" x2="15" y2="7"/><line x1="3" y1="11.5" x2="15" y2="11.5"/></svg></button>
+          <button data-ta="" title="還原預設對齊" style="font-size:11.5px;padding:0 7px;">預設</button>
+        </div>
+      </div>
+
+      <div class="sec-lbl">區域空間 Spacing</div>
+      <div class="row"><label title="此項目與下方所有物件一起上下移，段落同步增減">上方空間</label><input type="range" id="g" min="-400" max="300" step="1"><input type="number" id="gn" value="0"></div>
+      <div class="row"><label title="調整整個段落底部的空間（正值伸長、負值縮短）">段落下方</label><input type="range" id="b" min="-300" max="300" step="1"><input type="number" id="bn" value="0"></div>
+
+      <div class="sec-lbl">對齊 Align（頁面 / 彼此）</div>
+      <div class="al-bar">
+        <div class="seg" title="對齊頁面 (20px 邊界 / 中線)">
+          <button data-al="pageL" title="貼齊頁面左邊 20px"><svg viewBox="0 0 16 16"><line x1="2" y1="2" x2="2" y2="14"/><rect x="4.5" y="4" width="9" height="3.2" rx="0.6" fill="currentColor" stroke="none"/><rect x="4.5" y="9" width="6" height="3.2" rx="0.6" fill="currentColor" stroke="none"/></svg></button>
+          <button data-al="pageC" title="頁面水平置中"><svg viewBox="0 0 16 16"><line x1="8" y1="1.5" x2="8" y2="14.5" stroke-dasharray="2 1.5"/><rect x="3" y="4" width="10" height="3.2" rx="0.6" fill="currentColor" stroke="none"/><rect x="4.8" y="9" width="6.4" height="3.2" rx="0.6" fill="currentColor" stroke="none"/></svg></button>
+          <button data-al="pageR" title="貼齊頁面右邊 20px"><svg viewBox="0 0 16 16"><line x1="14" y1="2" x2="14" y2="14"/><rect x="2.5" y="4" width="9" height="3.2" rx="0.6" fill="currentColor" stroke="none"/><rect x="5.5" y="9" width="6" height="3.2" rx="0.6" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+        <div class="seg" title="選取物件彼此對齊">
+          <button data-al="L" title="左緣對齊"><svg viewBox="0 0 16 16"><line x1="2.5" y1="2" x2="2.5" y2="14"/><rect x="5" y="3.5" width="8.5" height="3.5" rx="0.6"/><rect x="5" y="9" width="5.5" height="3.5" rx="0.6"/></svg></button>
+          <button data-al="C" title="水平置中對齊"><svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><rect x="3" y="3.5" width="10" height="3.5" rx="0.6"/><rect x="5" y="9" width="6" height="3.5" rx="0.6"/></svg></button>
+          <button data-al="R" title="右緣對齊"><svg viewBox="0 0 16 16"><line x1="13.5" y1="2" x2="13.5" y2="14"/><rect x="2.5" y="3.5" width="8.5" height="3.5" rx="0.6"/><rect x="5.5" y="9" width="5.5" height="3.5" rx="0.6"/></svg></button>
+          <button data-al="T" title="上緣對齊"><svg viewBox="0 0 16 16"><line x1="2" y1="2.5" x2="14" y2="2.5"/><rect x="3.5" y="5" width="3.5" height="8.5" rx="0.6"/><rect x="9" y="5" width="3.5" height="5.5" rx="0.6"/></svg></button>
+          <button data-al="M" title="垂直置中對齊"><svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><rect x="3.5" y="3" width="3.5" height="10" rx="0.6"/><rect x="9" y="5" width="3.5" height="6" rx="0.6"/></svg></button>
+          <button data-al="B" title="下緣對齊"><svg viewBox="0 0 16 16"><line x1="2" y1="13.5" x2="14" y2="13.5"/><rect x="3.5" y="2.5" width="3.5" height="8.5" rx="0.6"/><rect x="9" y="5.5" width="3.5" height="5.5" rx="0.6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="act-bar">
+        <button id="parentBox" title="選取後方或外層的填色方塊 (同 Ctrl+點)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1.5"/><rect x="9" y="9" width="12" height="12" rx="1.5" stroke-dasharray="3 2"/></svg>選後方方塊</button>
+        <button id="resetItem" title="還原選取項目的所有數值"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>還原項目</button>
+        <button id="resetSec" title="還原目前段落的下方間距"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><path d="M12 4v12M8 12l4 4 4-4"/></svg>還原段落</button>
+      </div>
     </div>
+
     <div class="card">
-      <h2>這頁的調整</h2>
+      <h2>這頁的調整 <span id="changeCount" style="font-weight:400;text-transform:none;"></span></h2>
       <div id="list"></div>
     </div>
   </div>
 </div>
 <script>
-/* everything inside one function: nothing else on the page (or typed in the console) can overwrite the tool's variables */
 (function () {
   var PAGES = ['wi-fi7-hgu-ap', 'moai-router', 'wi-fi7-extender', 'wi-fi7-2022', 'wi-fi7-gaming-home-gateway', 'airgain-fwa-easy-installation-kit',
     'lionic-lionfilter-200', 'ai-tool-kit', 'nlg-mma200', 'sagittarius-laptop', 'assistive-products', 'interstellar05', 'zenfone-9', 'teana-earbuds',
     'speeder-pro-earbuds', 't-blade', 't-interceptormp', 't-interceptor-cs', 'ocean-series', 'geometry-series', 'parametric-pattern-design', 'jcg-tough-welding',
     'defense', 'networking', 'electronics', 'industrial', 'lifestyle', 'experimental', 'about', 'contact', ''];
-  var SKEY = 'jcd-phone-layout', f = document.getElementById('f'), sel = document.getElementById('page');
-  var Q = new URLSearchParams(location.search), state = {};
+  var SKEY = 'jcd-phone-layout', BKEY = 'jcd-phone-layout-base', OKEY = 'jcd-phone-layout-old';
+  var f = document.getElementById('f'), sel = document.getElementById('page');
+  var Q = new URLSearchParams(location.search), state = {}, baseOf = {}, siteNow = {};
   try { state = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
-  /* The tool always starts from the site's latest values (Joel 2026-11-28: "排版工具狀態立論上都是要最新的"): a saved draft remembers
-     the site values it was made from (BKEY); once the site has changed for that page (applied, or edited by the AI), the old
-     draft is set aside (OKEY, recoverable) and the page opens with the site's values. Save writes only pages that differ
-     from the site, so a page that was only looked at is never saved as a stale copy. */
-  var BKEY = 'jcd-phone-layout-base', OKEY = 'jcd-phone-layout-old', baseOf = {};
   try { baseOf = JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch (e) {}
-  var siteNow = {};   /* page -> JSON of the site's values, as loaded */
   PAGES.forEach(function (p) { var o = document.createElement('option'); o.value = p; o.textContent = p || 'home'; sel.appendChild(o); });
   sel.value = Q.get('p') != null ? Q.get('p') : 'wi-fi7-hgu-ap';
-  var picked = [], W = null, D = null, bgSel = null, secSel = null;   /* secSel: a section picked by its empty space */   /* bgSel: { el: background media, key: 'bg:<section id>' } */
-  var hist = [], redo = [], lastT = 0;   /* undo: snapshots of this page's values (a drag or one slider pull = one step) */   /* picked[0] = the item the panel shows (Shift-click adds more) */
+
+  document.getElementById('helpToggle').onclick = function () {
+    var box = document.getElementById('helpCard');
+    box.classList.toggle('open');
+    this.classList.toggle('on', box.classList.contains('open'));
+  };
+
+  var picked = [], W = null, D = null, bgSel = null, secSel = null;
+  var hist = [], redo = [], lastT = 0;
   function cur() { return picked[0] || null; }
   function page() { return sel.value; }
   function data() { if (!state[page()]) state[page()] = {}; return state[page()]; }
-  /* the scrollbar's width on this computer, so the page inside is exactly 320px and the bar falls outside the frame */
   var SBW = (function () { var d = document.createElement('div'); d.style.cssText = 'position:absolute;top:-999px;width:100px;height:100px;overflow:scroll';
     document.body.appendChild(d); var w = d.offsetWidth - d.clientWidth; d.remove(); return w; })();
   f.style.width = (320 + SBW) + 'px';
+
   function load() {
     picked = []; bgSel = null; secSel = null; hist = []; redo = []; showSel();
     f.src = '/site/m/' + page() + (page() ? '/' : '') + '?layout=mobile&tool=' + Date.now();
@@ -129,58 +189,65 @@
     setTimeout(function () {
       var st = D.createElement('style');
       st.textContent = '.jcd-pl-h{position:fixed;z-index:2147483647;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:#fff;border:1.5px solid #0062D9;box-sizing:border-box;touch-action:none}' +
-        '.jcd-rv{opacity:1!important;transition:none!important}.jcd-pl-sel{outline:2px solid #0062D9!important;outline-offset:1px;cursor:move!important}' +
-        '.jcd-pl-sel2{outline:2px dashed #0062D9!important;outline-offset:1px;cursor:move!important}.jcd-pl-sec{outline:1px dashed rgba(0,98,217,.7)!important;outline-offset:-1px}';
+        '.jcd-rv{opacity:1!important;transition:none!important}.jcd-pl-sel{outline:1.5px solid #0062D9!important;outline-offset:1px;cursor:move!important}' +
+        '.jcd-pl-sel2{outline:1.5px dashed #0062D9!important;outline-offset:1px;cursor:move!important}.jcd-pl-sec{outline:1px dashed rgba(0,98,217,.65)!important;outline-offset:-1px}' +
+        '.jcd-pl-guide{position:fixed;z-index:2147483646;pointer-events:none;background:#FF3B8D;}' +
+        '.jcd-pl-hud{position:fixed;z-index:2147483647;pointer-events:none;background:rgba(17,18,20,.9);color:#fff;font:11px/1.2 ui-monospace,monospace;padding:3px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.18);white-space:nowrap;}';
       D.head.appendChild(st);
-      /* the page's saved layout (jcd-config.js) is the starting point; drafts saved in this browser win */
       try {
         var base = (W.JCD_CONFIG.phone.layout || {})[page()] || {}, bj = JSON.stringify(base);
         siteNow[page()] = bj;
-        if (state[page()] && baseOf[page()] !== bj && JSON.stringify(state[page()]) !== bj) {   /* the site moved on since this draft */
+        if (state[page()] && baseOf[page()] !== bj && JSON.stringify(state[page()]) !== bj) {
           var old = {}; try { old = JSON.parse(localStorage.getItem(OKEY) || '{}'); } catch (e) {}
           old[page()] = state[page()]; localStorage.setItem(OKEY, JSON.stringify(old));
-          delete state[page()]; status('這頁已改用網站最新版（舊草稿另存為 ' + OKEY + '）');
+          delete state[page()]; status('已同步網站最新版（舊草稿存於 ' + OKEY + '）');
         }
         if (!state[page()]) state[page()] = JSON.parse(bj);
         if (!(page() in baseOf)) baseOf[page()] = bj;
       } catch (e) {}
       applyAll(); hook(); list();
-    }, 2600);
+    }, 2200);
   };
-  function applyAll() { if (!W || !W.JCD_CONFIG) return; W.JCD_CONFIG.phone.layout = W.JCD_CONFIG.phone.layout || {};
-    W.JCD_CONFIG.phone.layout[page()] = data(); if (W.__jcdPhoneLayout) W.__jcdPhoneLayout(); }
-  /* what can be picked: a text block or a photo, as its Wix component */
-  function pick(t) {
-    var e = t.nodeType === 1 ? t : t.parentElement; if (!e || e.closest('#SITE_HEADER, #SITE_FOOTER')) return null;
-    var rt = e.closest('[data-testid="richTextElement"]'); if (rt) return rt.closest('[id^="comp-"]') || rt;
-    if (e.closest('[id^="bgMedia_"]')) return null;   /* a background photo: framed, not moved (bgPick) */
-    var img = e.closest('wow-image, .wixui-image, [data-testid="imageX"]') || (e.tagName === 'IMG' ? e : null) || e.closest('.wixui-vector-image, video');
-    if (img) return img.closest('[id^="comp-"]');
-    return boxOf(e);   /* a box with its own colour (e.g. the grey panel behind a photo) */
+
+  function applyAll() {
+    if (!W || !W.JCD_CONFIG) return;
+    W.JCD_CONFIG.phone.layout = W.JCD_CONFIG.phone.layout || {};
+    W.JCD_CONFIG.phone.layout[page()] = data();
+    if (W.__jcdPhoneLayout) W.__jcdPhoneLayout();
   }
-  /* a component the marquee can select: a text block, a photo, or a coloured box (as pick() would return it) */
-  function pickable(c) {
-    var rt = c.querySelector('[data-testid="richTextElement"]'); if (rt && rt.closest('[id^="comp-"]') === c) return true;
-    var im = c.querySelector('wow-image, .wixui-image, [data-testid="imageX"], img, video'); if (im && im.closest('[id^="comp-"]') === c) return true;
-    return painted(c);
-  }
+
   function alpha(c) { var m = (c || '').match(/[\d.]+/g); return !m ? 0 : (m.length > 3 ? +m[3] : 1); }
-  /* a component that paints a coloured box: its own colour, a colour layer, a Wix box shape (.wixui-box) or a frame */
+  /* Expanded painted() detection: catches Wix container-bg, colorUnderlay, bgLayers, wixui-box, and filled vector shapes (Joel 2026-12-04). */
   function painted(c) {
-    var cs = W.getComputedStyle(c); if (alpha(cs.backgroundColor) > 0.05 || parseFloat(cs.borderTopWidth) > 0) return true;
-    return [].some.call(c.querySelectorAll(':scope > [data-testid="colorUnderlay"], :scope > div > [data-testid="colorUnderlay"], :scope > [data-hook="bgLayers"] [data-testid="colorUnderlay"], :scope > .wixui-box, :scope > div.wixui-box'),
-      function (u) { var q = W.getComputedStyle(u); return alpha(q.backgroundColor) > 0.05 || parseFloat(q.borderTopWidth) > 0; });
+    if (!c || c.tagName === 'SECTION') return false;
+    var cs = W.getComputedStyle(c);
+    if (alpha(cs.backgroundColor) > 0.04 || parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundImage && cs.backgroundImage !== 'none')) return true;
+    if (c.classList && (c.classList.contains('wixui-box') || c.classList.contains('wixui-vector-image'))) return true;
+    return [].some.call(c.querySelectorAll(':scope > [data-testid="container-bg"], :scope > [data-testid="colorUnderlay"], :scope > div > [data-testid="colorUnderlay"], :scope > [data-hook="bgLayers"] [data-testid="colorUnderlay"], :scope > .wixui-box, :scope > div.wixui-box'),
+      function (u) { var q = W.getComputedStyle(u); return alpha(q.backgroundColor) > 0.04 || parseFloat(q.borderTopWidth) > 0 || (q.backgroundImage && q.backgroundImage !== 'none'); });
   }
   function boxOf(e) {
     for (var c = e && e.closest('[id^="comp-"]'); c && c.tagName !== 'SECTION'; c = c.parentElement && c.parentElement.closest('[id^="comp-"]')) if (painted(c)) return c;
     return null;
   }
-  /* the smallest coloured box behind (or around) an item: a parent, or a separate box laid under it */
+  function pick(t) {
+    var e = t.nodeType === 1 ? t : t.parentElement; if (!e || e.closest('#SITE_HEADER, #SITE_FOOTER')) return null;
+    var rt = e.closest('[data-testid="richTextElement"]'); if (rt) return rt.closest('[id^="comp-"]') || rt;
+    if (e.closest('[id^="bgMedia_"]')) return null;
+    var img = e.closest('wow-image, .wixui-image, [data-testid="imageX"]') || (e.tagName === 'IMG' ? e : null) || e.closest('.wixui-vector-image, video');
+    if (img) return img.closest('[id^="comp-"]');
+    return boxOf(e);
+  }
+  function pickable(c) {
+    var rt = c.querySelector('[data-testid="richTextElement"]'); if (rt && rt.closest('[id^="comp-"]') === c) return true;
+    var im = c.querySelector('wow-image, .wixui-image, [data-testid="imageX"], img, video'); if (im && im.closest('[id^="comp-"]') === c) return true;
+    return painted(c);
+  }
   function boxBehind(item) {
     var r = item.getBoundingClientRect(), sec = section(item), best = null, area = 1e12;
     [].forEach.call((sec || D).querySelectorAll('[id^="comp-"]'), function (c) {
       if (c === item || item.contains(c) || !painted(c)) return;
-      var q = c.getBoundingClientRect(); if (q.left > r.left + 2 || q.right < r.right - 2 || q.top > r.top + 2 || q.bottom < r.bottom - 2) return;
+      var q = c.getBoundingClientRect(); if (q.left > r.left + 4 || q.right < r.right - 4 || q.top > r.top + 4 || q.bottom < r.bottom - 4) return;
       var a = q.width * q.height; if (a < area) { area = a; best = c; }
     });
     return best;
@@ -188,7 +255,7 @@
   function stackAt(x, y) {
     var out = [];
     D.elementsFromPoint(x, y).forEach(function (el) {
-      if (el.classList && el.classList.contains('jcd-pl-h')) return;
+      if (el.classList && (el.classList.contains('jcd-pl-h') || el.classList.contains('jcd-pl-guide') || el.classList.contains('jcd-pl-hud'))) return;
       var c = pick(el); if (!c) { var b = el.closest && el.closest('[id^="comp-"]'); c = b && b.tagName !== 'SECTION' && painted(b) ? b : null; }
       if (c && out.indexOf(c) < 0) out.push(c);
     });
@@ -196,7 +263,6 @@
     return out;
   }
   function section(e) { var s = e && e.closest('section'); while (s && s.parentElement && s.parentElement.closest('section')) s = s.parentElement.closest('section'); return s; }
-  /* what the eye sees: a text block's lines, a photo's frame */
   function vbox(c) {
     if (c.querySelector('[data-testid="richTextElement"]') || c.matches('[data-testid="richTextElement"]')) {
       var r = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 }, tw = D.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
@@ -206,12 +272,31 @@
     }
     var q = c.getBoundingClientRect(); return { l: q.left, t: q.top, r: q.right, b: q.bottom };
   }
+  function isText(c) { return !!(c.matches('[data-testid="richTextElement"]') || c.querySelector(':scope > [data-testid="richTextElement"]')); }
+  function isBox(c) { return !isText(c) && !c.querySelector(':scope > wow-image, :scope > .wixui-image, :scope > [data-testid="imageX"]') && painted(c); }
+  function isPhoto(c) { return !isText(c) && !isBox(c); }
+
+  /* Illustrator Smart Guides & Live Measurement HUD (Joel 2026-12-04) */
+  function clearGuides() {
+    if (!D) return;
+    [].forEach.call(D.querySelectorAll('.jcd-pl-guide, .jcd-pl-hud'), function (el) { el.remove(); });
+  }
+  function showVGuide(x) {
+    var g = D.createElement('div'); g.className = 'jcd-pl-guide';
+    g.style.cssText = 'top:0;bottom:0;width:1px;left:' + Math.round(x) + 'px;';
+    D.body.appendChild(g);
+  }
+  function showHud(x, y, text) {
+    var h = D.createElement('div'); h.className = 'jcd-pl-hud';
+    h.textContent = text;
+    h.style.left = Math.min(D.documentElement.clientWidth - 95, Math.max(6, x + 12)) + 'px';
+    h.style.top = Math.max(6, y - 24) + 'px';
+    D.body.appendChild(h);
+  }
+
   function hook() {
     var drag = null;
     D.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); }, true);
-    /* left-button drag on empty space: a selection box, like Illustrator's marquee (Joel 2026-11-28: "排版調整器加入右鍵
-       拖曳多選" -> "圈選改成左鍵"); every text / photo / box it touches is selected (Shift: added to the selection). A click
-       without dragging still picks the section, as before. */
     function marquee(ev, onClick) {
       var x0 = ev.clientX, y0 = ev.clientY, add = ev.shiftKey, mq = D.createElement('div'), moved = false;
       mq.className = 'jcd-pl-mq'; mq.style.cssText = 'position:fixed;z-index:2147483647;border:1px dashed #0062D9;background:rgba(0,98,217,.12);pointer-events:none;margin:0;width:0;height:0;left:' + x0 + 'px;top:' + y0 + 'px;display:none';
@@ -228,25 +313,27 @@
           if (c.tagName === 'SECTION' || c.getBoundingClientRect().height <= 0 || c.closest('[id^="bgMedia_"]') || !pickable(c)) return false;
           var b = vbox(c); return b.r > L && b.l < R && b.b > T && b.t < B;
         });
-        /* an item inside a selected box moves with the box: only the box is kept */
         hit = hit.filter(function (c) { return !hit.some(function (o) { return o !== c && o.contains(c); }); });
         bgSel = null; secSel = null;
         picked = add ? picked.concat(hit.filter(function (c) { return picked.indexOf(c) < 0; })) : hit;
-        mark(); showSel(); status(hit.length ? '框選了 ' + hit.length + ' 個' : '框內沒有可選的項目');
+        mark(); showSel(); status(hit.length ? '框選了 ' + hit.length + ' 個' : '框內沒有可選物件');
       }
       D.addEventListener('pointermove', mv, true); D.addEventListener('pointerup', up, true);
     }
     D.addEventListener('pointerdown', function (ev) {
       if (ev.button !== 0) return;
       if (ev.target.classList && ev.target.classList.contains('jcd-pl-h')) return;
-      if (ev.ctrlKey || ev.altKey || ev.metaKey) {   /* select the next one behind (Illustrator: Ctrl / Cmd + click) */
+      if (ev.ctrlKey || ev.altKey || ev.metaKey) {
         ev.preventDefault(); ev.stopPropagation();
         var st = stackAt(ev.clientX, ev.clientY); if (!st.length) return;
         var now = secSel || cur(), i = st.indexOf(now), nx = st[(i + 1) % st.length];
         bgSel = null;
         if (nx.tagName === 'SECTION') { picked = []; secSel = nx; } else { secSel = null; picked = [nx]; }
         mark(); showSel();
-        if (nx.tagName !== 'SECTION') drag = { x0: ev.clientX, y0: ev.clientY, base: [{ id: nx.id, x: (data()[nx.id] || {}).x || 0, y: (data()[nx.id] || {}).y || 0 }], moved: false };
+        if (nx.tagName !== 'SECTION') {
+          var b0 = vbox(nx);
+          drag = { x0: ev.clientX, y0: ev.clientY, b0: b0, base: [{ id: nx.id, x: (data()[nx.id] || {}).x || 0, y: (data()[nx.id] || {}).y || 0 }], moved: false };
+        }
         return;
       }
       var p = pick(ev.target);
@@ -257,30 +344,41 @@
       bgSel = null; secSel = null;
       if (ev.shiftKey) { var i = picked.indexOf(p); if (i >= 0) { picked.splice(i, 1); mark(); showSel(); return; } picked.push(p); }
       else if (picked.indexOf(p) < 0) picked = [p];
-      else { picked.splice(picked.indexOf(p), 1); picked.unshift(p); }   /* dragging one of several: they all move */
+      else { picked.splice(picked.indexOf(p), 1); picked.unshift(p); }
       mark(); showSel();
-      drag = { x0: ev.clientX, y0: ev.clientY, base: picked.map(function (c) { var v = data()[c.id] || {}; return { id: c.id, x: v.x || 0, y: v.y || 0 }; }), moved: false };
+      drag = { x0: ev.clientX, y0: ev.clientY, b0: vbox(cur()), base: picked.map(function (c) { var v = data()[c.id] || {}; return { id: c.id, x: v.x || 0, y: v.y || 0 }; }), moved: false };
     }, true);
     D.addEventListener('pointermove', function (ev) {
       if (!drag) return; ev.preventDefault();
       var dx = Math.round(ev.clientX - drag.x0), dy = Math.round(ev.clientY - drag.y0);
       if (Math.abs(dx) + Math.abs(dy) < 2 && !drag.moved) return; drag.moved = true;
-      drag.base.forEach(function (b) { put(b.id, { x: b.x + dx, y: b.y + dy }); }); done();
+      /* Illustrator Shift-drag axis constraint */
+      if (ev.shiftKey) { if (Math.abs(dx) >= Math.abs(dy)) dy = 0; else dx = 0; }
+      clearGuides();
+      /* Smart guide magnetic snap to page center and 20px margins (hold Ctrl to bypass) */
+      if (!ev.ctrlKey && drag.b0) {
+        var pw = D.documentElement.clientWidth, nl = drag.b0.l + dx, nr = drag.b0.r + dx, nc = (nl + nr) / 2;
+        if (Math.abs(nc - pw / 2) <= 3.5) { dx += Math.round(pw / 2 - nc); showVGuide(pw / 2); }
+        else if (Math.abs(nl - 20) <= 3.5) { dx += Math.round(20 - nl); showVGuide(20); }
+        else if (Math.abs(nr - (pw - 20)) <= 3.5) { dx += Math.round(pw - 20 - nr); showVGuide(pw - 20); }
+      }
+      drag.base.forEach(function (b) { put(b.id, { x: b.x + dx, y: b.y + dy }); });
+      done();
+      showHud(ev.clientX, ev.clientY, 'ΔX ' + dx + '  ΔY ' + dy);
     }, true);
-    D.addEventListener('pointerup', function () { drag = null; }, true);
+    D.addEventListener('pointerup', function () { drag = null; clearGuides(); }, true);
     D.addEventListener('keydown', key, true); document.addEventListener('keydown', key); D.addEventListener('keydown', undoKey, true);
     W.addEventListener('scroll', handles, { passive: true }); W.addEventListener('resize', handles);
   }
+
   function key(ev) {
     if (!picked.length || /INPUT|SELECT/.test((ev.target || {}).tagName)) return;
     var s = ev.shiftKey ? 10 : 1, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[ev.key];
     if (!m) return; ev.preventDefault();
     picked.forEach(function (c) { var v = data()[c.id] || {}; put(c.id, { x: (v.x || 0) + m[0], y: (v.y || 0) + m[1] }); }); done();
   }
-  /* the top image (a section's background photo): drag it inside its frame (object-position %) */
   function bgPick(ev) {
     var t = ev.target.nodeType === 1 ? ev.target : ev.target.parentElement;
-    /* the background photo under the pointer: the one clicked, else the section's own */
     var m = t.closest('[id^="bgMedia_"]'), sec = section(t);
     if (!m && sec) m = [].filter.call(sec.querySelectorAll('[id^="bgMedia_"]'), function (b) { var q = b.getBoundingClientRect();
       return ev.clientX >= q.left && ev.clientX <= q.right && ev.clientY >= q.top && ev.clientY <= q.bottom; })[0];
@@ -304,6 +402,7 @@
     D.addEventListener('pointermove', move, true); D.addEventListener('pointerup', up, true);
     return true;
   }
+
   function curSec() { return secSel || (bgSel && section(bgSel.el)) || section(cur()); }
   function mark() {
     [].forEach.call(D.querySelectorAll('.jcd-pl-sel, .jcd-pl-sel2, .jcd-pl-sec'), function (e) { e.classList.remove('jcd-pl-sel', 'jcd-pl-sel2', 'jcd-pl-sec'); });
@@ -327,38 +426,39 @@
     else if ((k === 'z' && ev.shiftKey) || k === 'y') { ev.preventDefault(); restore(redo, hist); }
   }
   document.addEventListener('keydown', undoKey);
-  function put(id, v) {   /* change one item's values (no redraw) */
+  document.getElementById('undoBtn').onclick = function () { restore(hist, redo); };
+  document.getElementById('redoBtn').onclick = function () { restore(redo, hist); };
+
+  function put(id, v) {
     snapshot();
     var d = data(); d[id] = Object.assign({}, d[id] || {}, v);
     Object.keys(d[id]).forEach(function (k) { if (!d[id][k]) delete d[id][k]; }); if (!Object.keys(d[id]).length) delete d[id];
   }
   function done() { applyAll(); showSel(); list(); status('未儲存'); handles(); }
-  /* a box: a component that paints a colour / frame and holds other items (a card), not a photo or a text */
-  function isBox(c) { return !c.matches('[data-testid="richTextElement"]') && !c.querySelector(':scope > [data-testid="richTextElement"]') &&
-    !c.querySelector(':scope > wow-image, :scope > .wixui-image, :scope > [data-testid="imageX"]') && painted(c); }
-  function isPhoto(c) { return !(c.querySelector('[data-testid="richTextElement"]') || c.matches('[data-testid="richTextElement"]')); }
-  /* Illustrator-like handles: text = left / right edge (width, the text re-wraps); photo = the 4 corners (scale, the
-     opposite corner stays put) */
+
+  /* Full 8-handle Illustrator bounding box for filled boxes, 4-corner scale for photos, E/W width for text (Joel 2026-12-04). */
   function handles() {
     if (!D) return;
     [].forEach.call(D.querySelectorAll('.jcd-pl-h'), function (h) { h.remove(); });
     var sc = curSec();
-    if (sc) {   /* the section's bottom edge: drag its height */
+    if (sc) {
       var sr = sc.getBoundingClientRect(), hb = D.createElement('div'); hb.className = 'jcd-pl-h'; hb.setAttribute('data-h', 'sb');
-      hb.style.left = (sr.left + sr.width / 2) + 'px'; hb.style.top = sr.bottom + 'px'; hb.style.width = '26px'; hb.style.height = '9px';
-      hb.style.margin = '-4.5px 0 0 -13px'; hb.style.cursor = 'ns-resize'; hb.style.background = '#0062D9'; hb.title = '拖曳調整這段的高度';
+      hb.style.left = (sr.left + sr.width / 2) + 'px'; hb.style.top = sr.bottom + 'px'; hb.style.width = '30px'; hb.style.height = '9px';
+      hb.style.margin = '-4.5px 0 0 -15px'; hb.style.cursor = 'ns-resize'; hb.style.background = '#0062D9'; hb.style.borderRadius = '4px'; hb.title = '上下拖曳調整這段高度';
       hb.addEventListener('pointerdown', grabSec); D.body.appendChild(hb);
     }
     var c = cur(); if (!c) return;
-    var r = c.getBoundingClientRect(), pts = isBox(c)
-      ? [['w', r.left, r.top + r.height / 2], ['e', r.right, r.top + r.height / 2], ['s', r.left + r.width / 2, r.bottom]]
+    var r = c.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2;
+    var pts = isBox(c)
+      ? [['nw', r.left, r.top], ['n', mx, r.top], ['ne', r.right, r.top], ['e', r.right, my],
+         ['se', r.right, r.bottom], ['s', mx, r.bottom], ['sw', r.left, r.bottom], ['w', r.left, my]]
       : isPhoto(c)
       ? [['nw', r.left, r.top], ['ne', r.right, r.top], ['sw', r.left, r.bottom], ['se', r.right, r.bottom]]
-      : [['w', r.left, r.top + r.height / 2], ['e', r.right, r.top + r.height / 2]];
+      : [['w', r.left, my], ['e', r.right, my]];
     pts.forEach(function (p) {
       var h = D.createElement('div'); h.className = 'jcd-pl-h'; h.setAttribute('data-h', p[0]);
       h.style.left = p[1] + 'px'; h.style.top = p[2] + 'px';
-      h.style.cursor = { s: 'ns-resize', w: 'ew-resize', e: 'ew-resize', nw: 'nwse-resize', se: 'nwse-resize', ne: 'nesw-resize', sw: 'nesw-resize' }[p[0]];
+      h.style.cursor = { n: 'ns-resize', s: 'ns-resize', w: 'ew-resize', e: 'ew-resize', nw: 'nwse-resize', se: 'nwse-resize', ne: 'nesw-resize', sw: 'nesw-resize' }[p[0]];
       h.addEventListener('pointerdown', grab);
       D.body.appendChild(h);
     });
@@ -366,66 +466,118 @@
   function grabSec(ev) {
     ev.preventDefault(); ev.stopPropagation();
     var sc = curSec(), b0 = (data()[sc.id] || {}).below || 0, y0 = ev.clientY;
-    function move(e2) { e2.preventDefault(); put(sc.id, { below: Math.round(b0 + e2.clientY - y0) }); done(); }
-    function up() { D.removeEventListener('pointermove', move, true); D.removeEventListener('pointerup', up, true); }
+    function move(e2) {
+      e2.preventDefault();
+      var nb = Math.round(b0 + e2.clientY - y0);
+      put(sc.id, { below: nb }); done();
+      clearGuides(); showHud(e2.clientX, e2.clientY, '段落間距 ' + nb + 'px');
+    }
+    function up() { D.removeEventListener('pointermove', move, true); D.removeEventListener('pointerup', up, true); clearGuides(); }
     D.addEventListener('pointermove', move, true); D.addEventListener('pointerup', up, true);
   }
   function grab(ev) {
     ev.preventDefault(); ev.stopPropagation();
     var c = cur(), which = this.getAttribute('data-h'), v = data()[c.id] || {}, r = c.getBoundingClientRect();
-    var g = { x0: ev.clientX, y0: ev.clientY, vx: v.x || 0, vy: v.y || 0, s: v.s || 1, w: v.w || Math.round(c.offsetWidth), vw: r.width, vh: r.height,
-              hs: picked.map(function (e) { return [e.id, (data()[e.id] || {}).h || Math.round(e.offsetHeight)]; }) };
+    var boxMode = isBox(c);
+    var g = { x0: ev.clientX, y0: ev.clientY, vx: v.x || 0, vy: v.y || 0, s: v.s || 1,
+              w: v.w || Math.round(r.width), h: v.h || Math.round(r.height), vw: r.width, vh: r.height,
+              hs: picked.map(function (e) { return [e.id, (data()[e.id] || {}).h || Math.round(e.getBoundingClientRect().height)]; }) };
     function move(e2) {
       e2.preventDefault();
       var dx = e2.clientX - g.x0, dy = e2.clientY - g.y0;
-      if (which === 's') g.hs.forEach(function (p) { put(p[0], { h: Math.max(20, Math.round(p[1] + dy)) }); });   /* every selected box by the same amount */
-      else if (which === 'e') put(c.id, { w: Math.max(30, Math.round(g.w + dx)) });
-      else if (which === 'w') { var nw = Math.max(30, Math.round(g.w - dx)); put(c.id, { w: nw, x: Math.round(g.vx + (g.w - nw)) }); }
-      else {   /* corners: scale by the larger of the two drags, keeping the opposite corner fixed */
+      clearGuides();
+      if (which === 's') {
+        g.hs.forEach(function (p) { put(p[0], { h: Math.max(16, Math.round(p[1] + dy)) }); });
+        done(); showHud(e2.clientX, e2.clientY, 'H ' + Math.max(16, Math.round(g.h + dy)) + 'px');
+      } else if (which === 'n') {
+        var nh = Math.max(16, Math.round(g.h - dy));
+        put(c.id, { h: nh, y: Math.round(g.vy + (g.h - nh)) });
+        done(); showHud(e2.clientX, e2.clientY, 'H ' + nh + 'px');
+      } else if (which === 'e') {
+        var nw = Math.max(20, Math.round(g.w + dx));
+        put(c.id, { w: nw });
+        done(); showHud(e2.clientX, e2.clientY, 'W ' + nw + 'px');
+      } else if (which === 'w') {
+        var nw2 = Math.max(20, Math.round(g.w - dx));
+        put(c.id, { w: nw2, x: Math.round(g.vx + (g.w - nw2)) });
+        done(); showHud(e2.clientX, e2.clientY, 'W ' + nw2 + 'px');
+      } else if (boxMode) {
+        /* Illustrator corner resize on filled boxes: free W×H, hold Shift to lock aspect ratio (Joel 2026-12-04). */
+        var rawW = Math.max(20, Math.round(g.w + (which === 'se' || which === 'ne' ? dx : -dx)));
+        var rawH = Math.max(16, Math.round(g.h + (which === 'se' || which === 'sw' ? dy : -dy)));
+        if (e2.shiftKey && g.vw > 0 && g.vh > 0) {
+          var k = Math.abs(dx / g.vw) > Math.abs(dy / g.vh) ? rawW / g.w : rawH / g.h;
+          rawW = Math.max(20, Math.round(g.w * k));
+          rawH = Math.max(16, Math.round(g.h * k));
+        }
+        var nx = (which === 'nw' || which === 'sw') ? Math.round(g.vx + (g.w - rawW)) : g.vx;
+        var ny = (which === 'nw' || which === 'ne') ? Math.round(g.vy + (g.h - rawH)) : g.vy;
+        put(c.id, { w: rawW, h: rawH, x: nx, y: ny });
+        done(); showHud(e2.clientX, e2.clientY, rawW + ' × ' + rawH);
+      } else {
+        /* Photo proportional scale keeping opposite corner anchored */
         var sx = (which === 'se' || which === 'ne' ? dx : -dx) / g.vw, sy = (which === 'se' || which === 'sw' ? dy : -dy) / g.vh;
-        var k = Math.max(0.2, 1 + (Math.abs(sx) > Math.abs(sy) ? sx : sy)), ns = +(g.s * k).toFixed(3);
-        var nx = g.vx, ny = g.vy;
-        if (which === 'nw' || which === 'sw') nx = Math.round(g.vx + g.vw * (1 - k));
-        if (which === 'nw' || which === 'ne') ny = Math.round(g.vy + g.vh * (1 - k));
-        put(c.id, { s: Math.abs(ns - 1) < 0.005 ? 0 : ns, x: nx, y: ny });
+        var k2 = Math.max(0.2, 1 + (Math.abs(sx) > Math.abs(sy) ? sx : sy)), ns = +(g.s * k2).toFixed(3);
+        var nx2 = g.vx, ny2 = g.vy;
+        if (which === 'nw' || which === 'sw') nx2 = Math.round(g.vx + g.vw * (1 - k2));
+        if (which === 'nw' || which === 'ne') ny2 = Math.round(g.vy + g.vh * (1 - k2));
+        put(c.id, { s: Math.abs(ns - 1) < 0.005 ? 0 : ns, x: nx2, y: ny2 });
+        done(); showHud(e2.clientX, e2.clientY, Math.round(ns * 100) + '%');
       }
-      done();
     }
-    function up() { D.removeEventListener('pointermove', move, true); D.removeEventListener('pointerup', up, true); }
+    function up() { D.removeEventListener('pointermove', move, true); D.removeEventListener('pointerup', up, true); clearGuides(); }
     D.addEventListener('pointermove', move, true); D.addEventListener('pointerup', up, true);
   }
+
   function showSel() {
     var box = document.getElementById('sel'), c = cur();
-    if (secSel) { var sv0 = data()[secSel.id] || {}; box.textContent = '段落（拖虛線框底邊的控制點調整高度）  下方間距 ' + (sv0.below || 0) + 'px';
-      document.getElementById('b').value = document.getElementById('bn').value = sv0.below || 0; return; }
-    if (bgSel) { var bv = data()[bgSel.key] || {}; box.textContent = '首圖取景（拖曳照片左右、上下移動）  左右 ' + (bv.px != null ? bv.px : 50) + '%  上下 ' + (bv.py != null ? bv.py : 50) + '%'; return; }
-    if (!c) { box.textContent = '還沒選取'; return; }
+    if (secSel) {
+      var sv0 = data()[secSel.id] || {};
+      box.innerHTML = '<span class="sel-badge">段落</span><span class="sel-txt">拖底邊藍條調整高度</span><span class="sel-id">' + secSel.id + '</span>';
+      document.getElementById('b').value = document.getElementById('bn').value = sv0.below || 0;
+      return;
+    }
+    if (bgSel) {
+      var bv = data()[bgSel.key] || {};
+      box.innerHTML = '<span class="sel-badge">首圖</span><span class="sel-txt">拖曳取景 ' + (bv.px != null ? bv.px : 50) + '% / ' + (bv.py != null ? bv.py : 50) + '%</span><span class="sel-id">' + bgSel.key + '</span>';
+      return;
+    }
+    if (!c) {
+      box.innerHTML = '<span class="sel-badge">未選取</span><span class="sel-txt">點畫面上的文字、圖片或填色方塊</span>';
+      return;
+    }
     var v = data()[c.id] || {}, s = section(c), sv = s ? (data()[s.id] || {}) : {};
-    var txt = (c.textContent || '').trim().slice(0, 40) || (painted(c) ? '（方塊）' : '（圖片）');
-    box.innerHTML = '<b></b> <span style="color:#9a9a9a"></span>'; box.querySelector('b').textContent = txt;
-    box.querySelector('span').textContent = c.id + (picked.length > 1 ? '（共選取 ' + picked.length + ' 個）' : '');
-    var w = v.w || Math.round(c.getBoundingClientRect().width);
-    /* the text size shown: the saved one, else the size of the block's first text */
+    var kind = isText(c) ? '文字' : isBox(c) ? '方塊' : '圖片';
+    var txt = (c.textContent || '').trim().slice(0, 28) || (kind === '方塊' ? '填色方塊' : '圖片元素');
+    box.innerHTML = '<span class="sel-badge">' + kind + (picked.length > 1 ? ' ×' + picked.length : '') + '</span><span class="sel-txt"></span><span class="sel-id">' + c.id + '</span>';
+    box.querySelector('.sel-txt').textContent = txt;
+    var r = c.getBoundingClientRect();
+    var w = v.w || Math.round(r.width), h = v.h || Math.round(r.height);
     var tx = [c].concat([].slice.call(c.querySelectorAll('*'))).filter(function (e) { return [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }); })[0];
     var fsNow = v.fs || (tx ? Math.round(parseFloat(W.getComputedStyle(tx).fontSize) * 2) / 2 : 0);
-    [['x', v.x || 0], ['y', v.y || 0], ['w', w], ['hh', v.h || Math.round(c.offsetHeight)], ['fz', fsNow], ['s', Math.round((v.s || 1) * 100)], ['g', v.gap || 0], ['b', sv.below || 0]].forEach(function (p) { document.getElementById(p[0]).value = p[1]; document.getElementById(p[0] + 'n').value = p[1]; });
+    [['x', v.x || 0], ['y', v.y || 0], ['w', w], ['hh', h], ['fz', fsNow], ['s', Math.round((v.s || 1) * 100)], ['g', v.gap || 0], ['b', sv.below || 0]].forEach(function (p) {
+      document.getElementById(p[0]).value = p[1];
+      document.getElementById(p[0] + 'n').value = p[1];
+    });
     [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) { bt.classList.toggle('on', (v.ta || '') === bt.getAttribute('data-ta')); });
   }
-  /* sliders: x / y move every selected item by the same amount; width sets them all; space below = the shown item's section */
+
   [['x', 'x'], ['y', 'y'], ['w', 'w'], ['hh', 'h'], ['fz', 'fs'], ['s', 's'], ['g', 'gap'], ['b', 'below']].forEach(function (p) {
-    function go(val) { var c = cur(); if (!c && !(p[0] === 'b' && curSec())) return; val = +val;
+    function go(val) {
+      var c = cur(); if (!c && !(p[0] === 'b' && curSec())) return; val = +val;
       if (p[0] === 'b') { var s = curSec(); if (s) put(s.id, { below: val }); }
-      else if (p[0] === 'w') picked.forEach(function (e) { put(e.id, { w: val }); });
-      else if (p[0] === 'hh') picked.forEach(function (e) { put(e.id, { h: Math.max(20, val) }); });   /* every selected box: one height */
-      else if (p[0] === 'fz') picked.forEach(function (e) { put(e.id, { fs: val }); });   /* every selected text block */
+      else if (p[0] === 'w') picked.forEach(function (e) { put(e.id, { w: Math.max(20, val) }); });
+      else if (p[0] === 'hh') picked.forEach(function (e) { put(e.id, { h: Math.max(16, val) }); });
+      else if (p[0] === 'fz') picked.forEach(function (e) { put(e.id, { fs: val }); });
       else if (p[0] === 's') picked.forEach(function (e) { put(e.id, { s: Math.abs(val - 100) < 0.5 ? 0 : +(val / 100).toFixed(3) }); });
-      else if (p[0] === 'g') put(c.id, { gap: val });   /* space above: the shown item (and everything under it) */
+      else if (p[0] === 'g') put(c.id, { gap: val });
       else { var d0 = val - ((data()[c.id] || {})[p[1]] || 0); picked.forEach(function (e) { var o = {}; o[p[1]] = ((data()[e.id] || {})[p[1]] || 0) + d0; put(e.id, o); }); }
-      done(); }
+      done();
+    }
     document.getElementById(p[0]).oninput = function () { go(this.value); };
     document.getElementById(p[0] + 'n').onchange = function () { go(this.value); };
   });
-  /* text alignment: left / center / right / default (Joel 2026-12-01) */
+
   [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) {
     bt.onclick = function () {
       if (!picked.length) return;
@@ -434,7 +586,6 @@
       done();
     };
   });
-  /* alignment: to the page (20px margins, centre line) or to each other, by what the eye sees */
   [].forEach.call(document.querySelectorAll('[data-al]'), function (bt) {
     bt.onclick = function () {
       if (!picked.length) return;
@@ -452,6 +603,7 @@
       done();
     };
   });
+
   document.getElementById('parentBox').onclick = function () {
     var c = cur(); if (!c || !c.parentElement) return;
     var b = boxBehind(c); if (!b) { status('後面沒有方塊'); return; }
@@ -461,7 +613,6 @@
   document.getElementById('resetSec').onclick = function () { snapshot(); var s = curSec(); if (s && data()[s.id]) { delete data()[s.id].below; if (!Object.keys(data()[s.id]).length) delete data()[s.id]; } done(); };
   document.getElementById('resetPage').onclick = function () { snapshot(); state[page()] = {}; done(); };
   document.getElementById('save').onclick = function () {
-    /* only pages that differ from the site's values (pages only looked at are not saved) */
     var out = {}, bases = {};
     Object.keys(state).forEach(function (k) {
       var j = JSON.stringify(state[k] || {}), sj = siteNow[k] != null ? siteNow[k] : baseOf[k];
@@ -475,8 +626,9 @@
   };
   function list() {
     var d = data(), ks = Object.keys(d);
+    document.getElementById('changeCount').textContent = ks.length ? ks.length + ' 項' : '';
     document.getElementById('list').textContent = ks.length ? ks.map(function (k) {
-      var e = D && D.getElementById(k), t = e ? ((e.tagName === 'SECTION') ? '段落' : (e.textContent || '').trim().slice(0, 24) || '圖片') : '';
+      var e = D && D.getElementById(k), t = e ? ((e.tagName === 'SECTION') ? '段落' : (e.textContent || '').trim().slice(0, 24) || (painted(e) ? '方塊' : '圖片')) : '';
       return k + '  ' + JSON.stringify(d[k]) + (t ? '  ' + t : ''); }).join('\n') : '（沒有調整）';
   }
   function status(s) { document.getElementById('status').textContent = s; }

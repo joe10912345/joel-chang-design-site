@@ -9,6 +9,20 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-04
+
+### Upgraded Phone & Desktop Layout Editors (Illustrator 8-handle box resize, fixed section spacing & iconized Inspector) 全面升級手機與橫式排版編輯器（Illustrator 8 點縮放、修正填色方塊與段落空間、圖示化面板）
+- Joel: "你幫我重新優化我的layout編輯器，有些物件填色方塊我無法放大或是垂直身長，還有各區的空間不是所有都會正常作動之類的，全面檢驗優化。最好操作方式參考illustrator，還有部分icon化"
+- **Live layout appliers (`src/js/global/phone-layout.js`, `src/js/global/desktop-layout.js`)**:
+  - Added `syncBoxInner()` so resizing filled Wix boxes (`w` / `h`) syncs inner `container-bg`, `bgLayers`, `colorUnderlay`, `inlineContent`, `gridContainer`, and `svg` layers instead of getting locked by Wix CSS grid min-height/max-height.
+  - Fixed section `below` growing on fixed-height Wix sections (`height: auto`, `min-height` growth, `bgLayers` 100% height) and fixed section shrinking (`below < 0`) by excluding `bgMedia_` / `bgLayers` / `container-bg` from the content-bottom clip clamp.
+  - Fixed `gap` ("上方空間") inside nested Wix strips/columns by walking up container levels to the top section.
+- **Editors (`preview/tools/phone-layout.html`, `preview/tools/desktop-layout.html`)**:
+  - Expanded `painted()` to detect `container-bg`, `wixui-vector-image`, and filled shapes; upgraded boxes to full **8-handle Illustrator bounding boxes** (edges for single-axis width/height stretch, corners for free 2D resize with `Shift` proportional lock).
+  - Added Illustrator `Shift+Drag` axis constraint, magenta Smart Guides with magnetic snap (`Ctrl` to bypass), live `ΔX/ΔY` & `W×H` cursor HUD, collapsible `?` shortcut drawer, and crisp SVG icon buttons for Undo/Redo/Save/Align/Typography.
+- 同步修正手機與電腦版即時套用引擎（讓填色方塊能真正放大與垂直伸長、修正含背景圖或固定高度段落的下方空間增減、修正巢狀欄位上方空間），並將兩套排版工具全面升級為 Illustrator 風格 8 點縮放、Shift 軸向鎖定、智慧參考線、即時尺寸 HUD 與圖示化側欄。
+- Files: `src/js/global/phone-layout.js`, `src/js/global/desktop-layout.js`, `site/assets/js/custom.js`, all `site/**/index.html` (`?v=` bump), `preview/tools/phone-layout.html`, `preview/tools/desktop-layout.html`, `CHANGELOG.md`.
+
 ## 2026-12-03
 
 ### Portfolio audit fixes across Home, About, AI Tool Kit, MoAI Router & Ocean Series (desktop + mobile) 依作品集體檢報告逐條優化首頁、About、AI Tool Kit、MoAI Router 與 Ocean Series（電腦＋手機）
