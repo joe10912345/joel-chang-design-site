@@ -33,7 +33,10 @@
       var blk = n.probe.closest('h1,h2,h3,h4,h5,h6,p') || n.probe.parentNode; blk.style.whiteSpace = 'nowrap';
       n.probe.parentNode.replaceChild(wrap, n.probe);
     });
+    var started = false;
     function run() {
+      if (started) return;
+      started = true;
       nums.forEach(function (n, idx) {
         n.cols.forEach(function (c) {
           c.col.style.transitionDelay = (idx * 0.25) + 's';   /* 0.15 -> 0.25s apart, with the slower roll */
@@ -43,9 +46,20 @@
     }
     var target = nums[0].cols.length ? nums[0].cols[0].col.closest('section') : null;
     if (!('IntersectionObserver' in window) || !target) { run(); return; }
+    /* Robust trigger: low IO threshold + scroll fallback so CSS zoom / fast scroll never leaves counters stuck at 0+ (Joel 2026-12-03). */
     var io = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); setTimeout(run, 150); }
-    }, { threshold: 0.25 });
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); setTimeout(run, 100); }
+    }, { threshold: 0.05 });
     nums.forEach(function (n) { if (n.cols[0]) io.observe(n.cols[0].col.closest('.jcd-odo')); });
+    function checkVis() {
+      if (started) { document.removeEventListener('scroll', checkVis, true); return; }
+      var el = nums[0].cols[0] && nums[0].cols[0].col.closest('.jcd-odo');
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        io.disconnect(); document.removeEventListener('scroll', checkVis, true); run();
+      }
+    }
+    document.addEventListener('scroll', checkVis, { passive: true, capture: true });
+    window.addEventListener('load', checkVis);
+    checkVis();
   });
 

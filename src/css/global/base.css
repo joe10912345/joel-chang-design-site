@@ -5,12 +5,15 @@
 
 :root { --jcd-ease: cubic-bezier(.22, .61, .36, 1); }
 
+/* Prevent stray horizontal scrollbars at 1440px and other desktop/tablet widths without breaking sticky (Joel 2026-12-03). */
+html, body { overflow-x: clip; }
+
 /* Opened at a section (site.js adds .jcd-anchoring, custom.js "text-anchors" removes it once scrolled there): the page
    stays invisible until it is in place, then fades in (Joel 2026-11-27: no flash of the top of the page). */
 html.jcd-anchoring body { opacity: 0; }
 /* Page content waits until custom.js has laid it out, then fades in, so nothing jumps on load; the header stays
-   (site.js adds .jcd-boot, boot-reveal.js removes it) (Joel 2026-11-28: "還有其他地方也是這樣嗎? 請檢查"). */
-#PAGES_CONTAINER { transition: opacity .22s ease; }
+   (site.js adds .jcd-boot, boot-reveal.js removes it) (Joel 2026-11-28; tightened to .14s Joel 2026-12-03 to avoid black-screen feel). */
+#PAGES_CONTAINER { transition: opacity .14s ease; }
 html.jcd-boot #PAGES_CONTAINER { opacity: 0; transition: none; }
 html body { transition: opacity .25s ease; }
 /* Text and divider lines always lie above photos (Joel 2026-11-27: phone Defense "2026 Singapore AIRSHOW" and its white

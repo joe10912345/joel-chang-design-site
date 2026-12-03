@@ -3,3 +3,8 @@
 .device-mobile-optimized #comp-mujq4udg1 :is(h1, h2, h3, p, span) { font-size: 14px !important; }
 .device-mobile-optimized #comp-mujq4ude6 { height: auto !important; }   /* centred on its photo by custom.js (What I Believe) */
 
+/* Soft diffused dark text shadow behind About "What I Believe" text across desktop, iPad & phone (Joel 2026-12-03). */
+#comp-mujj9yyt .wixui-rich-text :is(h1, h2, h3, p, span) {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 0 28px rgba(0, 0, 0, 0.55);
+}
+

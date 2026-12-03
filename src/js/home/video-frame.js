@@ -36,6 +36,9 @@
         glow.style.width = (bw / z).toFixed(1) + 'px'; glow.style.height = (bh / z).toFixed(1) + 'px';
       };
       fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+      /* Re-align after lazy-loaded frame image arrives or resizes (Joel 2026-12-03). */
+      frameImg.addEventListener('load', fit);
+      if ('ResizeObserver' in window) { try { new ResizeObserver(fit).observe(frameImg); } catch (e) {} }
     });
   });
 
