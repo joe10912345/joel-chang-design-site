@@ -11,6 +11,10 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-04
 
+### 專案文件改為純繁體中文並新增 `CLAUDE.md`
+- 依 Joel 指示將 `AGENTS.md` 第 11、13 條調整為後續 `.md` 文件與紀錄一律使用繁體中文（保留既有的舊雙語歷史紀錄），並於根目錄新增 `CLAUDE.md`（內容為 `@AGENTS.md`）供 Claude 與各家 AI 同步接手。
+- 變動檔案：`AGENTS.md`、`CLAUDE.md`、`CHANGELOG.md`。
+
 ### Added auto-onboarding & permanent session rules to `AGENTS.md` and synced `TODO.md` 將新對話自動接手與本輪永久規則寫入 `AGENTS.md` 並同步 `TODO.md`
 - Joel: "幫我做3。然後把規則寫到系統裡，非對話記憶中" — updated `AGENTS.md` Rule 1 so any new conversation (Antigravity, Claude, Codex, Cursor) automatically pulls and reads `README.md`, `DESIGN-SYSTEM.md`, `TODO.md`, and recent `CHANGELOG.md` without Joel typing a handoff prompt; persisted website copy rules (no first-person, zero dashes), slide/wordmark inline-PNG rules, and `local/` map into `AGENTS.md` and updated `TODO.md`.
 - 更新 `AGENTS.md` 第 1 條為「開新對話自動接手」（不需 Joel 再貼長提示詞），並將本輪定案的網站無第一人稱規範、簡報官方字標內嵌規範與 `local/` 工具位置寫入 `AGENTS.md` 及同步更新 `TODO.md`。

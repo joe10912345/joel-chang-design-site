@@ -65,12 +65,11 @@ Several AIs work on this site. To stay in sync, follow these rules. Architecture
     ```bash
     f=site.js; h=$(md5sum site/assets/js/$f | cut -c1-8); grep -rl "$f?v=" site --include=index.html | xargs sed -i -E "s/$f\?v=[0-9a-f]+/$f?v=$h/g"
     ```
-11. Add an entry at the top of `CHANGELOG.md` (date UTC+8, what changed in Joel's words, files) — in English **and** Chinese.
-    Update `TODO.md`. 在 CHANGELOG 最上面新增中英對照紀錄，並更新 TODO。
+11. Add an entry at the top of `CHANGELOG.md` (date UTC+8, what changed in Joel's words, files) in Traditional Chinese, and update `TODO.md`. 在 CHANGELOG 最上面以繁體中文新增紀錄，並更新 TODO。
 12. Commit with a clear message and push to `main` (this deploys GitHub Pages). Tell Joel it shows on his phone only after
     Pages redeploys (~1 min). Never commit `推送到Github.bat`, `reference/asset-sources.json` changes, or files in
     `reference/archive/unused-wix-media/`. commit 並 push；告訴 Joel 要等部署後手機才看得到。上述檔案不可 commit。
-13. All `.md` files are bilingual (English + Traditional Chinese). 所有 md 檔都要中英對照。
+13. 專案內所有 `.md` 文件與後續新增紀錄一律使用**繁體中文**（Joel 2026-12-04 更新，不需再寫中英對照；舊有雙語歷史紀錄可保留不動）。
 
 ## "Saved, apply it" 套用 Joel 存好的調整
 
