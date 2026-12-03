@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-03
 
+### Embedded self-contained base64 PNG JOEL CHANG wordmark in HTML decks 將官方字標改為 HTML 單檔內嵌自帶（base64 PNG）
+- Joel: "logo png的圖要存在html 自帶哦!" — embedded the official transparent PNG wordmarks inline (`data:image/png;base64,...`) inside `preview/tools/slide-specimen.html` (and local `designer-hiring-guide.html` / `designer-interview-checklist.html`) so every HTML deck/tool works 100% standalone when shared or opened offline. Updated `DESIGN-SYSTEM.md` §9 and `joel-slides` skill accordingly.
+- 將官方透明 PNG 字標以 `data:image/png;base64,...` 直接內嵌進 `slide-specimen.html`（及本機招募簡報與面試檢核表），確保單檔傳送或離線開啟都不會掉圖，並同步寫入 `DESIGN-SYSTEM.md` §9 與 `joel-slides` skill 規範。
+- Files: `preview/tools/slide-specimen.html`, `DESIGN-SYSTEM.md`, `CHANGELOG.md`.
+
 ### Added official JOEL CHANG wordmark to Slide Design System & decks 加入官方 JOEL CHANG 品牌字標至簡報設計系統與簡報頁首
 - Joel: "這是我的design system 的logo, 簡報左上的要換掉" — saved transparent lossless WebP wordmarks (`preview/tools/assets/joel-chang-logo-{black,white}-1024x169.webp`, originals in git-ignored `media-originals/brand/`), replaced top-left text marks in `preview/tools/slide-specimen.html` (and local hiring deck/checklist + `joel-slides` skill), fixed CSS Grid `% → fr` track rule in `slide-specimen.html`, and documented the wordmark rule in `DESIGN-SYSTEM.md` §9.
 - 新增透明無損 WebP 官方 `JOEL CHANG` 幾何字標（黑字／白字雙版本，原始 PNG 存於本機 `media-originals/brand/`），替換 `slide-specimen.html`（及本機招募簡報／面試檢核表與 `joel-slides` skill）左上角品牌標誌，並將規格寫入 `DESIGN-SYSTEM.md` §9。
