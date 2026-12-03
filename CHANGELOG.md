@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-03
 
+### Unslop-writing copy polish across 8 portfolio pages (desktop + mobile) 用 unslop-writing 精修全站 8 頁文案（電腦＋手機）
+- Joel: "用 unslop-writing 幫我檢視文案" + "我在網站上不想使用第一人稱，因為不夠專業" — reviewed one by one and removed em-dashes (`—`), spaced hyphens (` - ` → `·`), AI buzzwords (`Seamless`, `Utilizes`, `enhance`, `cohesive`, `not just`), and first-person phrasing across 12 blocks in 8 pages (desktop + mobile HTML synced): `t-interceptormp`, `wi-fi7-hgu-ap`, `lionic-lionfilter-200` (updated to soft-touch pearl paint finishes), `ocean-series`, `wi-fi7-2022`, `interstellar05`, `airgain-fwa-easy-installation-kit`, `industrial`, and `wi-fi7-gaming-home-gateway`.
+- 使用 `unslop-writing` 逐則檢視並同步更新電腦版與手機版 8 個頁面共 12 處文案：清除破折號與 AI 詞彙、統一改用 `·` 分隔符、維持無第一人稱客觀專業語氣，並將 Lionic CMF 改為消費型產品手感珍珠漆面。
+- Files: `site/{t-interceptormp,wi-fi7-hgu-ap,lionic-lionfilter-200,ocean-series,wi-fi7-2022,interstellar05,airgain-fwa-easy-installation-kit,industrial,wi-fi7-gaming-home-gateway}/index.html` + `site/m/...`, `CHANGELOG.md`.
+
 ### Fixed extra black scroll space below About "What I Believe" section 修正 About 頁 What I Believe 下方多出全黑滾動區
 - Joel: "為甚麼我的桌機版本what i believe 還可以滾下去到全黑畫面??" — in `src/js/about/believe-reveal.js`, `#bgMedia_comp-mujj9yyt` was given `height: H + imgH + vh`, extending an extra `100vh` below the last section. Trimmed its height to `H + imgH` (ending flush at `H`, matching `closing-photo-reveal.js`) and added `overflow: clip` on `#comp-mujj9yyt` itself so no browser can scroll past "What I Believe" on desktop, iPad, or phone.
 - 修正 `src/js/about/believe-reveal.js` 中背景容器高度多加了一個螢幕高（`H + imgH + vh`）的問題，改為貼齊段落底緣的 `H + imgH` 並在段落本身加上 `overflow: clip`，避免桌機／iPad／手機任何瀏覽器在 What I Believe 下方滾出全黑畫面。
