@@ -143,6 +143,15 @@
         </div>
       </div>
 
+      <div class="sec-lbl">排列 Arrange（圖層順序）</div>
+      <div class="al-bar">
+        <div class="seg" title="圖層前後順序 (Illustrator: Ctrl+Shift+] / [)">
+          <button data-z="50" title="移至最前 (Ctrl+Shift+])"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="8" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="6" y="6" width="8" height="8" rx="1"/></svg>最前</button>
+          <button data-z="-1" title="移至最後 (Ctrl+Shift+[)"><svg viewBox="0 0 16 16"><rect x="6" y="6" width="8" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="2" y="2" width="8" height="8" rx="1"/></svg>最後</button>
+          <button data-z="0" title="還原預設圖層順序" style="font-size:11.5px;padding:0 7px;">預設</button>
+        </div>
+      </div>
+
       <div class="act-bar">
         <button id="parentBox" title="選取後方或外層的填色方塊 (同 Ctrl+點)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1.5"/><rect x="9" y="9" width="12" height="12" rx="1.5" stroke-dasharray="3 2"/></svg>選後方方塊</button>
         <button id="resetItem" title="還原選取項目的所有數值"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>還原項目</button>
@@ -158,17 +167,28 @@
 </div>
 <script>
 (function () {
-  var PAGES = ['wi-fi7-hgu-ap', 'moai-router', 'wi-fi7-extender', 'wi-fi7-2022', 'wi-fi7-gaming-home-gateway', 'airgain-fwa-easy-installation-kit',
-    'lionic-lionfilter-200', 'ai-tool-kit', 'nlg-mma200', 'sagittarius-laptop', 'assistive-products', 'interstellar05', 'zenfone-9', 'teana-earbuds',
-    'speeder-pro-earbuds', 't-blade', 't-interceptormp', 't-interceptor-cs', 'ocean-series', 'geometry-series', 'parametric-pattern-design', 'jcg-tough-welding',
-    'defense', 'networking', 'electronics', 'industrial', 'lifestyle', 'experimental', 'about', 'contact', ''];
+  /* Categorized page selector matching site architecture (Joel 2026-12-04) */
+  var PAGE_GROUPS = [
+    ['主頁與介紹 Main', [['', 'Home 首頁'], ['about', 'About'], ['contact', 'Contact']]],
+    ['分類總覽 Categories', [['defense', 'Defense'], ['networking', 'Networking'], ['electronics', 'Electronics'], ['industrial', 'Industrial'], ['lifestyle', 'Lifestyle'], ['experimental', 'Experimental']]],
+    ['Defense 國防', [['t-interceptormp', 'T. Interceptor MP'], ['t-interceptor-cs', 'T. Interceptor CS'], ['t-blade', 'T. Blade']]],
+    ['Networking 網通', [['wi-fi7-hgu-ap', 'Wi-Fi 7 HGU / AP'], ['moai-router', 'MoAI Router'], ['wi-fi7-extender', 'Wi-Fi 7 Extender'], ['wi-fi7-2022', 'Wi-Fi 7 2022'], ['wi-fi7-gaming-home-gateway', 'Wi-Fi 7 Gaming Gateway'], ['airgain-fwa-easy-installation-kit', 'Airgain FWA Kit'], ['lionic-lionfilter-200', 'Lionic LionFilter 200'], ['ocean-series', 'Ocean Series']]],
+    ['Electronics 消費電子', [['zenfone-9', 'Zenfone 9'], ['teana-earbuds', 'Teana Earbuds'], ['speeder-pro-earbuds', 'Speeder Pro Earbuds'], ['sagittarius-laptop', 'Sagittarius Laptop'], ['interstellar05', 'Interstellar 05']]],
+    ['Industrial 工業', [['nlg-mma200', 'NLG MMA 200'], ['jcg-tough-welding', 'JCG Tough Welding']]],
+    ['Lifestyle 生活', [['assistive-products', 'Assistive Products']]],
+    ['Experimental 實驗與工具', [['ai-tool-kit', 'AI Tool Kit'], ['geometry-series', 'Geometry Series'], ['parametric-pattern-design', 'Parametric Pattern']]]
+  ];
   var SKEY = 'jcd-desktop-layout', BKEY = 'jcd-desktop-layout-base', OKEY = 'jcd-desktop-layout-old';
   var f = document.getElementById('f'), sel = document.getElementById('page'), viewW = document.getElementById('viewW');
   var stage = document.getElementById('stage'), stageWrap = document.getElementById('stageWrap');
   var Q = new URLSearchParams(location.search), state = {}, baseOf = {}, siteNow = {};
   try { state = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
   try { baseOf = JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch (e) {}
-  PAGES.forEach(function (p) { var o = document.createElement('option'); o.value = p; o.textContent = p || 'home'; sel.appendChild(o); });
+  PAGE_GROUPS.forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g[0];
+    g[1].forEach(function (it) { var o = document.createElement('option'); o.value = it[0]; o.textContent = it[1]; og.appendChild(o); });
+    sel.appendChild(og);
+  });
   sel.value = Q.get('p') != null ? Q.get('p') : 'wi-fi7-hgu-ap';
 
   document.getElementById('helpToggle').onclick = function () {
@@ -438,6 +458,14 @@
     var k = ev.key.toLowerCase();
     if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); restore(hist, redo); }
     else if ((k === 'z' && ev.shiftKey) || k === 'y') { ev.preventDefault(); restore(redo, hist); }
+    else if (ev.shiftKey && (ev.code === 'BracketRight' || ev.key === '}')) { ev.preventDefault(); setZ(50); }
+    else if (ev.shiftKey && (ev.code === 'BracketLeft' || ev.key === '{')) { ev.preventDefault(); setZ(-1); }
+  }
+  function setZ(val) {
+    if (!picked.length) return;
+    picked.forEach(function (e) { put(e.id, { z: val }); });
+    done();
+    status(val === 50 ? '已移至最前' : val === -1 ? '已移至最後' : '已還原預設圖層順序');
   }
   document.addEventListener('keydown', undoKey);
   document.getElementById('undoBtn').onclick = function () { restore(hist, redo); };
@@ -572,6 +600,7 @@
       document.getElementById(p[0] + 'n').value = p[1];
     });
     [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) { bt.classList.toggle('on', (v.ta || '') === bt.getAttribute('data-ta')); });
+    [].forEach.call(document.querySelectorAll('[data-z]'), function (bt) { bt.classList.toggle('on', String(v.z || 0) === bt.getAttribute('data-z')); });
   }
 
   [['x', 'x'], ['y', 'y'], ['w', 'w'], ['hh', 'h'], ['fz', 'fs'], ['s', 's'], ['g', 'gap'], ['b', 'below']].forEach(function (p) {
@@ -590,6 +619,9 @@
     document.getElementById(p[0] + 'n').onchange = function () { go(this.value); };
   });
 
+  [].forEach.call(document.querySelectorAll('[data-z]'), function (bt) {
+    bt.onclick = function () { setZ(+bt.getAttribute('data-z')); };
+  });
   [].forEach.call(document.querySelectorAll('[data-ta]'), function (bt) {
     bt.onclick = function () {
       if (!picked.length) return;

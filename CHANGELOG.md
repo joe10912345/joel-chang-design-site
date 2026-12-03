@@ -11,6 +11,14 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-04
 
+### Applied phone Wi-Fi 7 Extender layout edits + added Bring to Front/Send to Back & categorized page menu 套用手機版 Wi-Fi 7 Extender 排版調整並新增圖層最前／最後與分類頁面選單
+- Joel: "有沒有移置最前/後的功能。然後排版器的頁面選單要分類。目前手機板有調整，先上線"
+- Applied saved phone edits for `wi-fi7-extender` (`comp-m5xxnjf9.below`: `14 → 4`, `comp-m5zlfs8s`: `x -16 / y -15`, added `comp-m5zleq23`: `x -3 / y -5`) into `site/assets/js/jcd-config.js` and bumped `jcd-config.js?v=`.
+- Added `z` (`z-index`) layer-order support (`移至最前 Ctrl+Shift+]` = `50`, `移至最後 Ctrl+Shift+[` = `-1`, `預設` = reset) in `src/js/global/phone-layout.js`, `src/js/global/desktop-layout.js`, `preview/tools/phone-layout.html`, and `preview/tools/desktop-layout.html`.
+- Grouped the `<select id="page">` dropdown in both layout editors into 8 `<optgroup>` categories matching the site structure (`Main`, `Categories`, `Defense`, `Networking`, `Electronics`, `Industrial`, `Lifestyle`, `Experimental`).
+- 套用 Joel 手機版 `wi-fi7-extender` 排版調整至 `jcd-config.js` 並更新全站 `?v=`；於手機與橫式兩套排版編輯器與即時引擎新增「移至最前／最後（含 Illustrator 快捷鍵 `Ctrl+Shift+]` / `[`）」與 8 大分類頁面選單。
+- Files: `site/assets/js/jcd-config.js`, `src/js/global/phone-layout.js`, `src/js/global/desktop-layout.js`, `site/assets/js/custom.js`, all `site/**/index.html`, `preview/tools/phone-layout.html`, `preview/tools/desktop-layout.html`, `CHANGELOG.md`.
+
 ### Upgraded Phone & Desktop Layout Editors (Illustrator 8-handle box resize, fixed section spacing & iconized Inspector) 全面升級手機與橫式排版編輯器（Illustrator 8 點縮放、修正填色方塊與段落空間、圖示化面板）
 - Joel: "你幫我重新優化我的layout編輯器，有些物件填色方塊我無法放大或是垂直身長，還有各區的空間不是所有都會正常作動之類的，全面檢驗優化。最好操作方式參考illustrator，還有部分icon化"
 - **Live layout appliers (`src/js/global/phone-layout.js`, `src/js/global/desktop-layout.js`)**:

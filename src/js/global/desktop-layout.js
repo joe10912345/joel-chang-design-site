@@ -5,7 +5,7 @@
   ready(function () {
     if (document.body.classList.contains('device-mobile-optimized')) return;
     var slug = location.pathname.replace(/^.*\/site\//, '').replace(/^\/joel-chang-design-site\//, '').replace(/^\//, '').replace(/(^|\/)index\.html$/, '').replace(/\/$/, '').split('/')[0];
-    var touched = [], PROPS = ['translate', 'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'align-self', 'padding-bottom', 'margin-bottom', 'scale', 'transform-origin', 'object-position', 'clip-path'];
+    var touched = [], PROPS = ['translate', 'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'align-self', 'z-index', 'padding-bottom', 'margin-bottom', 'scale', 'transform-origin', 'object-position', 'clip-path'];
     function keep(e) {
       for (var i = 0; i < touched.length; i++) if (touched[i].e === e) return touched[i];
       var t = { e: e, was: {} };
@@ -95,6 +95,7 @@
         if (v.h) { keep(e); e.style.setProperty('height', v.h + 'px', 'important'); e.style.setProperty('min-height', v.h + 'px', 'important'); e.style.setProperty('max-height', 'none', 'important'); e.style.setProperty('align-self', 'start', 'important'); }
         if (v.w || v.h) syncBoxInner(e, !!v.w, !!v.h);
         if (v.s && v.s !== 1) { keep(e); e.style.setProperty('transform-origin', '0 0'); e.style.setProperty('scale', String(v.s)); }
+        if (v.z) { keep(e); e.style.setProperty('z-index', String(v.z), 'important'); }
         if (v.below) add(secGrow, e, v.below);
       });
       shift.forEach(function (s) {
