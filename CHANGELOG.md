@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-03
 
+### Adjusted About desktop intro font size (`comp-mujmuuzh` 22px → 20.5px) 調整 About 電腦版首段介紹字級為 20.5px
+- Joel: "然後我剛剛有將那句更新字級為20.5" — updated `about` desktop layout in `site/assets/js/jcd-config.js` (`comp-mujmuuzh.fs`: `22` → `20.5`) to balance the refined intro paragraph, and bumped `jcd-config.js?v=` across all site HTML files.
+- 將 Joel 在 `desktop-layout.html` 調整的 About 首段字級（`comp-mujmuuzh` `22` → `20.5`）寫入 `site/assets/js/jcd-config.js`，並更新全站 HTML 的 `jcd-config.js?v=` 版本號。
+- Files: `site/assets/js/jcd-config.js`, all `site/**/index.html`, `CHANGELOG.md`.
+
 ### Refined About page intro positioning copy (desktop + mobile) 精修 About 頁開場定位文案（電腦＋手機）
 - Joel: "專注於結合設計願景與工程、成本及製造現實，打造洗鍊的產品設計語言與直覺使用體驗，整合複雜硬體從概念帶到量產" — updated the opening positioning sentence and meta/JSON-LD descriptions on both desktop and mobile About pages to highlight refined product languages, intuitive user experiences, and integrating complex hardware across engineering, cost, and manufacturing realities from concept to mass production.
 - 同步更新電腦版與手機版 About 頁首段定位文案與 meta / JSON-LD 說明，凸顯設計願景、洗鍊產品語言、直覺使用體驗，以及跨工程／成本／製造現實的複雜硬體整合量產能力。

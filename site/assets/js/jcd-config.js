@@ -168,7 +168,7 @@ window.JCD_CONFIG = {
   desktop: {
     layout: {
       '': { 'comp-mt3o61t2': {w: 698, x: 114}, 'comp-mnfjtg8m': {w: 763, x: -5, ta: 'center'}, 'comp-m276lw99': {w: 773, x: 41, ta: 'center'}, 'comp-m276lfoi': {below: -22} },   /* home text widths, alignment & section spacing (Joel 2026-12-01) */
-      'about': { 'comp-mujp6oap': {y: -61}, 'comp-mujmuuzh': {fs: 22, y: 5, w: 561}, 'comp-mujmu1hu': {w: 568, y: -2}, 'comp-mujq4ude6': {w: 768, x: 59}, 'comp-mujnhrtl': {x: -154, y: 53}, 'comp-mujnu0tu': {x: -3}, 'comp-mujnglui': {x: -3} },   /* about desktop layout (Joel 2026-12-01) */
+      'about': { 'comp-mujp6oap': {y: -61}, 'comp-mujmuuzh': {fs: 20.5, y: 5, w: 561}, 'comp-mujmu1hu': {w: 568, y: -2}, 'comp-mujq4ude6': {w: 768, x: 59}, 'comp-mujnhrtl': {x: -154, y: 53}, 'comp-mujnu0tu': {x: -3}, 'comp-mujnglui': {x: -3} },   /* about desktop layout (Joel 2026-12-03: comp-mujmuuzh fs 22 -> 20.5 for longer intro copy) */
       'wi-fi7-hgu-ap': { 'comp-m5t72rw7': {y: -1, x: -1}, 'comp-m5t5srru': {x: -98, y: -18}, 'comp-m5t5uose': {x: -98, y: -18}, 'comp-m5t5ruwi': {w: 277}, 'comp-m5seh4lv': {w: 539}, 'comp-m5t6f636': {x: -11}, 'comp-m5t6f638': {x: -11, ta: 'center'} },   /* wi-fi7-hgu-ap desktop layout (updated Joel 2026-12-02) */
       'defense': { 'comp-mp209tf9': {w: 436, x: -10} },   /* defense desktop layout (Joel 2026-12-02) */
       'moai-router': { 'comp-mosh7uga4': {w: 459, ta: 'center', x: 29}, 'comp-mosh7ug94': {ta: 'center', x: -19}, 'comp-mosh7ug82': {x: -32, ta: 'center'} },   /* moai-router desktop layout (Joel 2026-12-02) */
