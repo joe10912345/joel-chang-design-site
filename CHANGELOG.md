@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-03
 
+### Refined About page intro positioning copy (desktop + mobile) 精修 About 頁開場定位文案（電腦＋手機）
+- Joel: "專注於結合設計願景與工程、成本及製造現實，打造洗鍊的產品設計語言與直覺使用體驗，整合複雜硬體從概念帶到量產" — updated the opening positioning sentence and meta/JSON-LD descriptions on both desktop and mobile About pages to highlight refined product languages, intuitive user experiences, and integrating complex hardware across engineering, cost, and manufacturing realities from concept to mass production.
+- 同步更新電腦版與手機版 About 頁首段定位文案與 meta / JSON-LD 說明，凸顯設計願景、洗鍊產品語言、直覺使用體驗，以及跨工程／成本／製造現實的複雜硬體整合量產能力。
+- Files: `site/about/index.html`, `site/m/about/index.html`, `CHANGELOG.md`.
+
 ### Unslop-writing copy polish across 8 portfolio pages (desktop + mobile) 用 unslop-writing 精修全站 8 頁文案（電腦＋手機）
 - Joel: "用 unslop-writing 幫我檢視文案" + "我在網站上不想使用第一人稱，因為不夠專業" — reviewed one by one and removed em-dashes (`—`), spaced hyphens (` - ` → `·`), AI buzzwords (`Seamless`, `Utilizes`, `enhance`, `cohesive`, `not just`), and first-person phrasing across 12 blocks in 8 pages (desktop + mobile HTML synced): `t-interceptormp`, `wi-fi7-hgu-ap`, `lionic-lionfilter-200` (updated to soft-touch pearl paint finishes), `ocean-series`, `wi-fi7-2022`, `interstellar05`, `airgain-fwa-easy-installation-kit`, `industrial`, and `wi-fi7-gaming-home-gateway`.
 - 使用 `unslop-writing` 逐則檢視並同步更新電腦版與手機版 8 個頁面共 12 處文案：清除破折號與 AI 詞彙、統一改用 `·` 分隔符、維持無第一人稱客觀專業語氣，並將 Lionic CMF 改為消費型產品手感珍珠漆面。
