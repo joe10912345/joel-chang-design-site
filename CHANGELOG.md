@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-04
 
+### Added auto-onboarding & permanent session rules to `AGENTS.md` and synced `TODO.md` 將新對話自動接手與本輪永久規則寫入 `AGENTS.md` 並同步 `TODO.md`
+- Joel: "幫我做3。然後把規則寫到系統裡，非對話記憶中" — updated `AGENTS.md` Rule 1 so any new conversation (Antigravity, Claude, Codex, Cursor) automatically pulls and reads `README.md`, `DESIGN-SYSTEM.md`, `TODO.md`, and recent `CHANGELOG.md` without Joel typing a handoff prompt; persisted website copy rules (no first-person, zero dashes), slide/wordmark inline-PNG rules, and `local/` map into `AGENTS.md` and updated `TODO.md`.
+- 更新 `AGENTS.md` 第 1 條為「開新對話自動接手」（不需 Joel 再貼長提示詞），並將本輪定案的網站無第一人稱規範、簡報官方字標內嵌規範與 `local/` 工具位置寫入 `AGENTS.md` 及同步更新 `TODO.md`。
+- Files: `AGENTS.md`, `TODO.md`, `CHANGELOG.md`.
+
 ### Applied phone Wi-Fi 7 Extender layout edits + added Bring to Front/Send to Back & categorized page menu 套用手機版 Wi-Fi 7 Extender 排版調整並新增圖層最前／最後與分類頁面選單
 - Joel: "有沒有移置最前/後的功能。然後排版器的頁面選單要分類。目前手機板有調整，先上線"
 - Applied saved phone edits for `wi-fi7-extender` (`comp-m5xxnjf9.below`: `14 → 4`, `comp-m5zlfs8s`: `x -16 / y -15`, added `comp-m5zleq23`: `x -3 / y -5`) into `site/assets/js/jcd-config.js` and bumped `jcd-config.js?v=`.

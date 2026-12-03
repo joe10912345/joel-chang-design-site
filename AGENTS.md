@@ -5,8 +5,8 @@ Several AIs work on this site. To stay in sync, follow these rules. Architecture
 
 ## Before you start 開始前
 
-1. `git pull`. Read `README.md` (folder map, how pages are built), `DESIGN-SYSTEM.md` (visual rules), `TODO.md` (open
-   items) and the top of `CHANGELOG.md` (recent changes). 先 pull，再讀 README、DESIGN-SYSTEM、TODO 和 CHANGELOG 最上面幾則。
+1. **Auto-onboarding on every new conversation (Joel 2026-12-04 — no reminder needed)**: On the first turn of any new session in this repo, automatically run `git pull` and read `README.md` (folder map, how pages are built), `DESIGN-SYSTEM.md` (visual & slide rules), `TODO.md` (open items), and the top of `CHANGELOG.md` (recent changes) before making changes — even when Joel sends a short direct request without asking you to read them first.
+   **每次開新對話自動接手（Joel 2026-12-04，不需提醒）**：任何新對話第一輪都自動先 `git pull`，並讀 `README.md`、`DESIGN-SYSTEM.md`、`TODO.md` 與 `CHANGELOG.md` 最新幾則，確認目前架構與規則後再動手，即使 Joel 只打一句簡短需求也一樣。
 2. **Open the three-device preview and keep it open the whole session** (Joel follows the work there):
    start the "site" and "devices" servers from `.claude/launch.json`, open
    `http://localhost:8766/preview/devices.html?d=all&p=/` in its own tab and never navigate or close that tab. Do your
@@ -40,6 +40,8 @@ Several AIs work on this site. To stay in sync, follow these rules. Architecture
    `window.__jcdZoom`, and `100vh/100svh` too. **電腦螢幕永遠滿版**，五種尺寸都要檢查；量位置的程式要除以 `__jcdZoom`。
 7. Follow `DESIGN-SYSTEM.md` (colours `--jcd-blue` #0062D9 / `--jcd-navy` #00176C — never hard-code a blue; glass, radii,
    type, copy rules, spacing, devices, states, motion). Update it when Joel changes a rule. 遵守設計系統，Joel 改規則時同步更新。
+   - **Website copy (Joel 2026-12-03)**: Never use first-person (`I / my / me`) on website product/case-study pages; zero em/en-dashes (`—`/`–`); preserve middle dot `·`; keep a calm, objective Principal ID tone. 網站案例文案不可用第一人稱、零破折號、保留 `·`。
+   - **Slides & `local/` tools (Joel 2026-12-03)**: Follow `DESIGN-SYSTEM.md` §9 + global `joel-slides` skill (100% Poppins, `fr` grid tracks never `% + gap`, official `JOEL CHANG` wordmark embedded inline as base64 PNG in standalone HTMLs). Local hiring tools live in git-ignored `local/` (`designer-interview-checklist.html`, `designer-hiring-guide.html`) — never commit `local/`. 簡報遵守 §9 與 `joel-slides`（100% Poppins、`fr` 格線、官方 PNG 字標單檔內嵌）；`local/` 不上 GitHub。
 8. Images (Joel's rule) 圖片規則: one folder per page `site/assets/media/<page>/`, named `<page>-<nn>-<w>x<h>.webp`
    (same-size replacement → `-v2`, `-v3`). Made from the original in `media-originals/<page>/<page>-<nn>-<w>x<h>.<ext>` (that folder lives only on Joel's Google Drive, git-ignored — never commit it; 原始檔只放雲端硬碟，不上 GitHub) (same page + number as the site image; a new original goes there under that name) (WebP q86 — top images q90; transparency kept; never PNG. A JPEG copy only for images used as social previews: og:image / twitter:image / JSON-LD. Tools: `tools/jpg_to_webp.py`, `tools/png_to_web.py`); lighter phone
    copy when wider than needed (top image 2400px, others 1440px); `loading="lazy"` below the first section (never on an

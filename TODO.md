@@ -4,6 +4,8 @@ Open items. When you finish one, move it to `CHANGELOG.md` with the date. Add ne
 未完成事項。完成後移到 `CHANGELOG.md` 並註明日期；新事項加在這裡（中英對照）。
 
 ## Waiting on Joel's decision 等 Joel 決定
+- [ ] **Optional portfolio audit follow-ups (deferred by Joel 2026-12-03)**: Home featured card visible labels / `T. Guardian` Card #11 link, About PDF Resume & team-size metrics, and `Ocean Series` physical trade-show prototype photos when available.
+      **作品集體檢選配項目（Joel 2026-12-03 暫緩）**：首頁精選卡片常駐文字與 Card #11 連結、About 下載版 PDF Resume 與帶人數據、以及 `Ocean Series` 展會實體模型照（日後有空再補）。
 - [ ] **Phone: Wi-Fi 7 2022 + T-Blade top images** are trimmed at the sides. Options: a square phone crop, or the whole 4:3 image (shorter hero).
       **手機版 Wi-Fi 7 2022 與 T-Blade 首圖**左右被裁。選項：做方形手機裁切，或完整顯示 4:3 圖（首圖變矮）。
 - [ ] **Same "dim at rest, bright + zoom on hover" on other pages?** Wix's MouseOverPhoto skin is also used on Airgain (8), MoAI (3), Industrial (2), Defense, Electronics, Networking (1 each).
