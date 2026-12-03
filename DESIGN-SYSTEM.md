@@ -246,7 +246,8 @@ Matches the website's **black-and-white dual-canvas discipline** (`AGENTS.md` ru
 | **Hero KPI Number 大數字** | Light (300) | `88–112px` (`66–84pt`) | `0.95` | `-0.035em` | `50%`, `10+`, `18` (`tabular-nums`) 量化成果 |
 
 ### 9.4 16:9 Grid, Density Modes & PPTX Export Safety 格線、雙密度模式與 PPTX 轉檔防呆
-- **Canvas & Safe Margins 畫布與留白**：`1920 × 1080px` (`16:9`), **5.35% left & right safe margins** (`102.7px`, matching `jcd-config.js`), **72px top & bottom**, 12-column Swiss grid (`24px` gutter), **35–45% open whitespace** on every content slide.
+- **Canvas & Safe Margins 畫布與留白**：`1920 × 1080px` (`16:9`), **5.35% left & right safe margins** (`102.7px`, matching `jcd-config.js`), **72px top & bottom**, 12-column Swiss grid (`24px` gutter), **35–45% open whitespace** on every content slide. In CSS Grid, always use `fr` tracks (never `%` + `gap`).
+- **Official Wordmark 官方品牌字標（簡報左上角固定規格）**：Always place Joel's custom geometric `JOEL CHANG` wordmark image at top-left (never plain typed text): `preview/tools/assets/joel-chang-logo-black-1024x169.webp` on white slides and `preview/tools/assets/joel-chang-logo-white-1024x169.webp` on dark slides (`17–22px` height on `1920×1080`). Originals live in `media-originals/brand/`. 簡報左上角固定放官方幾何字標（白底用黑字版、黑底用白字版），不以純文字替代。
 - **Dual Density Modes 雙密度模式（製作前先確認用途）**：
   - **Live Speaking Deck（面試口說版）**：**15–25 words/slide** — 1 bold takeaway headline + 1 hero visual or 3-row hairline table so hiring managers listen to Joel instead of reading walls of text.
   - **Async Reading Deck（寄送自閱版）**：**45–55 words/slide** — self-contained context + specs for async review.

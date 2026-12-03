@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-03
 
+### Added official JOEL CHANG wordmark to Slide Design System & decks 加入官方 JOEL CHANG 品牌字標至簡報設計系統與簡報頁首
+- Joel: "這是我的design system 的logo, 簡報左上的要換掉" — saved transparent lossless WebP wordmarks (`preview/tools/assets/joel-chang-logo-{black,white}-1024x169.webp`, originals in git-ignored `media-originals/brand/`), replaced top-left text marks in `preview/tools/slide-specimen.html` (and local hiring deck/checklist + `joel-slides` skill), fixed CSS Grid `% → fr` track rule in `slide-specimen.html`, and documented the wordmark rule in `DESIGN-SYSTEM.md` §9.
+- 新增透明無損 WebP 官方 `JOEL CHANG` 幾何字標（黑字／白字雙版本，原始 PNG 存於本機 `media-originals/brand/`），替換 `slide-specimen.html`（及本機招募簡報／面試檢核表與 `joel-slides` skill）左上角品牌標誌，並將規格寫入 `DESIGN-SYSTEM.md` §9。
+- Files: `preview/tools/assets/joel-chang-logo-black-1024x169.webp`, `preview/tools/assets/joel-chang-logo-white-1024x169.webp`, `preview/tools/slide-specimen.html`, `DESIGN-SYSTEM.md`, `CHANGELOG.md`.
+
 ### Adjusted About desktop intro font size (`comp-mujmuuzh` 22px → 20.5px) 調整 About 電腦版首段介紹字級為 20.5px
 - Joel: "然後我剛剛有將那句更新字級為20.5" — updated `about` desktop layout in `site/assets/js/jcd-config.js` (`comp-mujmuuzh.fs`: `22` → `20.5`) to balance the refined intro paragraph, and bumped `jcd-config.js?v=` across all site HTML files.
 - 將 Joel 在 `desktop-layout.html` 調整的 About 首段字級（`comp-mujmuuzh` `22` → `20.5`）寫入 `site/assets/js/jcd-config.js`，並更新全站 HTML 的 `jcd-config.js?v=` 版本號。
