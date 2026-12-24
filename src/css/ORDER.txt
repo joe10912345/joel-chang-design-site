@@ -76,3 +76,4 @@ product/sagittarius-round-glow.css
 about/signature-swap.css
 home/works-category-bounce.css
 product/ai-tool-kit.css
+home/ai-tool-kit-tile.css

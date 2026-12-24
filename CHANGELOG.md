@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### 首頁 AI Tool Kit 小圖加上大字並動起來
+- 深色小圖加上「AI TOOL KIT」大字（`home-17-*-v4`），並在上面播放 7 秒無聲循環影片（Joel：「讓深色版的圖動起來」）：藍線上下移動，成品與線稿互換。只在畫面內播放；系統設定減少動態時維持靜態圖。新增 `src/js/home/ai-tool-kit-tile.js`、`src/css/home/ai-tool-kit-tile.css`、`site/assets/video/home/home-video-01-*.mp4`。
+
+### 修正手機打開 AI Tool Kit 出現 404
+- 頁面裡手機與電腦版互相導向的網址寫錯，已改正。動到兩個 `ai-tool-kit/index.html`。
+- `tools/check_site.py` 新增檢查：每一頁的手機／電腦導向都必須指到存在的頁面。
+
 ### AI Tool Kit 版面整理
 - 每一段的內文改放在標題正下方並靠左對齊（Joel：「標題右邊的內文位置都很怪」）。動到 `src/css/product/ai-tool-kit.css`。
 - 04 的第一個分頁改名為「3D & Hero Shot」；開頭的主張改成一段不斷行。

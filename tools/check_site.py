@@ -6,7 +6,8 @@
    白底頁面不可加 jcd-dark-canvas，也不可把背景改深色。
 2. Every file a page or style sheet points to exists. 所有引用的檔案都存在。
 3. No PNG in site/assets/media (images are WebP / JPEG). 網站圖片不可有 PNG。
-4. custom.css / custom.js are built from src/ (tools/build_assets.py --check). 組合檔已更新。"""
+4. custom.css / custom.js are built from src/ (tools/build_assets.py --check). 組合檔已更新。
+5. The phone / computer switch of every page (__ALT_URL) points to an existing page. 手機與電腦版互相導向的頁面都存在。"""
 import glob, os, re, subprocess, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(ROOT)
@@ -28,6 +29,11 @@ for f in glob.glob('site/**/index.html', recursive=True) + glob.glob('site/asset
     for m in re.findall(r'(?:src|href|srcset)="((?:\.\./)*assets/[^"?#\s,]+)|url\(["\']?((?:\.\./|assets/)[^)"\'?#]+)', s):
         u = m[0] or m[1]
         if not os.path.exists(os.path.normpath(os.path.join(d, u))): bad.append('MISSING FILE: %s -> %s' % (f, u))
+
+# the phone / computer switch: every page must point to a page that exists (Joel 2026-12-24: phones got a 404)
+for f in glob.glob('site/**/index.html', recursive=True):
+    for u in re.findall(r'__ALT_URL\s*=\s*"([^"?#]+)', open(f, encoding='utf-8').read()):
+        if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), u))): bad.append('PHONE/COMPUTER SWITCH TO A MISSING PAGE: %s -> %s' % (f, u))
 
 png = glob.glob('site/assets/media/**/*.png', recursive=True)
 if png: bad.append('PNG in the site (use WebP): %d, e.g. %s' % (len(png), png[0]))
