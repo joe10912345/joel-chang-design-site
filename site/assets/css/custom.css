@@ -1446,6 +1446,10 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 @media (prefers-reduced-motion: reduce) { .fc.fc a.atk-link { transition: none; } }
 /* Closing text, computer + iPad: wider, so the lines are not shorter than the heading (Joel 2026-12-24: "右邊太空"). */
 .fc:not(.fc-phone) .fc-end-tx { width: 540px; max-width: 34.5%; }
+
+/* Computer and iPad: the text on the right starts level with the big title on the left, capital top to capital top
+   (Joel 2026-12-24: "電腦版右邊的整段要跟左邊大標題上緣對其"). */
+.fc:not(.fc-phone) #comp-fc-intro-tag { padding-top: 30px; }
 /* The moving AI Tool Kit picture on Home and on the Experimental card (ai-tool-kit-tile.js, Joel 2026-12-24): the film covers the still picture and follows
    the same 6% zoom under the mouse. */
 .jcd-spot .gallery-item-content:has(> .jcd-tile-film) { position: relative; }
@@ -1453,8 +1457,8 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 .jcd-tile-film.on { opacity: 1; }
 .jcd-spot a.jcd-hot-tile .jcd-tile-film { transform: scale(1.06); }
 #comp-moqmsofv13 > .BprtEa:has(> .jcd-tile-film) { position: relative; }
-@media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); } }
-.gpDCD5:active #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); }
+@media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; } }
+.gpDCD5:active #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; }   /* !important: the cards have a general "transform: none" */
 /* The three outline buttons look the same everywhere: Home "GET IN TOUCH", AI Tool Kit "GET IN TOUCH", Contact "SUBMIT"
    (Joel 2026-12-24: "按鈕尺寸與圓角都統一"). One size, corner and lettering here; colours, hover and Home's breathing stay
    with each button. Computer + iPad 162 x 38, corner 6; phone 100 x 28, corner 4 (layout px). */

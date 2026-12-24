@@ -144,9 +144,9 @@
     if (!l.length || !window.IntersectionObserver) return;
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('atk-full');
-        else if (e.boundingClientRect.top > 0) e.target.classList.remove('atk-full');
+        if (e.intersectionRatio >= .5) e.target.classList.add('atk-full');
+        else if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('atk-full');
       });
-    }, { rootMargin: '0px 0px -18% 0px' });
+    }, { rootMargin: '0px 0px -2% 0px', threshold: [0, .5] });   /* as soon as the button shows (Joel 2026-12-24: "提早一點填滿") */
     [].forEach.call(l, function (e) { o.observe(e); });
   });

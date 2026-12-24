@@ -370,3 +370,7 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 @media (prefers-reduced-motion: reduce) { .fc.fc a.atk-link { transition: none; } }
 /* Closing text, computer + iPad: wider, so the lines are not shorter than the heading (Joel 2026-12-24: "右邊太空"). */
 .fc:not(.fc-phone) .fc-end-tx { width: 540px; max-width: 34.5%; }
+
+/* Computer and iPad: the text on the right starts level with the big title on the left, capital top to capital top
+   (Joel 2026-12-24: "電腦版右邊的整段要跟左邊大標題上緣對其"). */
+.fc:not(.fc-phone) #comp-fc-intro-tag { padding-top: 30px; }

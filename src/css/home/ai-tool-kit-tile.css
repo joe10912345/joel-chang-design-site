@@ -5,5 +5,5 @@
 .jcd-tile-film.on { opacity: 1; }
 .jcd-spot a.jcd-hot-tile .jcd-tile-film { transform: scale(1.06); }
 #comp-moqmsofv13 > .BprtEa:has(> .jcd-tile-film) { position: relative; }
-@media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); } }
-.gpDCD5:active #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); }
+@media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; } }
+.gpDCD5:active #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; }   /* !important: the cards have a general "transform: none" */

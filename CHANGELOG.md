@@ -11,6 +11,19 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### 3D Studio 新影片
+- AI Tool Kit 頁的 3D Studio 影片換成手錶：轉角度、拖曳光源、換背景、鏡頭與景深、存角度；說明文字一起改。
+
+### AI Tool Kit 介紹段對齊
+- 電腦與 iPad：右邊整段下移，上緣與左邊大標題對齊。
+
+### 動態縮圖放大時暫停
+- 首頁與 Experimental 頁的 AI Tool Kit 動態縮圖，滑鼠移上去放大時影片先停住，縮回後從同一格繼續播。
+- Experimental 頁的動態縮圖原本移上去沒有跟著放大，已修正。
+
+### Open 按鈕提早填滿
+- 按鈕一露出畫面底部就開始填藍（原本要升到畫面約 85% 的高度）。
+
 ### AI Tool Kit 手機版面與按鈕箭頭
 - 套用 Joel 用手機排版工具存的調整：影片標題置中、14 級；結尾標題、內文、按鈕置中，下方空間收 105。
 - Open ParaVents、Open Design Studio 的斜箭頭改成首頁卡片的「>>」（手機會把斜箭頭字元換成 emoji）。
