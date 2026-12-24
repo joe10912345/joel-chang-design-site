@@ -357,3 +357,6 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 .fc-phone .fc-charge > div::before, .fc-phone .fc-charge > div::after { bottom: auto; height: 2px; }
 .fc-phone .fc-charge > div::before { background: linear-gradient(90deg, rgba(var(--jcd-blue-rgb), .4), rgba(var(--jcd-blue-rgb), .9)); }
 .fc-phone .fc-charge > div.fc-full { border-color: rgba(255, 255, 255, .22) !important; }
+/* 01 and 05: the space under the heading and the space above the first film added up to almost three times that of the other
+   sections (Joel 2026-12-24: "這裡空間流太多了"). Only the heading's own space stays, as in the other sections. */
+.fc-band-ch .wrap > .fc-tx + .atk-own.rv { margin-top: 0 !important; }

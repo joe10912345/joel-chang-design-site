@@ -47,6 +47,6 @@ Try Now
 
 ## AI-Driven Design Pipeline
 
-# A complete pipeline covering every phase of industrial design. Stage 1 locks in form through 3D stacking, hand-drawn profiles, and quick angle adjustments. Stage 2 enters AI Exploration with style transfer and variant generation, massively expanding the design space. Stage 3 uses AI Refinement to produce multi-angle consistent views ready to serve as modeling references. Stage 4 delivers high-fidelity output: while manual modeling remains essential, Vizcom generates rough 3D models to serve as spatial references, significantly accelerating the final precise modeling in Rhino and Creo, realistic scene rendering, and short films. Each stage is powered by purpose-matched AI tools, so designers focus on decisions, not repetitive labor.
+# A complete pipeline covering every phase of industrial design. Stage 1 locks in form through 3D stacking, hand-drawn profiles, and quick angle adjustments. Stage 2 enters AI Exploration with style transfer and variant generation, massively expanding the design space. Stage 3 uses AI Refinement to produce multi-angle consistent views ready to serve as modeling references. Stage 4 delivers high-fidelity output: while manual modeling remains essential, an AI tool generates rough 3D models to serve as spatial references, significantly accelerating the final precise modeling in Rhino and Creo, realistic scene rendering, and short films. Each stage is powered by purpose-matched AI tools, so designers focus on decisions, not repetitive labor.
 
 ## Stable Diffusion, ComfyUI

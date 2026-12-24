@@ -1433,9 +1433,15 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 .fc-phone .fc-charge > div::before, .fc-phone .fc-charge > div::after { bottom: auto; height: 2px; }
 .fc-phone .fc-charge > div::before { background: linear-gradient(90deg, rgba(var(--jcd-blue-rgb), .4), rgba(var(--jcd-blue-rgb), .9)); }
 .fc-phone .fc-charge > div.fc-full { border-color: rgba(255, 255, 255, .22) !important; }
-/* The moving AI Tool Kit tile on Home (ai-tool-kit-tile.js, Joel 2026-12-24): the film covers the still picture and follows
+/* 01 and 05: the space under the heading and the space above the first film added up to almost three times that of the other
+   sections (Joel 2026-12-24: "這裡空間流太多了"). Only the heading's own space stays, as in the other sections. */
+.fc-band-ch .wrap > .fc-tx + .atk-own.rv { margin-top: 0 !important; }
+/* The moving AI Tool Kit picture on Home and on the Experimental card (ai-tool-kit-tile.js, Joel 2026-12-24): the film covers the still picture and follows
    the same 6% zoom under the mouse. */
 .jcd-spot .gallery-item-content:has(> .jcd-tile-film) { position: relative; }
 .jcd-tile-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .jcd-tile-film.on { opacity: 1; }
 .jcd-spot a.jcd-hot-tile .jcd-tile-film { transform: scale(1.06); }
+#comp-moqmsofv13 > .BprtEa:has(> .jcd-tile-film) { position: relative; }
+@media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); } }
+.gpDCD5:active #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); }

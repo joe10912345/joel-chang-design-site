@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 動態圖：首頁更柔和，類別頁也會動
+- 首頁小圖：藍線幅度縮小並放慢（12 秒一輪），三個產品各自上下浮動（`home-video-02-*`）。
+- Experimental 類別頁的卡片同樣播放循環影片（`experimental-video-01-*`），只在畫面內播放，減少動態時維持靜態圖。
+- AI Tool Kit 開頭第一段改成第一人稱，跟大標一致。「Why it was built」的兩處 platform 改為 tool。
+- AI Tool Kit 的 01 與 05：標題到第一支影片的留白收緊，和其他段落一致（Joel：「這裡空間流太多了」）。
+- 新頁所有文字與影片加上元件編號（`comp-atk-*`），手機／橫式排版工具可以選取與調整；外觀不變。
+
 ### AI Tool Kit 文案改成個人角度
 - 大標改為「The AI design tool I made for my own work」，時間軸 2026、早期工具介紹與搜尋說明一起改；「What I added」改為「How I solved it」；Contribution 補上 Software Development（Joel：「這一起改與上線」）。動到兩個 `ai-tool-kit/index.html`、`llms.txt`、`llms-full.txt`、`tools/seo_apply.py`。
 
