@@ -8,3 +8,7 @@
 #comp-mv7f65il:active #comp-mv7f65je img { transform: scale(1.06) !important; }
 @media (prefers-reduced-motion: reduce) { #comp-mv7f65je img { transition: none !important; } }
 #comp-mv67tka2 { display: none !important; }
+/* The picture is light, so "TRY NOW" was unreadable on hover: a dark layer comes in under the words (Joel 2026-12-23). */
+#comp-mv7f65je::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .62); opacity: 0; pointer-events: none; transition: opacity .35s; }
+#comp-mv7f65il:hover #comp-mv7f65je::after,
+#comp-mv7f65il:active #comp-mv7f65je::after { opacity: 1; }

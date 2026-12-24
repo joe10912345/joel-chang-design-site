@@ -45,7 +45,9 @@ html.jcd-dark-canvas .wixui-rich-text [style*="color:#37659D" i] { color: var(--
 :root { --jcd-ease: cubic-bezier(.22, .61, .36, 1); }
 
 /* Prevent stray horizontal scrollbars at 1440px and other desktop/tablet widths without breaking sticky (Joel 2026-12-03). */
-html, body { overflow-x: clip; }
+/* Only on body: with it on html too, the browser scrolls body instead of the window, window.scrollY stays 0 and the
+   header never hides (Joel 2026-12-23: "往下滾動時，上方欄沒有往上退出"). */
+body, #SITE_CONTAINER { overflow-x: clip; }
 
 /* Opened at a section (site.js adds .jcd-anchoring, custom.js "text-anchors" removes it once scrolled there): the page
    stays invisible until it is in place, then fades in (Joel 2026-11-27: no flash of the top of the page). */
@@ -166,7 +168,9 @@ a.item-link-wrapper[data-jcd-link] .gallery-item-container { cursor: pointer; }
 .jcd-lb-count { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .6);
   font: 13px/1 sans-serif; letter-spacing: .08em; }
 .jcd-lb-single .jcd-lb-prev, .jcd-lb-single .jcd-lb-next, .jcd-lb-single .jcd-lb-count { display: none; }
-html.jcd-lb-lock, html.jcd-lb-lock body { overflow: hidden !important; }
+html.jcd-lb-lock { overflow: hidden !important; }
+/* body must not become a scroll box of its own here, or the page jumps to the top (Joel 2026-12-23) */
+html.jcd-lb-lock body { overflow: visible !important; }
 @media (max-width: 600px), (hover: none) and (max-width: 1024px) {
   .jcd-lb-stage { padding: 56px 0; }
   .jcd-lb-prev, .jcd-lb-next { font-size: 40px; padding: 8px; }
@@ -891,6 +895,10 @@ body:not(.device-mobile-optimized) :is(#comp-mojwork6, #comp-mojwmx3v, #comp-moj
 #comp-mv7f65il:active #comp-mv7f65je img { transform: scale(1.06) !important; }
 @media (prefers-reduced-motion: reduce) { #comp-mv7f65je img { transition: none !important; } }
 #comp-mv67tka2 { display: none !important; }
+/* The picture is light, so "TRY NOW" was unreadable on hover: a dark layer comes in under the words (Joel 2026-12-23). */
+#comp-mv7f65je::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .62); opacity: 0; pointer-events: none; transition: opacity .35s; }
+#comp-mv7f65il:hover #comp-mv7f65je::after,
+#comp-mv7f65il:active #comp-mv7f65je::after { opacity: 1; }
 /* About, Work Experience: "Present" of the current job (Joel 2026-11-27, option C of preview/mockups/present-options.html:
    "藍光掃過不錯，但掃完後有變黑，應該一直循環掃"). The original grey text with a blue light sweeping across it, left to
    right, without a break: the light band repeats (background repeat-x) and moves by exactly one tile per loop, so the

@@ -9,6 +9,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-23
+
+### 捲動與滑過效果修正
+- 全站：往下捲時上方欄恢復收起，往上捲再出現（Joel：「往下滾動時，上方欄沒有往上退出」）。原因是 2026-12-03 的 `html, body { overflow-x: clip }` 讓瀏覽器改捲 body，`window.scrollY` 一直是 0；改為只設在 `body` 與 `#SITE_CONTAINER`，仍不會橫向捲動。四個類別頁底部越捲越長的空白也因此消失。動到 `src/css/global/base.css`（重建 `custom.css`，各頁 `?v=` 更新）。
+- 開放大圖時頁面不再跳回頂端。動到 `src/css/global/lightbox.css`。
+- AI Tool Kit 的 ParaVents 圖在滑鼠移上去時壓黑，「TRY NOW」才看得清楚（Joel：「hover 的時候壓黑，不然 try now 都看不清楚」）。動到 `src/css/product/ai-tool-kit-paravents.css`。
+
 ## 2026-12-04
 
 ### 專案文件改為純繁體中文並新增 `CLAUDE.md`
