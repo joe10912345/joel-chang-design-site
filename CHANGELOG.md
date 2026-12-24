@@ -11,6 +11,10 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### 按鈕統一、AI Tool Kit 滾動變亮關閉
+- 首頁 GET IN TOUCH、AI Tool Kit GET IN TOUCH、Contact SUBMIT 統一：電腦與 iPad 162 x 38、圓角 6；手機 100 x 28、圓角 4；字級與字重相同。規格在 `src/css/global/outline-buttons.css`。
+- AI Tool Kit 的滾動變亮關閉（Joel：畫面有點卡），程式保留。開關：`site/assets/js/jcd-config.js` 的 `scrollReveal.aiToolKit`，改成 `true`，並更新所有頁面 `jcd-config.js?v=` 的版本號。
+
 ### AI Tool Kit 滾動變亮
 - 和其他產品頁一樣，內容隨滾動從暗變亮（原本一進畫面就自動亮完）。標題、影片、文字各自計算，升到畫面 62% 高度時全亮，不會滑過去才亮。動到 `src/js/global/scroll-reveal.js`、`ai-tool-kit-films.js`、`ai-tool-kit.css`。
 

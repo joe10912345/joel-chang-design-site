@@ -1440,3 +1440,17 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 #comp-moqmsofv13 > .BprtEa:has(> .jcd-tile-film) { position: relative; }
 @media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); } }
 .gpDCD5:active #comp-moqmsofv13 .jcd-tile-film { transform: scale(1.06); }
+/* The three outline buttons look the same everywhere: Home "GET IN TOUCH", AI Tool Kit "GET IN TOUCH", Contact "SUBMIT"
+   (Joel 2026-12-24: "按鈕尺寸與圓角都統一"). One size, corner and lettering here; colours, hover and Home's breathing stay
+   with each button. Computer + iPad 162 x 38, corner 6; phone 100 x 28, corner 4 (layout px). */
+:root { --jcd-btn-w: 162px; --jcd-btn-h: 38px; --jcd-btn-r: 6px; --jcd-btn-fs: 15px; }
+body.device-mobile-optimized { --jcd-btn-w: 100px; --jcd-btn-h: 28px; --jcd-btn-r: 4px; --jcd-btn-fs: 10px; }
+#comp-m5l6we9v, #comp-jqc9cq9y, .fc a.fc-end-cta { box-sizing: border-box !important; width: var(--jcd-btn-w) !important; min-width: 0 !important; height: var(--jcd-btn-h) !important; min-height: 0 !important; }
+#comp-m5l6we9v a, #comp-jqc9cq9y button, .fc a.fc-end-cta { border-width: 1px !important; border-radius: var(--jcd-btn-r) !important; }
+#comp-m5l6we9v a, #comp-jqc9cq9y button { box-sizing: border-box !important; width: 100% !important; height: 100% !important; min-height: 0 !important; }
+.fc.fc a.fc-end-cta { display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; }
+#comp-m5l6we9v .StylableButton2545352419__label, #comp-jqc9cq9y button, #comp-jqc9cq9y button *, .fc a.fc-end-cta {
+  font-family: Poppins, poppins, sans-serif !important; font-size: var(--jcd-btn-fs) !important; font-weight: 500 !important; line-height: 1.3 !important; letter-spacing: normal !important; white-space: nowrap; }
+/* Contact: the right edge stays on the end of the form line */
+#comp-jqc9cq9y { margin-left: -3px !important; }
+body.device-mobile-optimized #comp-jqc9cq9y { margin-left: 1px !important; }

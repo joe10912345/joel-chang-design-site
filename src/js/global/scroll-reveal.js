@@ -7,6 +7,8 @@
      visible under reduced motion and when printing. CSS: src/css/global/scroll-reveal.css */
   ready(function () {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* AI Tool Kit: switched off (jcd-config.js scrollReveal.aiToolKit); stops here, so nothing listens to the scroll */
+    if (document.querySelector('#PAGES_CONTAINER .fc') && !((window.JCD_CONFIG && JCD_CONFIG.scrollReveal) || {}).aiToolKit) return;
     var secs = [].filter.call(document.querySelectorAll('#PAGES_CONTAINER section'), function (s) {
       return !(s.parentElement && s.parentElement.closest('section')) && s.getBoundingClientRect().height > 40; });
     if (secs.length < 2) return;

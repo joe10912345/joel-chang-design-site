@@ -57,7 +57,9 @@ window.JCD_CONFIG = {
      catch up with the scroll (0 = exactly with the scroll, larger = softer, lags more). Same on phone, iPad, computer.
      捲動淡入：start＝開始出現的位置、end＝完全顯現的位置（內容頂端在畫面高度的比例，1＝底部、0.5＝中央）；
      curve＝曲線；smooth＝跟上捲動的秒數（越大越柔、越慢）。三平台共用。 */
-  scrollReveal: { start: 0.89, end: 0.5, curve: 'ease', smooth: 0.24 },   /* set by Joel 2026-11-27 */
+  /* aiToolKit: the same effect on the AI Tool Kit page. false = off, everything is simply bright (Joel 2026-12-24: "畫面有點卡");
+     true = on. AI Tool Kit 頁的滾動變亮開關：false 關、true 開（改完要更新各頁的 jcd-config.js?v=）。 */
+  scrollReveal: { start: 0.89, end: 0.5, curve: 'ease', smooth: 0.24, aiToolKit: false },   /* set by Joel 2026-11-27 */
 
   /* Black space under the last item of every category page (Defense, Networking, Electronics, Industrial, Lifestyle,
      Experimental), the same on each page (Joel 2026-11-27: "defense 下方黑色空間再多點，其他類別頁也是" / "手機下方的黑空間太多了，
