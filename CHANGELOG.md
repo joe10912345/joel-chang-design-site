@@ -11,6 +11,9 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 文案改成個人角度
+- 大標改為「The AI design tool I made for my own work」，時間軸 2026、早期工具介紹與搜尋說明一起改；「What I added」改為「How I solved it」；Contribution 補上 Software Development（Joel：「這一起改與上線」）。動到兩個 `ai-tool-kit/index.html`、`llms.txt`、`llms-full.txt`、`tools/seo_apply.py`。
+
 ### 首頁 AI Tool Kit 小圖加上大字並動起來
 - 深色小圖加上「AI TOOL KIT」大字（`home-17-*-v4`），並在上面播放 7 秒無聲循環影片（Joel：「讓深色版的圖動起來」）：藍線上下移動，成品與線稿互換。只在畫面內播放；系統設定減少動態時維持靜態圖。新增 `src/js/home/ai-tool-kit-tile.js`、`src/css/home/ai-tool-kit-tile.css`、`site/assets/video/home/home-video-01-*.mp4`。
 

@@ -87,9 +87,8 @@ COPY_DESCRIPTIONS = {
         'extenders, and access points.'
     ),
     'ai-tool-kit': (
-        'An all-in-one AI platform for industrial design, designed, developed and '
-        'maintained by Joel Chang. It covers the work from the first sketch to the '
-        'business proposal.'
+        'An AI design tool that Joel Chang designed, developed and maintains for '
+        'industrial design work, from the first sketch to the business proposal.'
     ),
     'airgain-fwa-easy-installation-kit': (
         'Simpler Installation, Seamless Connectivity. Designed with user experience at '
@@ -213,7 +212,7 @@ PROJECT_SLUGS = {
 
 # One-line project blurbs for llms.txt, taken from site taglines / first sentences.
 PROJECT_LINES = [
-    ('ai-tool-kit', 'AI Tool Kit', 'An all-in-one AI platform for industrial design, from the first sketch to the business proposal.'),
+    ('ai-tool-kit', 'AI Tool Kit', 'An AI design tool made by Joel Chang for industrial design work, from the first sketch to the business proposal.'),
     ('airgain-fwa-easy-installation-kit', 'Airgain FWA Easy Installation Kit', 'An outdoor antenna installation solution: simpler installation, seamless connectivity.'),
     ('assistive-products', 'Assistive products for children with dysarthria', 'Lightweight, modular training aids for children’s oral-muscle and speech exercises.'),
     ('geometry-series', 'Geometry Series', 'Gemtek ID family: designed with order, built for modern living.'),
