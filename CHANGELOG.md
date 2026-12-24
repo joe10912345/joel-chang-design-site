@@ -13,6 +13,7 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ### 3D Studio 新影片
 - AI Tool Kit 頁的 3D Studio 影片換成手錶：轉角度、拖曳光源、換背景、鏡頭與景深、存角度；說明文字一起改。
+- 同日重錄：放大特寫前先用整支手錶展示鏡頭從廣角到望遠的透視變化，虛化不再閃爍。
 
 ### AI Tool Kit 介紹段對齊
 - 電腦與 iPad：右邊整段下移，上緣與左邊大標題對齊。
