@@ -12,7 +12,7 @@ Profiles: https://www.behance.net/joe10912345, https://www.linkedin.com/in/joel-
 
 ## Projects
 
-- [AI Tool Kit](https://www.joel-chang-design.com/ai-tool-kit): Integrating AI into the industrial design workflow since 2022.
+- [AI Tool Kit](https://www.joel-chang-design.com/ai-tool-kit): An all-in-one AI platform for industrial design, from the first sketch to the business proposal.
 - [Airgain FWA Easy Installation Kit](https://www.joel-chang-design.com/airgain-fwa-easy-installation-kit): An outdoor antenna installation solution: simpler installation, seamless connectivity.
 - [Assistive products for children with dysarthria](https://www.joel-chang-design.com/assistive-products): Lightweight, modular training aids for children’s oral-muscle and speech exercises.
 - [Geometry Series](https://www.joel-chang-design.com/geometry-series): Gemtek ID family: designed with order, built for modern living.

@@ -796,7 +796,7 @@
       var sec = document.querySelector('#PAGES_CONTAINER section');
       if (!sec) return null;
       var img = [].filter.call(sec.querySelectorAll('img'), function (i) { return !/^data:/.test(i.getAttribute('src') || ''); })[0];
-      if (!img) return null;
+      if (!img || img.closest('#comp-fc-hero')) return null;   /* AI Tool Kit keeps its own hero shape, the line-up must not be cropped (Joel 2026-12-24) */
       var r = img.getBoundingClientRect(), vw = document.documentElement.clientWidth;
       if (r.width < vw - 4 || r.height < 60 || r.top + window.scrollY > 120) return null;
       var h0 = r.height, els = [];
@@ -2971,5 +2971,307 @@
         setTimeout(function () { location.href = href; }, JCD_BOUNCE_WAIT);
       });
     });
+  });
+  /* AI Tool Kit 2022-2026 timeline: the line travels station by station on its own clock (Joel 2026-12-23).
+     Scroll only decides how far it may go; every stop shows arrive, hold and depart, however fast the page is scrolled.
+     Covers computer and iPad (horizontal) and phone (vertical). 2026 stays unlit until the line reaches it. */
+  ready(function () {
+    var tl = document.querySelector('.fc .tl');
+    if (!tl) return;
+    var bar = tl.querySelector('.tlbar');
+    var items = [].slice.call(tl.querySelectorAll('li[id^="comp-fc-tl-"]'));
+    if (!bar || items.length < 2) return;
+
+    var TRAVEL = 850, HOLD = 520;
+    var phone = document.body.classList.contains('device-mobile-optimized');
+    var dots = items.map(function (li) { return li.querySelector(':scope > span'); });
+    if (dots.indexOf(null) > -1) return;
+    var last = items.length - 1, start = 0, stops = [], pos = 0;
+
+    /* Dot centres along the line, in unzoomed px from the timeline edge. */
+    function measure() {
+      var z = window.__jcdZoom || 1, r = tl.getBoundingClientRect();
+      var c = items.map(function (li, i) {
+        var l = li.getBoundingClientRect();
+        return phone ? (l.top - r.top) / z + dots[i].offsetTop + dots[i].offsetHeight / 2
+          : (l.left - r.left) / z + dots[i].offsetLeft + dots[i].offsetWidth / 2;
+      });
+      start = c[0];
+      stops = c.map(function (v) { return v - start; });
+      bar.style[phone ? 'top' : 'left'] = start.toFixed(1) + 'px';
+      bar.style[phone ? 'height' : 'width'] = stops[last].toFixed(1) + 'px';
+      if (!phone) bar.style.right = 'auto';
+    }
+    function draw(head) {
+      var i = Math.min(last - 1, Math.floor(pos)), d = stops[i] + (stops[i + 1] - stops[i]) * (pos - i);
+      bar.style.transform = (phone ? 'scaleY(' : 'scaleX(') + (d / (stops[last] || 1)).toFixed(4) + ')';
+      if (!spark) return;
+      spark.style.opacity = head.toFixed(3);
+      /* The trail grows out of the station it left, never behind it. */
+      var grow = Math.min(1, (d - stops[i]) / (phone ? 40 : 64)).toFixed(3);
+      spark.style.transform = (phone ? 'translateY(' : 'translateX(') + (start + d).toFixed(1) + (phone ? 'px) scaleY(' : 'px) scaleX(') + grow + ')';
+    }
+
+    var spark = null;
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || /[?&]tool=/.test(location.search)) {
+      items.forEach(function (li) { li.classList.add('fc-tl-on'); });
+      tl.classList.add('fc-tl-ready');
+      pos = last;
+      var still = function () { measure(); draw(0); };
+      still();
+      window.addEventListener('load', still);
+      window.addEventListener('resize', still);
+      return;
+    }
+
+    spark = document.createElement('span');
+    spark.className = 'tlspark';
+    spark.setAttribute('aria-hidden', 'true');
+    tl.insertBefore(spark, bar.nextSibling);
+    tl.classList.add('fc-tl-ready');
+
+    var at = -1, target = -1, busy = false, timer = 0, raf = 0;
+
+    function arrive(i) {
+      at = i;
+      pos = i;
+      draw(0);
+      items[i].classList.add('fc-tl-on', 'fc-tl-hit', 'fc-tl-stop');
+      busy = true;
+      timer = setTimeout(function () { busy = false; next(); }, HOLD);
+    }
+    function depart() {
+      var from = at, t0 = 0;
+      busy = true;
+      items[from].classList.remove('fc-tl-stop');
+      raf = requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t;
+        var u = Math.min(1, (t - t0) / TRAVEL);
+        pos = from + (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+        draw(Math.min(1, u / .18, (1 - u) / .14));
+        if (u < 1) raf = requestAnimationFrame(step); else arrive(from + 1);
+      });
+    }
+    function next() {
+      if (busy || at >= target) return;
+      if (at < 0) arrive(0); else depart();
+    }
+    function reset() {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      busy = false;
+      at = target = -1;
+      pos = 0;
+      items.forEach(function (li) { li.classList.remove('fc-tl-on', 'fc-tl-hit', 'fc-tl-stop'); });
+      draw(0);
+    }
+
+    var tick = 0;
+    function update() {
+      tick = 0;
+      var vh = window.innerHeight || 800, top = tl.getBoundingClientRect().top;
+      if (top > vh) { if (at > -1 || busy) reset(); return; }
+      var reach = -1;
+      if (!phone) reach = top < vh * .8 ? last : -1;
+      else dots.forEach(function (d, i) { if (d.getBoundingClientRect().top < vh * .78) reach = i; });
+      if (reach > target) { target = reach; next(); }
+    }
+    function soon() { if (!tick) tick = requestAnimationFrame(update); }
+    function relayout() { measure(); draw(0); soon(); }
+    document.addEventListener('scroll', soon, { passive: true, capture: true });
+    window.addEventListener('resize', relayout);
+    window.addEventListener('load', relayout);
+    relayout();
+  });
+  /* AI Tool Kit "Who it's for": the three cards charge from left to right with scrolling, one after the other, and empty
+     again when the page is scrolled back (Joel 2026-12-24). The fill chases the scroll position, so it surges and settles. */
+  ready(function () {
+    var box = document.querySelector('.fc .fc-band-who .c3');
+    if (!box || /[?&]tool=/.test(location.search)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cards = [].slice.call(box.children), phone = document.body.classList.contains('device-mobile-optimized');
+    var now = cards.map(function () { return 0; }), raf = 0, last = 0;
+    box.classList.add('fc-charge');
+
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    /* Computer and iPad: one run shared by the row. Phone: every row has its own. */
+    function goal() {
+      var vh = window.innerHeight || 800;
+      if (phone) return cards.map(function (c) { return clamp((vh * .86 - c.getBoundingClientRect().top) / (vh * .22)); });
+      var r = box.getBoundingClientRect(), p = clamp((vh * .98 - r.bottom) / (vh * .42)) * cards.length;
+      return cards.map(function (c, i) { return clamp(p - i); });
+    }
+    function step(t) {
+      var k = 1 - Math.exp(-Math.min(50, last ? t - last : 16) / 110), moving = false;
+      last = t;
+      goal().forEach(function (g, i) {
+        var d = g - now[i];
+        if (Math.abs(d) < .002) now[i] = g; else { now[i] += d * k; moving = true; }
+        cards[i].style.setProperty('--f', now[i].toFixed(4));
+        cards[i].style.setProperty('--h', Math.min(1, now[i] / .06, (1 - now[i]) / .08).toFixed(3));   /* bright front only while filling */
+        cards[i].classList.toggle('fc-on', now[i] > .004);
+        if (now[i] > .985) cards[i].classList.add('fc-full'); else if (now[i] < .9) cards[i].classList.remove('fc-full');
+      });
+      raf = moving ? requestAnimationFrame(step) : 0;
+      if (!raf) last = 0;
+    }
+    function soon() { if (!raf) raf = requestAnimationFrame(step); }
+    document.addEventListener('scroll', soon, { passive: true, capture: true });
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', soon);
+    soon();
+  });
+  /* AI Tool Kit films (Joel 2026-12-23): silent recordings play only while on screen (reduced motion: controls instead);
+     the brand film starts by itself once half of it is on screen. If the browser blocks sound it starts muted with a
+     speaker icon crossed out. A visitor's own pause is respected, and the cover returns at the end. */
+  ready(function () {
+    var r = document.querySelectorAll('.fc .rv'), root = r.length && r[0].closest('.fc');
+    if (!root || !window.IntersectionObserver) return;
+    var o = new IntersectionObserver(function (l) {
+      l.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('fc-in');
+        else if (e.boundingClientRect.top > 0) e.target.classList.remove('fc-in');   /* back below the screen: fades in again next time */
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(r, function (e) { o.observe(e); });
+    root.classList.add('fc-fade');
+  });
+  ready(function () {
+    var v = [].slice.call(document.querySelectorAll('.fc video.fc-auto'));
+    if (v.length) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) {
+        v.forEach(function (e) {
+          if (e.closest('#comp-fc-hero')) { e.autoplay = false; e.pause(); e.currentTime = 0; }   /* reduced motion: the hero stays a still picture */
+          else e.controls = true;
+        });
+      } else {
+        var o = new IntersectionObserver(function (l) {
+          l.forEach(function (e) {
+            if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+            else e.target.pause();
+          });
+        }, { rootMargin: '120px' });
+        v.forEach(function (e) { o.observe(e); });
+      }
+    }
+    var b = document.querySelector('.fc .fc-filmbox');
+    if (!b) return;
+    var f = b.querySelector('video'), btn = b.querySelector('.fc-filmplay'), snd = b.querySelector('.fc-filmsound');
+    var seen = false, stopped = false, auto = false, blocked = false;
+    /* Quarter volume (Joel 2026-12-23): the sound inside both film files is already that low, because iPhones and iPads
+       ignore a volume set here. */
+    /* No player bar (Joel 2026-12-23): a click on the film pauses and resumes it, the speaker icon switches the sound. */
+    var quiet = false;   /* the visitor switched the sound off */
+    function start() { return f.play(); }
+    function label() {
+      btn.setAttribute('aria-label', b.classList.contains('on') ? 'Pause the film' : 'Play the film');
+      snd.setAttribute('aria-label', f.muted ? 'Turn the sound on' : 'Turn the sound off');
+      snd.classList.toggle('off', f.muted);
+    }
+    function cover() { b.classList.remove('on'); snd.hidden = true; label(); }
+    btn.addEventListener('click', function () {
+      if (blocked) { f.muted = false; return; }
+      if (!f.paused) { f.pause(); return; }
+      stopped = false; f.muted = quiet; start().catch(cover);
+    });
+    snd.addEventListener('click', function () { sound(); });
+    f.addEventListener('volumechange', function () { if (!f.muted) blocked = false; label(); });
+    f.addEventListener('play', function () { b.classList.add('on'); snd.hidden = false; label(); });
+    /* The icon stays in the corner of the film (Joel 2026-12-24). The see-through site header can slide over it and take
+       the clicks, so a click on an empty part of the header, right above the icon, counts as a click on the icon. */
+    var hdr = document.getElementById('SITE_HEADER'), hot = false;
+    function over(e) {
+      if (snd.hidden || !hdr || !e.target.closest || !hdr.contains(e.target) || e.target.closest('a, button, input, [role="button"], [tabindex="0"]')) return false;
+      var r = snd.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    }
+    function sound() { quiet = !f.muted; f.muted = quiet; }
+    document.addEventListener('click', function (e) { if (over(e)) { e.preventDefault(); e.stopPropagation(); sound(); } }, true);
+    document.addEventListener('mousemove', function (e) {
+      var h = over(e);
+      if (h !== hot) { hot = h; snd.classList.toggle('hot', h); hdr.style.cursor = h ? 'pointer' : ''; }
+    }, { passive: true });
+    /* Sound was blocked: the first click or key press anywhere on the page switches it on. */
+    function wake(e) {
+      if (!blocked || b.contains(e.target) || over(e) || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+      f.muted = false;
+    }
+    document.addEventListener('click', wake, true);
+    if (navigator.userActivation) document.addEventListener('pointerup', wake, true);   /* a tap on bare background sends no click on phones */
+    document.addEventListener('keydown', wake, true);
+    f.addEventListener('pause', function () { if (!auto && !f.ended && seen) { stopped = true; cover(); } auto = false; });
+    f.addEventListener('ended', function () { cover(); f.load(); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+    function away() { if (!f.paused) { auto = true; f.pause(); } }
+    function here() {
+      if (!seen || document.hidden || stopped || !f.paused) return;
+      start().catch(function (e) {
+        if (!e || e.name !== 'NotAllowedError') return;
+        f.muted = true; blocked = true; start().catch(cover);
+      });
+    }
+    new IntersectionObserver(function (l) {
+      seen = l[l.length - 1].intersectionRatio >= .5;
+      if (seen) here(); else away();
+    }, { threshold: [0, .5] }).observe(b);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) away(); else here(); });
+  });
+  /* Chapters: one window per chapter, the next film starts when one ends, a step can be picked at any time. */
+  ready(function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver;
+    [].forEach.call(document.querySelectorAll('.fc .fc-chain'), function (c) {
+      var tabs = [].slice.call(c.querySelectorAll('[role="tab"]')), figs = [].slice.call(c.querySelectorAll('.fc-stage > figure'));
+      var vids = figs.map(function (f) { return f.querySelector('video'); }), cur = 0, seen = false, raf = 0, hold = 0, fade = 0;
+      function bar(i, v) { tabs[i].firstElementChild.style.transform = 'scaleX(' + v + ')'; }
+      function play() { var p = vids[cur].play(); if (p && p.catch) p.catch(function () {}); }
+      /* The next film fades in over the last picture of the one before, then starts (Joel 2026-12-23: "轉場有點硬"). */
+      function settle() { clearTimeout(fade); fade = 0; c.classList.remove('fc-swap'); figs.forEach(function (f) { f.classList.remove('fc-was'); }); }
+      function go(i) {
+        var was = cur, soft = !still && c.classList.contains('on') && i !== was && figs[was].classList.contains('fc-cur');
+        clearTimeout(hold); settle();
+        vids[cur].pause(); cancelAnimationFrame(raf); cur = i;
+        figs.forEach(function (f, k) { f.classList.toggle('fc-cur', k === i); });
+        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; bar(k, k < i ? 1 : 0); });
+        if (soft || vids[i].currentTime) vids[i].currentTime = 0;   /* also swaps the cover for the first frame, so nothing jumps after the fade */
+        if (soft) {
+          figs[was].classList.add('fc-was'); c.classList.add('fc-swap');
+          fade = setTimeout(function () { settle(); if (seen) play(); }, 720);
+        } else if (seen) play();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { go(i); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+          e.preventDefault(); go((i + d + tabs.length) % tabs.length); tabs[cur].focus();
+        });
+      });
+      vids.forEach(function (v, i) {
+        if (still) { v.controls = true; return; }
+        v.addEventListener('ended', function () { if (i === cur) hold = setTimeout(function () { go((i + 1) % vids.length); }, 500); });
+        v.addEventListener('playing', function () {
+          vids[(i + 1) % vids.length].preload = 'auto';
+          cancelAnimationFrame(raf);   /* 'playing' comes again after every network stall */
+          (function tick() { if (i !== cur || v.paused) return; if (v.duration) bar(i, v.currentTime / v.duration); raf = requestAnimationFrame(tick); })();
+        });
+      });
+      c.classList.add('on'); go(0);
+      if (!still) new IntersectionObserver(function (l) {
+        seen = l[l.length - 1].isIntersecting;
+        if (!seen) vids[cur].pause(); else if (!fade && !vids[cur].ended) play();
+      }, { threshold: .25 }).observe(c.querySelector('.fc-stage'));
+    });
+    var row = document.querySelector('.fc .fc-row'), ar = [].slice.call(document.querySelectorAll('.fc .fc-arrow'));
+    if (!row) return;
+    function ends() {
+      ar[0].disabled = row.scrollLeft < 4;
+      ar[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    }
+    ar.forEach(function (b) {
+      b.addEventListener('click', function () {
+        row.scrollBy({ left: b.dataset.dir * (row.children[1].offsetLeft - row.children[0].offsetLeft) * 2, behavior: still ? 'auto' : 'smooth' });
+      });
+    });
+    row.addEventListener('scroll', ends, { passive: true }); ends();
   });
 })();

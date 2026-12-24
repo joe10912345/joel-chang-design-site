@@ -58,7 +58,6 @@ home/hero-no-counter.css
 home/end-to-end-hover.css
 product/guest-area-dialog.css
 product/defense-website.css
-product/ai-tool-kit-paravents.css
 about/present-glow.css
 about/two-column-lists-phone.css
 about/expertise-rules-phone.css
@@ -76,3 +75,4 @@ product/sagittarius-seam.css
 product/sagittarius-round-glow.css
 about/signature-swap.css
 home/works-category-bounce.css
+product/ai-tool-kit.css

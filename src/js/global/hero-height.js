@@ -15,7 +15,7 @@
       var sec = document.querySelector('#PAGES_CONTAINER section');
       if (!sec) return null;
       var img = [].filter.call(sec.querySelectorAll('img'), function (i) { return !/^data:/.test(i.getAttribute('src') || ''); })[0];
-      if (!img) return null;
+      if (!img || img.closest('#comp-fc-hero')) return null;   /* AI Tool Kit keeps its own hero shape, the line-up must not be cropped (Joel 2026-12-24) */
       var r = img.getBoundingClientRect(), vw = document.documentElement.clientWidth;
       if (r.width < vw - 4 || r.height < 60 || r.top + window.scrollY > 120) return null;
       var h0 = r.height, els = [];

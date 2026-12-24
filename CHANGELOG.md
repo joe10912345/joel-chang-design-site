@@ -9,6 +9,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-24
+
+### AI Tool Kit 換成新頁，首頁與 Experimental 的圖一起更新
+- AI Tool Kit 改為新內容（網址不變），原本那頁下架（Joel：「可以直接上線了。把原本ai tool kit 那頁下架」）。新頁為深色底，因此從白底頁清單移除，動到 `AGENTS.md`、`DESIGN-SYSTEM.md`、`tools/check_site.py`。
+- 首頁 T. Guardian 右邊的小圖換成新頁封面（`home-17-*-v2`），Experimental 的 AI Tool Kit 圖換成同一張封面的靜態圖（`experimental-02-*-v2`）。封面以加高畫布的方式配合框的比例，不裁切產品。
+- 新頁影片放在 `site/assets/video/ai-tool-kit/`，圖片編號從 `ai-tool-kit-16` 起；舊頁圖片從網站移除，原始檔仍在 `media-originals/`。
+- ParaVents 的時間說法改為「以前要一週，現在幾分鐘」（Joel：「一週變幾分鐘」）。
+- 新頁樣式與動作：`src/css/product/ai-tool-kit.css`、`src/js/product/ai-tool-kit-{timeline,films,charge}.js`；移除舊頁專用的 `ai-tool-kit-paravents.css`；`hero-height.js` 讓新頁首圖維持原比例。
+- 搜尋說明、分享縮圖、`llms.txt`、`llms-full.txt`、`tools/seo_apply.py`、`reference/media-map.json` 同步更新。
+
 ## 2026-12-23
 
 ### 捲動與滑過效果修正

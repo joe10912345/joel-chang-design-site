@@ -56,3 +56,6 @@ product/sagittarius-flip.js
 product/sagittarius-round-glow.js
 about/signature-swap.js
 home/works-category-bounce.js
+product/ai-tool-kit-timeline.js
+product/ai-tool-kit-charge.js
+product/ai-tool-kit-films.js

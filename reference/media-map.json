@@ -3494,776 +3494,6 @@
   ],
   "note": "What I Believe photo, desktop + phone (reveal: one screen tall, phone needs the large file)"
  },
- "ai-tool-kit/ai-tool-kit-01-1672x941.webp": {
-  "source": "export",
-  "wix_ops": null,
-  "replaces": [
-   "jcd_hero_2bc1af0fe99a_1672x941.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ]
- },
- "ai-tool-kit/ai-tool-kit-02-2498x1400.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-02-2560x1440.jpg",
-  "wix_ops": {
-   "crop": [
-    0,
-    3,
-    2560,
-    1435
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77bc98707f604a698a15b06614b3e63c_mv2_2560x1435_dce0ffb5.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77bc98707f604a698a15b06614b3e63c_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-02-560x314.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-02-2560x1440.jpg",
-  "wix_ops": {
-   "crop": [
-    0,
-    3,
-    2560,
-    1435
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77bc98707f604a698a15b06614b3e63c_mv2_2560x1435_3d3827d9.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77bc98707f604a698a15b06614b3e63c_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-03-1440x799.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-03-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2_1713x951_004d28d6.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-03-1542x867.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-03-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2_2880x1619_01b37fac.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-03-343x191.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-03-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2_343x191_6ebf663d.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-03-617x347.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-03-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2_617x347_9b464e04.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-04-170x92.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-04-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2_170x92_bcb68dcc.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-04-303x171.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-04-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2_303x171_78620c68.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-04-800x451.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-04-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2_1515x855_5eb895db.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-04-848x458.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-04-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2_848x458_ffad24bd.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-05-164x92.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-05-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77765a9b797042afa77a089580ec0020_mv2_164x92_d8ed2a5a.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77765a9b797042afa77a089580ec0020_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-05-304x171.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-05-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77765a9b797042afa77a089580ec0020_mv2_304x171_b0a3caf2.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77765a9b797042afa77a089580ec0020_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-05-800x450.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-05-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77765a9b797042afa77a089580ec0020_mv2_1520x855_6462adfc.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77765a9b797042afa77a089580ec0020_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-05-817x458.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-05-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_77765a9b797042afa77a089580ec0020_mv2_817x458_b9a1969a.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_77765a9b797042afa77a089580ec0020_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-06-170x92.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-06-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2_170x92_231e9cb7.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-06-308x171.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-06-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2_308x171_b30b436f.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-06-800x444.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-06-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2_1540x855_90094cec.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-06-848x458.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-06-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2_848x458_70e172c7.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-07-164x92.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-07-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2_164x92_453c0759.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-07-304x171.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-07-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2_304x171_a782a201.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-07-800x450.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-07-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2_1520x855_de92c1cb.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-07-817x458.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-07-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2_817x458_633372c4.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-08-1440x799.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-08-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2_1713x951_0c3e6732.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-08-1555x867.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-08-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2_2891x1612_75d9fb3e.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-08-343x191.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-08-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2_343x191_1d8a4874.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-08-622x347.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-08-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2_622x347_4ea47d19.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-09-1249x703.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-09-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2_1249x703_22275df2.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-09-1440x794.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-09-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2_1713x945_fb3e906a.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-09-2560x1441.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-09-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2_2879x1620_eab95328.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-09-343x189.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-09-2880x1620.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2_343x189_f1a1d0a1.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-10-2498x1402.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-10-3840x2160.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_04abd43d7ff7437790c2b5af731a66e6_mv2_2498x1402_922c8502.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_04abd43d7ff7437790c2b5af731a66e6_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-10-560x314.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-10-3840x2160.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_04abd43d7ff7437790c2b5af731a66e6_mv2_560x314_b34ee3de.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_04abd43d7ff7437790c2b5af731a66e6_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-11-1185x632.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-11-3805x2033.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2_2370x1265_1b4a2b59.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-11-1440x748.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-11-3805x2033.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2_1713x890_ca389272.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-11-343x178.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-11-3805x2033.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2_343x178_bbbc5e6e.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-11-474x253.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-11-3805x2033.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2_474x253_caf45e6e.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-12-171x82.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-12-3805x1902.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2_171x82_a38b316f.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-12-232x116.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-12-3805x1902.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2_232x116_be2d2699.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-12-800x400.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-12-3805x1902.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2_1160x580_d9739d7a.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-12-854x409.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-12-3805x1902.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2_854x409_f1b3937e.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-13-163x82.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-13-3805x1905.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2_163x82_ded80c17.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-13-232x116.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-13-3805x1905.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2_232x116_78a079e0.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-13-800x400.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-13-3805x1905.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2_1160x580_d98d8f70.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-13-811x409.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-13-3805x1905.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2_811x409_7ace6f24.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-14-1440x707.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-14-3804x1909.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2_1713x841_6f523283.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-14-1912x947.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-14-3804x1909.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2_3825x1895_87dc0645.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-14-343x169.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-14-3804x1909.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2_343x169_93c78f25.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-14-765x379.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-14-3804x1909.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2_765x379_9ddbdfff.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-15-2560x1146-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-15-2825x1267-v2.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_9c003509d7dc4c90b57d86cc580022e3_mv2_2570x1150_468dc22e.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_9c003509d7dc4c90b57d86cc580022e3_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-15-560x250-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-15-2825x1267-v2.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_9c003509d7dc4c90b57d86cc580022e3_mv2_560x250_7a2a8525.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "original_name": "1e9c09_9c003509d7dc4c90b57d86cc580022e3_mv2.jpg"
- },
  "airgain-fwa-easy-installation-kit/airgain-fwa-easy-installation-kit-01-2560x1511.webp": {
   "source": "export",
   "wix_ops": null,
@@ -5783,46 +5013,6 @@
   "original_name": "1e9c09_33dff4b2c7a44153a46490116894d452_mv2.png",
   "note": "JPEG kept for social previews"
  },
- "experimental/experimental-02-1672x914.webp": {
-  "source": "media-originals/experimental/experimental-02-1672x941.jpg",
-  "wix_ops": {
-   "crop": [
-    0,
-    12,
-    1672,
-    917
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2bc1af0fe99a4e699377ea3be2af2f04_mv2_1672x917_372072a2.jpg"
-  ],
-  "pages": [
-   "experimental"
-  ],
-  "original_name": "1e9c09_2bc1af0fe99a4e699377ea3be2af2f04_mv2.jpg"
- },
- "experimental/experimental-02-552x342.webp": {
-  "source": "media-originals/experimental/experimental-02-1672x941.jpg",
-  "wix_ops": {
-   "crop": [
-    0,
-    12,
-    1672,
-    917
-   ],
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_2bc1af0fe99a4e699377ea3be2af2f04_mv2_1672x917_2909d3d0.jpg"
-  ],
-  "pages": [
-   "experimental"
-  ],
-  "original_name": "1e9c09_2bc1af0fe99a4e699377ea3be2af2f04_mv2.jpg"
- },
  "experimental/experimental-03-1264x691.webp": {
   "source": "media-originals/experimental/experimental-03-1264x842.jpg",
   "wix_ops": {
@@ -6612,66 +5802,6 @@
    "home"
   ],
   "original_name": "1e9c09_e67511e287594fed9ee981edd66ebbc1_mv2.jpg"
- },
- "home/home-17-1440x810.webp": {
-  "source": "media-originals/home/home-17-2560x1440.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_17798917ab984753b99e1e368ff99fef_mv2_1713x963_ceb8b0d2.jpg"
-  ],
-  "pages": [
-   "home"
-  ],
-  "original_name": "1e9c09_17798917ab984753b99e1e368ff99fef_mv2.jpg"
- },
- "home/home-17-343x193.webp": {
-  "source": "media-originals/home/home-17-2560x1440.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_17798917ab984753b99e1e368ff99fef_mv2_343x193_e6aa65b2.jpg"
-  ],
-  "pages": [
-   "home"
-  ],
-  "original_name": "1e9c09_17798917ab984753b99e1e368ff99fef_mv2.jpg"
- },
- "home/home-17-398x224.webp": {
-  "source": "media-originals/home/home-17-2560x1440.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_17798917ab984753b99e1e368ff99fef_mv2_398x224_884e0ec8.jpg"
-  ],
-  "pages": [
-   "home"
-  ],
-  "original_name": "1e9c09_17798917ab984753b99e1e368ff99fef_mv2.jpg"
- },
- "home/home-17-995x560.webp": {
-  "source": "media-originals/home/home-17-2560x1440.jpg",
-  "wix_ops": {
-   "crop": null,
-   "mode": "fill",
-   "align": "c"
-  },
-  "replaces": [
-   "1e9c09_17798917ab984753b99e1e368ff99fef_mv2_1990x1120_7d05a1bf.jpg"
-  ],
-  "pages": [
-   "home"
-  ],
-  "original_name": "1e9c09_17798917ab984753b99e1e368ff99fef_mv2.jpg"
  },
  "home/home-20-1438x1438.webp": {
   "source": "media-originals/home/home-20-1438x1438.jpg",
@@ -19893,138 +19023,6 @@
    "zenfone-9"
   ]
  },
- "ai-tool-kit/ai-tool-kit-11-2560x1368.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-11-3805x2033.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_0f6495e2565548dc8b34f0b37a78d284_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_0f6495e2565548dc8b34f0b37a78d284_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-08-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-08-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_1b2b6ea3b61a4b70b1ab19413b25bb40_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-13-2560x1282.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-13-3805x1905.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_1e4dc3a89edc49f8b2bf325e3b7b0b5e_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-07-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-07-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_2f0096bb572a49ce9e3bae2260a845e0_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_2f0096bb572a49ce9e3bae2260a845e0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-06-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-06-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_659eda9fc0ed4524af5f23f16568f233_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_659eda9fc0ed4524af5f23f16568f233_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-05-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-05-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_77765a9b797042afa77a089580ec0020_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_77765a9b797042afa77a089580ec0020_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-09-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-09-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_8220b37e11b64322ba511f081c9bb293_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_8220b37e11b64322ba511f081c9bb293_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-12-2560x1280.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-12-3805x1902.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_8282e0dfc7b24d60a68e4087d37dc1f9_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-04-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-04-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_b452f65ca2064b80b1845d75da5768b0_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_b452f65ca2064b80b1845d75da5768b0_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-03-2560x1440.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-03-2880x1620.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_cb7fbccee64e4b13b84544a5ce027120_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_cb7fbccee64e4b13b84544a5ce027120_mv2.jpg"
- },
- "ai-tool-kit/ai-tool-kit-14-2560x1285.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-14-3804x1909.jpg",
-  "wix_ops": null,
-  "replaces": [
-   "full/1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_2560.jpg"
-  ],
-  "pages": [
-   "ai-tool-kit"
-  ],
-  "note": "lightbox full size",
-  "original_name": "1e9c09_f3a3a71cfffc4c5b9f346415978bf21f_mv2.jpg"
- },
  "t-blade/t-blade-13-2000x1147.webp": {
   "source": "media-originals/t-blade/t-blade-13-2000x1147.jpg",
   "wix_ops": null,
@@ -20382,5 +19380,359 @@
   "original_name": "1e9c09_9ce48695a6254456a661f7bff07a3dd6_mv2.jpg",
   "note": "Re-cut from the original keeping the left edge, so the \"GEOMETRY SERIES\" title is whole (Joel 2026-11-29: \"幾何系列那張圖要靠最左\")",
   "replaces_site_file": "networking/networking-02-552x342.webp"
+ },
+ "home/home-17-995x560-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces home/home-17-995x560.webp (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-398x224-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces home/home-17-398x224.webp (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-1440x810-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces home/home-17-1440x810.webp (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-343x193-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces home/home-17-343x193.webp (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "experimental/experimental-02-1672x914-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces experimental/experimental-02-1672x914.webp (2026-12-24)",
+  "pages": [
+   "experimental"
+  ]
+ },
+ "experimental/experimental-02-552x342-v2.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "note": "AI Tool Kit cover, replaces experimental/experimental-02-552x342.webp (2026-12-24)",
+  "pages": [
+   "experimental"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-16-2560x1306.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-17-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-17-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-18-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-18-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-19-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-19-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-20-1890x790.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-20-1890x790.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-21-1886x1058.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-21-1886x1058.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-22-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-22-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-23-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-23-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-24-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-24-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-25-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-25-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-26-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-26-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-27-1920x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-27-1920x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-28-1080x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-28-1080x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-29-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-29-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-30-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-30-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-31-1080x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-31-1080x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-32-1080x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-32-1080x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-33-2000x1125.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-33-2000x1125.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-34-1528x1063.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-34-1528x1063.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-35-1617x1125.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-35-1617x1125.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-36-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-36-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-37-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-37-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-38-1440x810.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-38-1440x810.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-39-1440x1080.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-39-1440x1080.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-40-960x720.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-40-960x720.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-41-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-41-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-41-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-41-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-42-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-42-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-42-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-42-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-43-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-43-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-43-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-43-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-44-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-44-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-44-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-44-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-45-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-45-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-45-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-45-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-46-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-46-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-46-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-46-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-47-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-47-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-47-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-47-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-48-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-48-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-48-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-48-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-49-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-49-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-49-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-49-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-50-1600x842.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-50-1600x842.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-50-320x168.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-50-320x168.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-51.svg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-51.svg",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-52.svg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-52.svg",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-20-940x1586.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-20-940x1586.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-21-780x1766.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-21-780x1766.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-53.svg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-53.svg",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-54.svg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-54.svg",
+  "pages": [
+   "ai-tool-kit"
+  ]
+ },
+ "ai-tool-kit/ai-tool-kit-16-1200x630.jpg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+  "pages": [
+   "ai-tool-kit"
+  ]
  }
 }

@@ -22,7 +22,7 @@ Open items. When you finish one, move it to `CHANGELOG.md` with the date. Add ne
       **替代文字細節**：多數圖片目前是「產品名 design detail 編號」，乾淨但籠統；重要圖片可由 Joel 提供描述。
 
 ## Known problems 已知問題
-- [ ] Top images whose original is only ~2000px wide (home slides 4 / 8 / 9, Gaming gateway, Lionic, AI Tool Kit, T-Interceptor CS, NLG MMA200, Assistive): Joel can supply 3000px+ versions.
+- [ ] Top images whose original is only ~2000px wide (home slides 4 / 8 / 9, Gaming gateway, Lionic, T-Interceptor CS, NLG MMA200, Assistive): Joel can supply 3000px+ versions.
       原圖只有約 2000px 的首圖，Joel 可提供 3000px 以上版本。
 - [ ] Desktop windows narrower than ~1340px: the layout is wider than the window. Could zoom below 1440 like the wide-screen zoom.
       電腦視窗窄於約 1340px 時版面比視窗寬。
@@ -30,4 +30,5 @@ Open items. When you finish one, move it to `CHANGELOG.md` with the date. Add ne
 - [ ] Wix scroll-parallax effects not reproduced. Wix 捲動視差未重現。
 
 ## Housekeeping 整理
+- [ ] 舊 AI Tool Kit 頁在 `jcd-config.js` 的 `ai-tool-kit` 首圖位置已無作用，下次改該檔時一併移除。
 - [ ] `reference/asset-sources.json` differs from GitHub (same files, different URLs); unclear which is newer, left uncommitted. 與 GitHub 版本不同，未 commit。

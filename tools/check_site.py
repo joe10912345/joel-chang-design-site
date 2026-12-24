@@ -11,7 +11,7 @@ import glob, os, re, subprocess, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(ROOT)
 LIGHT = ['moai-router', 'wi-fi7-extender', 'wi-fi7-hgu-ap', 'wi-fi7-2022', 'airgain-fwa-easy-installation-kit',
-         'lionic-lionfilter-200', 'ai-tool-kit', 'nlg-mma200', 'sagittarius-laptop', 'assistive-products']
+         'lionic-lionfilter-200', 'nlg-mma200', 'sagittarius-laptop', 'assistive-products']
 bad = []
 
 for slug in LIGHT:
