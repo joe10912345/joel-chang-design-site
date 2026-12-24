@@ -42,6 +42,11 @@
     /* pieces built by our own scripts (no Wix id), e.g. About's LinkedIn recommendation cards: marked data-jcd-reveal, one
        item each (Joel 2026-11-29: "linkedin 卡片好像沒有逐一滑動顯現的效果，尤其在手機板") */
     use.forEach(function (s) { [].forEach.call(s.querySelectorAll('[data-jcd-reveal]'), function (e) { if (items.indexOf(e) < 0) items.push(e); }); });
+    /* AI Tool Kit (no Wix ids to collect): every heading, film and text on its own, so a tall block never waits for its own
+       lower half; fully bright a little earlier than elsewhere, at 62% of the screen height instead of the middle (Joel
+       2026-12-24: "少了滾動時從變暗顯示…畫面不會要移到很下面才整個變亮"). The timeline keeps its own lighting. */
+    use.forEach(function (s) { [].forEach.call(s.querySelectorAll('.fc-band-intro .ig > div, .fc-band-intro .idl, .fc-inner-sec > *:not(.tlw), .fc-tx > *, .atk-own > *, .atk-forms, .fc-chain, .atk-motion, .atk-two > *'), function (e) {
+      if (e.closest('.fc') && items.indexOf(e) < 0) { e.__jcdEnd = 0.62; items.push(e); } }); });
     if (!items.length) return;
     items.forEach(function (e) { e.classList.add('jcd-rv'); });
     /* where the content really is: a piece whose parts were moved (phone layout, e.g. Lifestyle's Drone card moved up
@@ -76,7 +81,7 @@
       items.forEach(function (e) {
         var top = e.getBoundingClientRect().top + (e.__jcdDy || 0);
         /* fully visible at `end` — or, near the page end, where it stops at the last scroll */
-        var full = Math.min(Math.max(b, top - left), a - 1);
+        var full = Math.min(Math.max(e.__jcdEnd ? vh * e.__jcdEnd : b, top - left), a - 1);
         var t = Math.max(0, Math.min(1, (a - top) / (a - full)));   /* top at `start` -> 0 */
         e.style.setProperty('opacity', f(t).toFixed(3));
       });

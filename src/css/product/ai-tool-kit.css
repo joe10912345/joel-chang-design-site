@@ -33,12 +33,7 @@
 .fc .fc-back-wrap, .fc .wrap > div.rv:last-child.fc-back-wrap { animation: none !important; }
 .fc .fc-band-back .fc-back-wrap { animation: none !important; }
 
-/* Blocks light up as soon as they enter the screen, at any screen size (Joel 2026-12-23: a film was fully bright only after
-   it had been scrolled past). The class comes from ai-tool-kit-films.js; without it everything is simply visible. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .fc.fc-fade .rv { transition: opacity .5s ease-out; }
-  .fc.fc-fade .rv:not(.fc-in):not(.fc-back-wrap) { opacity: 0; }
-}
+/* Blocks light up with the scroll position like every other page: src/js/global/scroll-reveal.js (Joel 2026-12-24). */
 
 .fc .tlw { margin-top: 96px; }
 .fc .tl { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, .32); }

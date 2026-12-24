@@ -2,18 +2,6 @@
      the brand film starts by itself once half of it is on screen. If the browser blocks sound it starts muted with a
      speaker icon crossed out. A visitor's own pause is respected, and the cover returns at the end. */
   ready(function () {
-    var r = document.querySelectorAll('.fc .rv'), root = r.length && r[0].closest('.fc');
-    if (!root || !window.IntersectionObserver) return;
-    var o = new IntersectionObserver(function (l) {
-      l.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('fc-in');
-        else if (e.boundingClientRect.top > 0) e.target.classList.remove('fc-in');   /* back below the screen: fades in again next time */
-      });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    [].forEach.call(r, function (e) { o.observe(e); });
-    root.classList.add('fc-fade');
-  });
-  ready(function () {
     var v = [].slice.call(document.querySelectorAll('.fc video.fc-auto'));
     if (v.length) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) {

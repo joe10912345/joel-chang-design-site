@@ -11,6 +11,9 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 滾動變亮
+- 和其他產品頁一樣，內容隨滾動從暗變亮（原本一進畫面就自動亮完）。標題、影片、文字各自計算，升到畫面 62% 高度時全亮，不會滑過去才亮。動到 `src/js/global/scroll-reveal.js`、`ai-tool-kit-films.js`、`ai-tool-kit.css`。
+
 ### AI Tool Kit 02 標題用字
 - 「The chosen sketch, pushed further」改為「The chosen design, pushed further」：這一段的影片已經是成品圖，不是草圖。
 
