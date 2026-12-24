@@ -11,6 +11,9 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 02 標題用字
+- 「The chosen sketch, pushed further」改為「The chosen design, pushed further」：這一段的影片已經是成品圖，不是草圖。
+
 ### AI Tool Kit 動態圖：首頁更柔和，類別頁也會動
 - 首頁小圖：藍線幅度縮小並放慢（12 秒一輪），三個產品各自上下浮動（`home-video-02-*`）。
 - Experimental 類別頁的卡片同樣播放循環影片（`experimental-video-01-*`），只在畫面內播放，減少動態時維持靜態圖。
