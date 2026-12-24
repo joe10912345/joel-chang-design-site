@@ -1431,6 +1431,21 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 /* 01 and 05: the space under the heading and the space above the first film added up to almost three times that of the other
    sections (Joel 2026-12-24: "這裡空間流太多了"). Only the heading's own space stays, as in the other sections. */
 .fc-band-ch .wrap > .fc-tx + .atk-own.rv { margin-top: 0 !important; }
+
+/* ">>" as on the Home cards (Poppins Medium; hover: blue, 3px to the right), instead of the arrow character that phones turn
+   into an emoji (Joel 2026-12-24: "跟我首頁小圖的按鈕邏輯一樣"). */
+.fc .atk-go { display: inline-block; margin-left: .55em; font-family: Poppins, poppins, sans-serif; font-weight: 500; transition: color .2s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.fc .atk-link:is(:hover, :focus-visible, :active) .atk-go { transform: translateX(3px); }
+/* Open buttons: when scrolled to, blue rushes in from the left behind a bright front, like the nitrous gauge above; it
+   drains when they go back below the screen (Joel 2026-12-24: "我滾到該處就要填滿特效"). ai-tool-kit-films.js sets .atk-full
+   once on entering, so nothing runs while scrolling. */
+.fc.fc a.atk-link { background: #000 linear-gradient(90deg, rgba(var(--jcd-blue-rgb), .22) 0, rgba(var(--jcd-blue-rgb), .46) 46%, rgba(120, 185, 255, .5) 52.6%, #fff 53.6% 54.2%, transparent 54.4%) 100% 0 / 220% 100% no-repeat border-box; color: #fff; transition: background-position .9s cubic-bezier(.3, .1, .2, 1), background-color .25s, border-color .4s .2s; }
+.fc.fc a.atk-link.atk-full { background-position: 0 0; border-color: var(--jcd-blue); }
+.fc.fc .atk-two > :nth-child(2) a.atk-link.atk-full { transition-delay: .25s, 0s, .45s; }
+.fc.fc a.atk-link:is(:hover, :focus-visible, :active) { background-color: #07306a; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .fc.fc a.atk-link { transition: none; } }
+/* Closing text, computer + iPad: wider, so the lines are not shorter than the heading (Joel 2026-12-24: "右邊太空"). */
+.fc:not(.fc-phone) .fc-end-tx { width: 540px; max-width: 34.5%; }
 /* The moving AI Tool Kit picture on Home and on the Experimental card (ai-tool-kit-tile.js, Joel 2026-12-24): the film covers the still picture and follows
    the same 6% zoom under the mouse. */
 .jcd-spot .gallery-item-content:has(> .jcd-tile-film) { position: relative; }

@@ -11,6 +11,16 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 手機版面與按鈕箭頭
+- 套用 Joel 用手機排版工具存的調整：影片標題置中、14 級；結尾標題、內文、按鈕置中，下方空間收 105。
+- Open ParaVents、Open Design Studio 的斜箭頭改成首頁卡片的「>>」（手機會把斜箭頭字元換成 emoji）。
+- 這兩顆按鈕捲到時，半透明藍色由左往右衝滿、前緣發白，捲回去就退掉（沿用之前的氮氣填充效果；只在進出畫面時觸發一次，不隨滾動計算）。
+- 電腦與 iPad 結尾內文加寬，不再比標題短。
+- 04 的分頁「3D & Hero Shot」改名「3D Adjust & Hero Shot」。
+
+### AI Tool Kit 結尾文字
+- 內文改成介紹工具、背後的想法，以及如何幫助設計團隊提升效率（Joel：原句像在談合作）。按鈕改為 LET’S TALK。
+
 ### 按鈕統一、AI Tool Kit 滾動變亮關閉
 - 首頁 GET IN TOUCH、AI Tool Kit GET IN TOUCH、Contact SUBMIT 統一：電腦與 iPad 162 x 38、圓角 6；手機 100 x 28、圓角 4；字級與字重相同。規格在 `src/css/global/outline-buttons.css`。
 - AI Tool Kit 的滾動變亮關閉（Joel：畫面有點卡），程式保留。開關：`site/assets/js/jcd-config.js` 的 `scrollReveal.aiToolKit`，改成 `true`，並更新所有頁面 `jcd-config.js?v=` 的版本號。

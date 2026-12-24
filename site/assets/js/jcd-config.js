@@ -141,7 +141,7 @@ window.JCD_CONFIG = {
       'interstellar05': { 'bg:comp-mp42j84s': {px: 53, py: 50} },
       'sagittarius-laptop': { 'bg:comp-mol5620j': {px: 61, py: 50} },
       'nlg-mma200': { 'bg:comp-mota5do62': {px: 46, py: 50} },
-      'ai-tool-kit': { 'bg:comp-mov28xwp': {px: 15, py: 50} },
+      'ai-tool-kit': { 'bg:comp-mov28xwp': {px: 15, py: 50}, 'comp-fc-sec-closing': {below: -105}, 'comp-fc-closing-h2': {x: 30, y: 72, ta: 'center'}, 'comp-fc-closing-p': {x: 37, y: 72, w: 206, ta: 'center'}, 'comp-fc-closing-cta': {x: 90, y: 72}, 'comp-fc-film-h2': {ta: 'center', fs: 14} },   /* film title and closing block by Joel 2026-12-24 */
       'lionic-lionfilter-200': { 'comp-m662zy44': {y: 11}, 'comp-m65xz0ft': {below: 31}, 'bg:comp-movgqfn5': {px: 56, py: 50} },
       'airgain-fwa-easy-installation-kit': { 'bg:comp-movk68a01': {px: 58, py: 50} },
       'wi-fi7-2022': { 'comp-m6aebfzi': {y: 53}, 'comp-m67x4dyl1': {below: 47} },

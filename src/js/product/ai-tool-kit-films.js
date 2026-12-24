@@ -138,3 +138,15 @@
     });
     row.addEventListener('scroll', ends, { passive: true }); ends();
   });
+  /* Open buttons fill with blue when they come into view, and empty below it (Joel 2026-12-24) */
+  ready(function () {
+    var l = document.querySelectorAll('.fc .atk-link');
+    if (!l.length || !window.IntersectionObserver) return;
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('atk-full');
+        else if (e.boundingClientRect.top > 0) e.target.classList.remove('atk-full');
+      });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    [].forEach.call(l, function (e) { o.observe(e); });
+  });
