@@ -1407,11 +1407,16 @@ p[id^="comp-fc-"] { text-wrap: pretty; }
 #comp-fc-intro-tag { text-wrap: balance; }
 /* Short texts break evenly too; only the long intro and origin paragraphs keep full lines (Joel 2026-12-24: "這些小字也都常常短短的"). */
 p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p, #comp-fc-closing-p, p[id^="comp-fc-t"], p[id^="comp-fc-v"], p[id^="comp-fc-ex-"], p[id^="comp-fc-who-"], p[id^="comp-fc-dec-"], p[id^="comp-fc-tl-"] { text-wrap: balance; }
-/* Side text beside a section title starts on the first line of that title, in the same two columns everywhere. */
-.fc:not(.fc-phone) .tx:has(> div > .kick + h2):has(> p) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; row-gap: 0 !important; align-items: baseline; }
-.fc:not(.fc-phone) .tx:has(> p) > div:has(> .kick + h2) { display: contents; }
-.fc:not(.fc-phone) .tx:has(> p) > div > .kick { grid-column: 1 / -1; }
-.fc:not(.fc-phone) .tx:has(> div > .kick + h2) > p { align-self: baseline !important; }
+/* The text of a section sits right under its title, on the same left edge, in every section (Joel 2026-12-24:
+   "標題右邊的內文位置都很怪，忽左忽右的都不整齊"). It used to stand in a second column and moved with the title's length. */
+.fc .tx:has(> div > .kick + h2):has(> p) { grid-template-columns: minmax(0, 1fr) !important; row-gap: 14px !important; align-items: start; }
+.fc .tx:has(> div > .kick + h2) > p { align-self: start !important; justify-self: start; max-width: 760px; }
+.fc:not(.fc-phone) .tx:has(> div > .kick + h2) > p { text-wrap: pretty; }
+
+/* Phone: the first tab name is the longest, so its column is wider and every name stays on one line (Joel 2026-12-24). */
+.fc-phone #comp-fc-d10-tab { flex: 1.7 1 0 !important; }
+.fc-phone .fc-tabs:has(> #comp-fc-d10-tab) { grid-template-columns: 1.6fr 1fr 1fr .7fr !important; }
+.fc-phone .fc-tabs button { white-space: nowrap; }
 
 /* "Who it's for" cards charge from left to right with scrolling, like a nitrous gauge (ai-tool-kit-charge.js, Joel 2026-12-24).
    --f is the fill of one card, 0 to 1. Without the script, or with reduced motion, the cards stay plain. */

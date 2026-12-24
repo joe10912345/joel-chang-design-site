@@ -70,7 +70,7 @@ COPY_DESCRIPTIONS = {
         'TEANA and Speeder Pro earbuds.'
     ),
     'experimental': (
-        'Experimental work by Joel Chang Design, including an AI Design Tool Kit, '
+        'Experimental work by Joel Chang Design, including an AI Tool Kit, '
         'parametric pattern design, and assistive products for children with dysarthria.'
     ),
     'industrial': (

@@ -19381,34 +19381,6 @@
   "note": "Re-cut from the original keeping the left edge, so the \"GEOMETRY SERIES\" title is whole (Joel 2026-11-29: \"幾何系列那張圖要靠最左\")",
   "replaces_site_file": "networking/networking-02-552x342.webp"
  },
- "home/home-17-995x560-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
-  "note": "AI Tool Kit cover, replaces home/home-17-995x560.webp (2026-12-24)",
-  "pages": [
-   "home"
-  ]
- },
- "home/home-17-398x224-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
-  "note": "AI Tool Kit cover, replaces home/home-17-398x224.webp (2026-12-24)",
-  "pages": [
-   "home"
-  ]
- },
- "home/home-17-1440x810-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
-  "note": "AI Tool Kit cover, replaces home/home-17-1440x810.webp (2026-12-24)",
-  "pages": [
-   "home"
-  ]
- },
- "home/home-17-343x193-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
-  "note": "AI Tool Kit cover, replaces home/home-17-343x193.webp (2026-12-24)",
-  "pages": [
-   "home"
-  ]
- },
  "experimental/experimental-02-1672x914-v2.webp": {
   "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
   "note": "AI Tool Kit cover, replaces experimental/experimental-02-1672x914.webp (2026-12-24)",
@@ -19733,6 +19705,34 @@
   "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
   "pages": [
    "ai-tool-kit"
+  ]
+ },
+ "home/home-17-995x560-v3.webp": {
+  "source": "media-originals/home/home-17-1994x1120-v3.webp",
+  "note": "AI Tool Kit tile, dark version (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-398x224-v3.webp": {
+  "source": "media-originals/home/home-17-1994x1120-v3.webp",
+  "note": "AI Tool Kit tile, dark version (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-1440x810-v3.webp": {
+  "source": "media-originals/home/home-17-1994x1120-v3.webp",
+  "note": "AI Tool Kit tile, dark version (2026-12-24)",
+  "pages": [
+   "home"
+  ]
+ },
+ "home/home-17-343x193-v3.webp": {
+  "source": "media-originals/home/home-17-1994x1120-v3.webp",
+  "note": "AI Tool Kit tile, dark version (2026-12-24)",
+  "pages": [
+   "home"
   ]
  }
 }

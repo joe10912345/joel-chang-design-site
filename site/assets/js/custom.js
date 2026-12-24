@@ -1626,7 +1626,7 @@
       'interstellar05': ['Electronics', 'Interstellar 05'], 'sagittarius-laptop': ['Electronics', 'Sagittarius Laptop'],
       'wi-fi7-hgu-ap': ['Networking', 'Wi-Fi 7 HGU / AP'], 'zenfone-9': ['Electronics', 'Zenfone 9 Concept'],
       'nlg-mma200': ['Industrial', 'NLG MMA200'], 'wi-fi7-gaming-home-gateway': ['Networking', 'Wi-Fi 7 Gaming Home Gateway'],
-      'defense': ['Defense', 'T. Guardian'], 'ai-tool-kit': ['Experimental', 'AI Design Tool Kit']
+      'defense': ['Defense', 'T. Guardian'], 'ai-tool-kit': ['Experimental', 'AI Tool Kit']
     };
     var touch = document.body.classList.contains('device-mobile-optimized') || window.__jcdTablet ||
                 (window.matchMedia && matchMedia('(hover: none)').matches);

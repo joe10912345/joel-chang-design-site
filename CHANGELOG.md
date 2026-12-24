@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-24
 
+### AI Tool Kit 版面整理
+- 每一段的內文改放在標題正下方並靠左對齊（Joel：「標題右邊的內文位置都很怪」）。動到 `src/css/product/ai-tool-kit.css`。
+- 04 的第一個分頁改名為「3D & Hero Shot」；開頭的主張改成一段不斷行。
+- 首頁精選與 Experimental 的名稱統一為「AI Tool Kit」；首頁小圖換成深色版（`home-17-*-v3`）。
+
 ### AI Tool Kit 換成新頁，首頁與 Experimental 的圖一起更新
 - AI Tool Kit 改為新內容（網址不變），原本那頁下架（Joel：「可以直接上線了。把原本ai tool kit 那頁下架」）。新頁為深色底，因此從白底頁清單移除，動到 `AGENTS.md`、`DESIGN-SYSTEM.md`、`tools/check_site.py`。
 - 首頁 T. Guardian 右邊的小圖換成新頁封面（`home-17-*-v2`），Experimental 的 AI Tool Kit 圖換成同一張封面的靜態圖（`experimental-02-*-v2`）。封面以加高畫布的方式配合框的比例，不裁切產品。
