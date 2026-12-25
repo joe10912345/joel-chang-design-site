@@ -14,6 +14,7 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 ### AI Tool Kit 新首圖
 - 首圖改為藍色格線版：四個產品漂浮，藍線在中間上下晃動，上方成品、下方藍色草稿，標題「AI Tool Kit」。
 - 首頁動態縮圖改為深藍短版，Experimental 頁卡片與分享圖一起換；車子去背邊緣修好。
+- 同日：產品重新排開，吸塵器往左、汽車往右；首頁縮圖與 Experimental 卡片同步。
 
 ### 3D Studio 新影片
 - AI Tool Kit 頁的 3D Studio 影片換成手錶：轉角度、拖曳光源、換背景、鏡頭與景深、存角度；說明文字一起改。

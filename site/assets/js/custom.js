@@ -3320,8 +3320,8 @@
       }
     }
     var t = document.querySelector('#pro-gallery-container-comp-mnpgav5j a[data-jcd-link="ai-tool-kit"] img');
-    film(t, t && t.closest('.gallery-item-content'), 'home/home-video-03-' + (phone ? '400p' : '800p'), t && t.closest('a'));
+    film(t, t && t.closest('.gallery-item-content'), 'home/home-video-04-' + (phone ? '400p' : '800p'), t && t.closest('a'));
     var c = document.querySelector('#img_comp-moqmsofv13[src*="experimental-02-"]');
-    film(c, c && c.parentElement, phone ? 'home/home-video-03-400p' : 'experimental/experimental-video-02-914p', c && c.closest('.gpDCD5'));
+    film(c, c && c.parentElement, phone ? 'home/home-video-04-400p' : 'experimental/experimental-video-03-914p', c && c.closest('.gpDCD5'));
   });
 })();
