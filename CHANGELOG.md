@@ -9,6 +9,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-25
+
+### AI Tool Kit 微調
+- 主影片外圍的白線拿掉。
+- 電腦與 iPad：結尾文字與按鈕一起往左 74、往上 28（Joel 用橫式排版工具調整）。
+
 ## 2026-12-24
 
 ### AI Tool Kit 新首圖

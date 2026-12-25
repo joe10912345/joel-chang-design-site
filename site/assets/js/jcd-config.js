@@ -175,6 +175,7 @@ window.JCD_CONFIG = {
       'defense': { 'comp-mp209tf9': {w: 436, x: -10} },   /* defense desktop layout (Joel 2026-12-02) */
       'moai-router': { 'comp-mosh7uga4': {w: 459, ta: 'center', x: 29}, 'comp-mosh7ug94': {ta: 'center', x: -19}, 'comp-mosh7ug82': {x: -32, ta: 'center'} },   /* moai-router desktop layout (Joel 2026-12-02) */
       'nlg-mma200': { 'comp-m66nup6h8': {w: 444} },   /* nlg-mma200 desktop layout (Joel 2026-12-02) */
+      'ai-tool-kit': { 'comp-fc-closing-h2': {x: -74, y: -28}, 'comp-fc-closing-p': {x: -74, y: -28}, 'comp-fc-closing-cta': {x: -74, y: -28} },   /* closing text and button, moved together (Joel 2026-12-25) */
     },
   },
 };
