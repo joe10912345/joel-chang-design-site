@@ -23,6 +23,7 @@
     if (!b) return;
     var f = b.querySelector('video'), btn = b.querySelector('.fc-filmplay'), snd = b.querySelector('.fc-filmsound');
     var seen = false, stopped = false, auto = false, blocked = false;
+    var part = document.body.classList.contains('device-mobile-optimized') ? .15 : .5;   /* phone: starts as soon as the film shows */
     /* Quarter volume (Joel 2026-12-23): the sound inside both film files is already that low, because iPhones and iPads
        ignore a volume set here. */
     /* No player bar (Joel 2026-12-23): a click on the film pauses and resumes it, the speaker icon switches the sound. */
@@ -76,10 +77,66 @@
       });
     }
     new IntersectionObserver(function (l) {
-      seen = l[l.length - 1].intersectionRatio >= .5;
+      seen = l[l.length - 1].intersectionRatio >= part;
       if (seen) here(); else away();
-    }, { threshold: [0, .5] }).observe(b);
+    }, { threshold: [0, part] }).observe(b);
     document.addEventListener('visibilitychange', function () { if (document.hidden) away(); else here(); });
+  });
+  /* Films load before they are reached (Joel 2026-12-25: "手機板剛滑到影片時就會自動播放，而不是卡在空白畫面"): each one starts
+     loading about one and a half screens ahead, and its cover stays behind it until the first picture is there. In a
+     chapter only the film shown loads; the next one follows when it plays. Data saver: loads only when it plays. If the
+     phone refuses to start a film by itself (iPhone low power mode), the next touch starts the silent films in view. */
+  ready(function () {
+    var v = [].slice.call(document.querySelectorAll('.fc video[preload="none"]'));
+    v.forEach(function (e) { if (e.poster) e.style.background = 'url("' + e.poster + '") center/100% 100% no-repeat'; });
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!(navigator.connection && navigator.connection.saveData)) {
+      /* One at a time, the nearest first, so the films do not take the connection from each other. A film left far behind
+         before it was complete stops loading and starts again when it comes near (the main film from where it stopped). */
+      var near = [], busy = null, wait = 0;
+      function whole(e) { var b = e.buffered; return b.length && e.duration && b.end(b.length - 1) > e.duration - .3; }
+      function next() {
+        clearTimeout(wait); busy = null;
+        var h = innerHeight / 2, best = 1e9;
+        near.forEach(function (e) {
+          if (e.preload === 'auto' || (e.closest('.fc-chain') && !e.closest('.fc-cur'))) return;
+          var r = e.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - h);
+          if (d < best) { best = d; busy = e; }
+        });
+        if (busy) { busy.preload = 'auto'; wait = setTimeout(next, 4000); }
+      }
+      var o = new IntersectionObserver(function (l) {
+        l.forEach(function (e) {
+          var f = e.target, i = near.indexOf(f);
+          if (e.isIntersecting) {
+            if (i < 0) near.push(f);
+            if (f.__jcdSrc) {
+              f.src = f.__jcdSrc; f.__jcdSrc = '';
+              if (f.__jcdAt) f.addEventListener('loadedmetadata', function () { f.currentTime = f.__jcdAt; }, { once: true });
+            }
+          } else if (i >= 0) {
+            near.splice(i, 1);
+            if (!whole(f)) {
+              f.__jcdSrc = f.src; f.__jcdAt = f.closest('.fc-filmbox') ? f.currentTime : 0;
+              f.preload = 'none'; f.removeAttribute('src'); f.load();
+            }
+            if (f === busy) busy = null;
+          }
+        });
+        if (!busy) next();
+      }, { rootMargin: '150% 0px' });
+      v.forEach(function (e) {
+        ['canplaythrough', 'suspend', 'error'].forEach(function (t) { e.addEventListener(t, function () { if (e === busy) next(); }); });
+        o.observe(e);
+      });
+    }
+    document.addEventListener('touchend', function () {
+      [].forEach.call(document.querySelectorAll('.fc video'), function (e) {
+        if (!e.muted || !e.paused || e.ended || e.closest('.fc-filmbox') || (e.closest('.fc-chain') && !e.closest('.fc-cur'))) return;
+        var r = e.getBoundingClientRect(), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        if (h > r.height * .35) e.play().catch(function () {});
+      });
+    }, { passive: true });
   });
   /* Chapters: one window per chapter, the next film starts when one ends, a step can be picked at any time. */
   ready(function () {
@@ -123,7 +180,7 @@
       if (!still) new IntersectionObserver(function (l) {
         seen = l[l.length - 1].isIntersecting;
         if (!seen) vids[cur].pause(); else if (!fade && !vids[cur].ended) play();
-      }, { threshold: .25 }).observe(c.querySelector('.fc-stage'));
+      }, { threshold: document.body.classList.contains('device-mobile-optimized') ? .1 : .25 }).observe(c.querySelector('.fc-stage'));
     });
     var row = document.querySelector('.fc .fc-row'), ar = [].slice.call(document.querySelectorAll('.fc .fc-arrow'));
     if (!row) return;

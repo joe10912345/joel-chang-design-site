@@ -12,6 +12,7 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 ## 2026-12-25
 
 ### AI Tool Kit 微調
+- 影片提早約一個半螢幕開始載入，封面留到第一格畫面出現；手機版一滑到就播放，主影片改用較小的 720p 檔。
 - 主影片外圍的白線拿掉。
 - 首圖：手錶下移，跑車上移並縮小，線上下移動時每個產品都會明顯被切到。首頁縮圖與 Experimental 卡片同步（video-27、圖 59、home-video-05、home-17 v7、experimental-video-04、experimental-02 v5）。
 - 主影片換新版（video-26，75 秒）：爆炸圖收合時零件不再變透明；側視圖改用 3D 模型轉到斜角；客廳場景由藍線掃出；結尾改成設計功能逐句彈跳，最後一句「Shaped by real design work.」。
