@@ -19381,22 +19381,22 @@
   "note": "Re-cut from the original keeping the left edge, so the \"GEOMETRY SERIES\" title is whole (Joel 2026-11-29: \"幾何系列那張圖要靠最左\")",
   "replaces_site_file": "networking/networking-02-552x342.webp"
  },
- "experimental/experimental-02-1672x914-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+ "experimental/experimental-02-1672x914-v3.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-57-2560x1306.webp",
   "note": "AI Tool Kit cover, replaces experimental/experimental-02-1672x914.webp (2026-12-24)",
   "pages": [
    "experimental"
   ]
  },
- "experimental/experimental-02-552x342-v2.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+ "experimental/experimental-02-552x342-v3.webp": {
+  "source": "media-originals/home/home-17-1424x800-v5.webp",
   "note": "AI Tool Kit cover, replaces experimental/experimental-02-552x342.webp (2026-12-24)",
   "pages": [
    "experimental"
   ]
  },
- "ai-tool-kit/ai-tool-kit-16-2560x1306.webp": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+ "ai-tool-kit/ai-tool-kit-57-2560x1306.webp": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-57-2560x1306.webp",
   "pages": [
    "ai-tool-kit"
   ]
@@ -19701,35 +19701,35 @@
    "ai-tool-kit"
   ]
  },
- "ai-tool-kit/ai-tool-kit-16-1200x630.jpg": {
-  "source": "media-originals/ai-tool-kit/ai-tool-kit-16-2560x1306.webp",
+ "ai-tool-kit/ai-tool-kit-57-1200x630.jpg": {
+  "source": "media-originals/ai-tool-kit/ai-tool-kit-57-2560x1306.webp",
   "pages": [
    "ai-tool-kit"
   ]
  },
- "home/home-17-995x560-v4.webp": {
-  "source": "media-originals/home/home-17-1994x1120-v4.webp",
+ "home/home-17-995x560-v5.webp": {
+  "source": "media-originals/home/home-17-1424x800-v5.webp",
   "note": "AI Tool Kit tile, dark, with lettering (2026-12-24)",
   "pages": [
    "home"
   ]
  },
- "home/home-17-398x224-v4.webp": {
-  "source": "media-originals/home/home-17-1994x1120-v4.webp",
+ "home/home-17-398x224-v5.webp": {
+  "source": "media-originals/home/home-17-1424x800-v5.webp",
   "note": "AI Tool Kit tile, dark, with lettering (2026-12-24)",
   "pages": [
    "home"
   ]
  },
- "home/home-17-1440x810-v4.webp": {
-  "source": "media-originals/home/home-17-1994x1120-v4.webp",
+ "home/home-17-1440x810-v5.webp": {
+  "source": "media-originals/home/home-17-1424x800-v5.webp",
   "note": "AI Tool Kit tile, dark, with lettering (2026-12-24)",
   "pages": [
    "home"
   ]
  },
- "home/home-17-343x193-v4.webp": {
-  "source": "media-originals/home/home-17-1994x1120-v4.webp",
+ "home/home-17-343x193-v5.webp": {
+  "source": "media-originals/home/home-17-1424x800-v5.webp",
   "note": "AI Tool Kit tile, dark, with lettering (2026-12-24)",
   "pages": [
    "home"
