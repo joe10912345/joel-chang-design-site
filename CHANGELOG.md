@@ -9,6 +9,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-26
+
+### 清掉沒用到的圖片和影片
+- 刪除 64 個沒有任何頁面使用的舊版圖片與影片（約 65 MB），多數是 AI Tool Kit 首圖、縮圖與影片的舊版；需要時可從 git 紀錄取回。
+- 保留 `shared-05`（密碼保護頁使用）與由程式載入的動態縮圖 `home-video-05`、`experimental-video-04`。
+
 ## 2026-12-25
 
 ### AI Tool Kit 微調
