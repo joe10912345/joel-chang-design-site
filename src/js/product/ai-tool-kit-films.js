@@ -72,6 +72,7 @@
     function here() {
       if (!seen || document.hidden || stopped || !f.paused) return;
       start().catch(function (e) {
+        if (e && e.name === 'AbortError' && f.paused) { setTimeout(here, 60); return; }   /* its file was just put back (films load ahead, below) */
         if (!e || e.name !== 'NotAllowedError') return;
         f.muted = true; blocked = true; start().catch(cover);
       });
@@ -111,7 +112,9 @@
           if (e.isIntersecting) {
             if (i < 0) near.push(f);
             if (f.__jcdSrc) {
+              var go = !f.paused && !f.closest('.fc-filmbox');   /* already asked to play: putting the file back cancels that */
               f.src = f.__jcdSrc; f.__jcdSrc = '';
+              if (go) f.play().catch(function () {});
               if (f.__jcdAt) f.addEventListener('loadedmetadata', function () { f.currentTime = f.__jcdAt; }, { once: true });
             }
           } else if (i >= 0) {
