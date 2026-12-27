@@ -15,6 +15,7 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 - More features 上方新增一段：Claude 透過 MCP 在 SolidWorks 建出同一台吸塵器，影片 13.5 秒（video-28、封面圖 61）。內容為真實特徵樹重播、地刷 290 改 320、上色與 50 件爆炸。
 - 文案說明造型與拆件來自設計，模型是交給工程的起點，不是量產檔。
 - 說明補上一句：同樣做法可延伸到 FreeCAD、Rhino 等其他 CAD 軟體。
+- 說明依 Joel 的版本改寫：標示測試中、仍在調整；透過 ChatGPT / Claude 的 MCP 工具在 SolidWorks 建置；是設計與跨職能團隊溝通的起點，不是最後交接的文件（取代前兩則文案）。
 - 檔案：`site/ai-tool-kit/index.html`、`site/m/ai-tool-kit/index.html`、`reference/media-map.json`。
 
 ## 2026-12-26
