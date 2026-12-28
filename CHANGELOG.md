@@ -11,6 +11,11 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-28
 
+### Wi-Fi 7 Gaming Home Gateway 文案補上設計判斷
+- Joel：「避免同質化外觀與雜亂的燈效果，想展現不同的風格」。以原文為底，補上洞察來源：玩家研究重視散熱與燈光，競品分析顯示許多電競路由器外觀相近（外露天線、侵略感造型、雜亂燈光）。
+- 燈光收成一條垂直光線。打樣段落拿掉第一人稱，改為與機構來回討論，找出設計與量產品質的平衡點。成果維持量產前驗證。
+- 檔案：`site/wi-fi7-gaming-home-gateway/index.html`、`site/m/wi-fi7-gaming-home-gateway/index.html`。
+
 ### MoAI Router 文案補上設計判斷，Contribution 加上 Marketing Visuals
 - 以原文為底，補上問題、決定與取捨：前兩代偏瘦長、生硬，第三代改得更圓潤親切；考慮過更簡單的造型，最後以保留摩艾辨識度為準；內部回饋協助定案微笑表情。
 - I/O 依使用層級與頻率，分在一高一低的兩個台階面，GPU 有獨立的一組；塑膠件優化到 3 件；帶 junior 走過草圖、3D 到工程溝通。
