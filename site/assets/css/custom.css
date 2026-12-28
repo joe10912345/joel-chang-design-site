@@ -1457,6 +1457,11 @@ p[id^="comp-fc-"][id$="-body"], p[id^="comp-fc-"][id$="-cap"], #comp-fc-tools-p,
 .jcd-tile-film.on { opacity: 1; }
 .jcd-spot a.jcd-hot-tile .jcd-tile-film { transform: scale(1.06); }
 #comp-moqmsofv13 > .BprtEa:has(> .jcd-tile-film) { position: relative; }
+/* Experimental card: static-overrides.css lets only opacity / visibility animate inside the category cards (!important), so
+   the film jumped to 1.06 at once while every other card eases there (Joel 2026-12-27: "hover 的時候很卡，動態也不順，跟其他的
+   hover 都不一樣"). Same zoom time and curve as the photos in cards-photo-zoom.css, for mouse and press. */
+#comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1) !important;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1), opacity .2s ease-out !important; }
 @media (hover: hover) and (pointer: fine) { .gpDCD5:hover #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; } }
 .gpDCD5:active #comp-moqmsofv13 .BprtEa .jcd-tile-film.jcd-tile-film { transform: scale(1.06) !important; }   /* !important: the cards have a general "transform: none" */
 /* The three outline buttons look the same everywhere: Home "GET IN TOUCH", AI Tool Kit "GET IN TOUCH", Contact "SUBMIT"

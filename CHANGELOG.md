@@ -11,6 +11,13 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-27
 
+### Experimental 第一張卡片（AI Tool Kit）hover 放大變順
+- Joel：「hover 的時候很卡，動態也不順，跟其他的 hover 都不一樣」。
+- 原因：這張卡片的照片上蓋著循環影片，影片的放大過場被 `static-overrides.css` 的卡片規則蓋掉，滑鼠一進入就瞬間跳到 1.06 倍，下面的照片卻是 0.8 秒慢慢放大。
+- 修正：影片改用和其他卡片照片相同的時間與曲線（0.8 秒），放大與縮回都同步；手機與 iPad 按住時相同。放大時影片暫停的規則不變。
+- 再修正（Joel：「hover 時 zoom in 卡卡的。不順」）：縮放影片圖層時顯示卡輸出會停頓 10 到 32 毫秒並掉格。hover 時改為放大影片當下那一格的靜態畫面，縮回後影片從同一格繼續；首頁的 AI Tool Kit 圖共用同一支程式，一起修正。
+- 檔案：`src/css/home/ai-tool-kit-tile.css`、`src/js/home/ai-tool-kit-tile.js` → `custom.css`、`custom.js`，所有頁面的 `?v=`。
+
 ### AI Tool Kit 新增 06 Build
 - More features 上方新增一段：Claude 透過 MCP 在 SolidWorks 建出同一台吸塵器，影片 13.5 秒（video-28、封面圖 61）。內容為真實特徵樹重播、地刷 290 改 320、上色與 50 件爆炸。
 - 文案說明造型與拆件來自設計，模型是交給工程的起點，不是量產檔。
