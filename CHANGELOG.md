@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-28
 
+### LionFilter 200 文案補上設計判斷，改正白牌說法
+- Joel：「為了白牌銷售拿掉品牌元素 是錯的」。刪除這個說法，網頁與翻譯字庫同步。
+- 以原文為底，補上問題、決定與取捨：降成本簡化設計時保住圓角與鋁底座；四個圓角取代常見的銳角金屬盒；圓角分成兩件，再把間隙縮到最小。
+- 沒有數據支持的 raised the product's market value 改為維持客戶要求的高級質感直到量產。拿掉第一人稱。
+- 檔案：`site/lionic-lionfilter-200/index.html`、`site/m/lionic-lionfilter-200/index.html`、`tools/i18n/`（`source_strings.json`、`part_i.json`、`glossary.json`）。
+
 ### Wi-Fi 7 Extender 文案補上設計判斷
 - 以原文為底，補上目標與取捨：沿用既有量產 PCB，目標尺寸要比原本的外殼更小，同時維持 Ocean Series 家族語言；與機構來回討論，找出尺寸、功能與美感的平衡點。
 - 無法查證的 the world's most compact 改為 as compact as possible。打樣段落拿掉第一人稱。
