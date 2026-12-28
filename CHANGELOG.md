@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-28
 
+### Wi-Fi 7 HGU/AP 文案補上設計判斷，修正圖上小標
+- 以原文為底，補上「問題、決定、取捨、結果」：成本目標讓招牌曲線受到挑戰，各團隊一起找出造型、成本與內部空間的平衡點，用直套結構取代左右蓋，成本減半、塑膠模具六套減到三套。拿掉第一人稱。
+- 圖 15 的兩行小標原本放反，已對調：模具 6→3 是 50% fewer tooling sets，組裝間隙 5→3 是 Fewer parts to stack up（`-v2`）。
+- Contribution 加上 Design for Manufacture。
+- 檔案：`site/wi-fi7-hgu-ap/index.html`、`site/m/wi-fi7-hgu-ap/index.html`、`wi-fi7-hgu-ap-15-*-v2.webp`、`reference/media-map.json`。
+
 ### T. Interceptor MP 文案補上設計判斷
 - Joel：「你是要基於我原本的文案調整」。保留原本的標題、語氣與版面，只補上「為什麼」。
 - 需求：重量分布與零件位置優先，因為兩者影響飛行與發射。

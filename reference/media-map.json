@@ -18071,8 +18071,38 @@
   ],
   "original_name": "1e9c09_089acc958ffa4acbbab9ac04e7fbf4e7_mv2.jpg"
  },
+ "wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-560x116-v2.webp": {
+  "source": "media-originals/wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-915x186-v2.jpg",
+  "wix_ops": {
+   "crop": null,
+   "mode": "fill",
+   "align": "c"
+  },
+  "replaces": [
+   "1e9c09_089acc958ffa4acbbab9ac04e7fbf4e7_mv2_560x116_26d2b4a9.jpg"
+  ],
+  "pages": [
+   "wi-fi7-hgu-ap"
+  ],
+  "original_name": "1e9c09_089acc958ffa4acbbab9ac04e7fbf4e7_mv2.jpg"
+ },
  "wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-878x182.webp": {
   "source": "media-originals/wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-915x186.jpg",
+  "wix_ops": {
+   "crop": null,
+   "mode": "fill",
+   "align": "c"
+  },
+  "replaces": [
+   "1e9c09_089acc958ffa4acbbab9ac04e7fbf4e7_mv2_878x182_f7e91044.jpg"
+  ],
+  "pages": [
+   "wi-fi7-hgu-ap"
+  ],
+  "original_name": "1e9c09_089acc958ffa4acbbab9ac04e7fbf4e7_mv2.jpg"
+ },
+ "wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-878x182-v2.webp": {
+  "source": "media-originals/wi-fi7-hgu-ap/wi-fi7-hgu-ap-15-915x186-v2.jpg",
   "wix_ops": {
    "crop": null,
    "mode": "fill",
