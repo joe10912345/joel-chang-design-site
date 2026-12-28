@@ -9,6 +9,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ---
 
+## 2026-12-28
+
+### About：製造合作地區加上越南
+- Joel：「我想改成台灣、中國、越南」。Asian Manufacturers Coordination 的說明改為 across Taiwan, China, and Vietnam，電腦版與手機版相同；翻譯字庫的繁中、簡中、阿拉伯文同步。
+- 檔案：`site/about/index.html`、`site/m/about/index.html`、`tools/i18n/`（`source_strings.json`、`part_c.json`、`glossary.json`）。
+
 ## 2026-12-27
 
 ### Experimental 第一張卡片（AI Tool Kit）hover 放大變順
