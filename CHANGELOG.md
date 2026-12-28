@@ -11,6 +11,14 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-28
 
+### T. Interceptor MP 文案補上設計判斷
+- Joel：「你是要基於我原本的文案調整」。保留原本的標題、語氣與版面，只補上「為什麼」。
+- 需求：重量分布與零件位置優先，因為兩者影響飛行與發射。
+- 造型：two directions 改為 several directions；說明最後偏向 Aerodynamic Sculpture 的原因（低風阻、符合產品語言、避免重裝甲的侵略感）。
+- 取捨：部分零件前移，與工程來回討論，找出造型與飛行需求的平衡點，保住輪廓且沒有加大機身。
+- 開場：自主追蹤改為 designed to，小批量試用句保留。
+- 檔案：`site/t-interceptormp/index.html`、`site/m/t-interceptormp/index.html`。
+
 ### About：製造合作地區加上越南
 - Joel：「我想改成台灣、中國、越南」。Asian Manufacturers Coordination 的說明改為 across Taiwan, China, and Vietnam，電腦版與手機版相同；翻譯字庫的繁中、簡中、阿拉伯文同步。
 - 檔案：`site/about/index.html`、`site/m/about/index.html`、`tools/i18n/`（`source_strings.json`、`part_c.json`、`glossary.json`）。
