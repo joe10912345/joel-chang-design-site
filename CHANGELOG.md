@@ -11,6 +11,12 @@ go in `TODO.md`. Entries before 2026-11-27 (structure clean-up) are English only
 
 ## 2026-12-28
 
+### MoAI Router 文案補上設計判斷，Contribution 加上 Marketing Visuals
+- 以原文為底，補上問題、決定與取捨：前兩代偏瘦長、生硬，第三代改得更圓潤親切；考慮過更簡單的造型，最後以保留摩艾辨識度為準；內部回饋協助定案微笑表情。
+- I/O 依使用層級與頻率，分在一高一低的兩個台階面，GPU 有獨立的一組；塑膠件優化到 3 件；帶 junior 走過草圖、3D 到工程溝通。
+- Contribution 加上 Marketing Visuals。
+- 檔案：`site/moai-router/index.html`、`site/m/moai-router/index.html`。
+
 ### LionFilter 200 文案補上設計判斷，改正白牌說法
 - Joel：「為了白牌銷售拿掉品牌元素 是錯的」。刪除這個說法，網頁與翻譯字庫同步。
 - 以原文為底，補上問題、決定與取捨：降成本簡化設計時保住圓角與鋁底座；四個圓角取代常見的銳角金屬盒；圓角分成兩件，再把間隙縮到最小。
